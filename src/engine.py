@@ -13,7 +13,7 @@ Event rates in the loop:
   arrival   nu * popfactor * max(0.05, budget / base)^eps     (base: the budget with no technology and full stock)
   retire    retire * number of leaves                        (constrained retirement, Definition 8)
   repair    repair * number of weakened institutions         (Definition 18)
-  shed      lag * max(0, N - budget)                          (lagged shedding, lag.py; BUG-003 applies)
+  shed      lag * max(0, N - budget)                          (lagged shedding, lag.py; with deficit = 0 BUG-003 applies)
   tick      1 when a population is modelled, so its equations advance even when little else happens (pop.py)
 Continuous variables (resource stock, stores, population) are advanced by an Euler step over each waiting time.
 Unless lag is set, after every event institutions fail at random, with their cascades, until N <= budget
@@ -149,6 +149,8 @@ class Config:
     resource: dict = None       # dict(g=, d=, draw='prop' | 'const', static=None): Definition 15
     stores: float = 0.0         # store cap, in time units of upkeep at the natural size (Definition 16)
     lag: float = None           # shedding rate per institution over budget, instead of instant shedding
+    deficit: float = 0.0        # over budget, each unfunded institution draws the resource at deficit x the normal
+                                # rate per institution (BUG-003 fix, C-030); 0 keeps lag.py's free deficit
     population: dict = None     # dict(r=, g=, d=, gamma=0.0, floors=True): Definition 19 (pop.py; floors are BUG-004)
     harvest: tuple = None       # (mean interval, share of stock lost) for random harvest failures
     T: float = 6000.0
@@ -210,7 +212,8 @@ def simulate(cfg, seed, debug=False):
                 p = max(0.0, p + r_*p*(1 - p/max(cap, 1e-12))*dt); rho = min(1.0, max(0.0, rho + (g_*rho*(1 - rho) - d_*p)*dt))
         elif res and res.get("static") is None:
             draw = rho if res.get("draw", "prop") == "prop" else 1.0
-            rho = min(1.0, max(cfg.rho_floor, rho + (res["g"]*rho*(1 - rho) - res["d"]*(len(S)/N0)*draw)*dt))
+            unfunded = max(0.0, len(S) - bud) if cfg.deficit else 0.0
+            rho = min(1.0, max(cfg.rho_floor, rho + (res["g"]*rho*(1 - rho) - res["d"]*((len(S) + cfg.deficit*unfunded)/N0)*draw)*dt))
         if cfg.harvest and t >= next_shock:
             rho *= 1 - cfg.harvest[1]; next_shock = t + rng.expovariate(1/cfg.harvest[0])
         if cfg.stores:

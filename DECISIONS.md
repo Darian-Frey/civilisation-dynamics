@@ -430,3 +430,21 @@ Entries D-001 to D-009 were made during the sessions of 2026-11-30 and 2026-12-0
 - For the failure-rule settings the engine's draws coincide with `cycles4.py`, so it reproduces those runs exactly.
 
 **Reversal conditions.** Revisit if a comparison on a setting not yet checked disagrees beyond the spread.
+
+### D-023 Drawing a lagged deficit from the resource does not fix BUG-003; C-030 refuted
+**Decided:** 2026-12-01
+**Recorded:** 2026-12-01
+**Status:** Accepted
+**Authors:** Shane Hartley, Claude
+**Related:** BUG-003, C-019, C-030, D-022, AV-011
+
+**Context.** BUG-003: under lagged shedding, being over budget costs only a failure rate, so a society can sit far over budget once its resource is gone. The author chose to fix it by making the deficit draw the resource down (engine option `deficit`). C-030 recorded what that rule should do, and was approved before the run.
+
+**Decision.** C-030 is Refuted: conditions (a), (b) and (c) fired over 10 seeds (`results/lagfix.txt`). BUG-003 stays open. The `deficit` option stays in the engine, off by default.
+
+**Consequences.**
+- A cost paid only from the stock stops once the stock is gone. The defect lies in the lagged shedding rate itself, which a fix must change, for example by shedding at once whenever the deficit can no longer be paid. That needs a new claim before it is run.
+- Unpredicted: with the deficit financed from the resource, the society with one dependency per institution overshoots and destroys its resource at a lag of 20 time units, while the society with three resists. This is the overshoot C-019 looked for, but only for k = 1 and only under this rule. It is not a result until stated as a claim and tested on fresh seeds.
+- C-019 stays refuted.
+
+**Reversal conditions.** None for this rule.

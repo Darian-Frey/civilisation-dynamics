@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No version has be
 ## [Unreleased]
 
 ### Added
+- 2026-12-01 — Engine option `deficit`; `src/lagfix.py` and `results/lagfix.*` for C-030 (BUG-003 fix attempt).
 - 2026-12-01 — F-013: `src/engine.py`, `src/engine_check.py`, `tests/test_engine.py` (invariant 7 now tested), `results/engine_check.txt` and `engine_check_lag30.txt` (D-022, IMP-001).
 - 2026-12-01 — F-011: `reproduce.py`, rerunning and comparing all 84 stored outputs; saved output for the write-up's core, lock-in, depletion, lag, soft-culture, population, numerical-check and world-model runs (`results/checks.txt`, `core*.txt`, `lockin.txt`, `res.txt`, `lag.txt`, `culture_soft.txt`, `pop_*.txt`, `worldrun.txt`).
 - 2026-12-01 — F-014: `tests/` (24 tests, about 15 seconds), `pytest.ini`, `requirements-dev.txt`, TESTING.md (IMP-004).
@@ -31,6 +32,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No version has be
 - 2026-11-30 — Theorems 1 and 2 and their checks (`src/checks.py`); C-001, C-002.
 
 ### Changed
+- 2026-12-01 — C-030 Refuted: drawing a lagged deficit from the resource does not fix BUG-003, which stays open (D-023); write-up lag section updated.
 - 2026-12-01 — `results/irrev_tech.json` regenerated with the per-kind copy counts added for C-027 (otherwise identical); `multiseed.py` output directory can be redirected (`RESULTS_OUT`); write-up notes the figures that cannot be regenerated exactly.
 - 2026-12-01 — C-029 Supported on seeds 11 to 30 (`results/multiseed_c029.*`).
 - 2026-12-01 — After the multi-seed reruns (D-021): C-016 and C-018 Refuted; C-007, C-008, C-015, C-021 Supported; write-up corrected on stores and renewal.

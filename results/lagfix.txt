@@ -1,0 +1,56 @@
+C-030. Lagged shedding with the deficit drawn from the resource (engine.py, deficit = kappa). Seeds 1-10, means over seeds.
+lag 'none' = instant shedding. Columns: lowest stock; size while stock < 0.05 (n seeds); seeds with stock < 0.3; of those, society < 0.25 within 200; mean size; time over budget; major collapses
+
+k=1, d/g=0.2, kappa=1
+   lag None: stock min 0.750; size while stock<0.05 - (0); stock<0.3 in 0/10; fell 0/0; size 0.92; over budget 0.00; majors 33.6
+   lag    2: stock min 0.743; size while stock<0.05 - (0); stock<0.3 in 0/10; fell 0/0; size 0.93; over budget 0.13; majors 27.7
+   lag   20: stock min 0.722; size while stock<0.05 - (0); stock<0.3 in 0/10; fell 0/0; size 0.95; over budget 0.40; majors 19.3
+   lag  100: stock min 0.683; size while stock<0.05 - (0); stock<0.3 in 0/10; fell 0/0; size 0.96; over budget 0.67; majors 13.4
+   lag  500: stock min 0.627; size while stock<0.05 - (0); stock<0.3 in 0/10; fell 0/0; size 0.98; over budget 0.89; majors 8.9
+
+k=1, d/g=0.3, kappa=1
+   lag None: stock min 0.624; size while stock<0.05 - (0); stock<0.3 in 0/10; fell 0/0; size 0.77; over budget 0.00; majors 145.4
+   lag    2: stock min 0.598; size while stock<0.05 - (0); stock<0.3 in 0/10; fell 0/0; size 0.77; over budget 0.48; majors 133.0
+   lag   20: stock min 0.001; size while stock<0.05 0.452 (10); stock<0.3 in 10/10; fell 10/10; size 0.46; over budget 1.00; majors 860.7
+   lag  100: stock min 0.001; size while stock<0.05 0.726 (10); stock<0.3 in 10/10; fell 7/10; size 0.73; over budget 1.00; majors 199.5
+   lag  500: stock min 0.001; size while stock<0.05 0.888 (10); stock<0.3 in 10/10; fell 4/10; size 0.89; over budget 1.00; majors 53.5
+
+k=3, d/g=0.2, kappa=1
+   lag None: stock min 0.753; size while stock<0.05 - (0); stock<0.3 in 0/10; fell 0/0; size 0.87; over budget 0.00; majors 17.9
+   lag    2: stock min 0.750; size while stock<0.05 - (0); stock<0.3 in 0/10; fell 0/0; size 0.88; over budget 0.00; majors 14.3
+   lag   20: stock min 0.744; size while stock<0.05 - (0); stock<0.3 in 0/10; fell 0/0; size 0.89; over budget 0.02; majors 12.9
+   lag  100: stock min 0.734; size while stock<0.05 - (0); stock<0.3 in 0/10; fell 0/0; size 0.90; over budget 0.06; majors 10.0
+   lag  500: stock min 0.711; size while stock<0.05 - (0); stock<0.3 in 0/10; fell 0/0; size 0.91; over budget 0.15; majors 8.0
+
+k=3, d/g=0.3, kappa=1
+   lag None: stock min 0.636; size while stock<0.05 - (0); stock<0.3 in 0/10; fell 0/0; size 0.73; over budget 0.00; majors 80.4
+   lag    2: stock min 0.629; size while stock<0.05 - (0); stock<0.3 in 0/10; fell 0/0; size 0.74; over budget 0.02; majors 75.7
+   lag   20: stock min 0.617; size while stock<0.05 - (0); stock<0.3 in 0/10; fell 0/0; size 0.74; over budget 0.10; majors 69.7
+   lag  100: stock min 0.579; size while stock<0.05 - (0); stock<0.3 in 0/10; fell 0/0; size 0.75; over budget 0.23; majors 66.2
+   lag  500: stock min 0.363; size while stock<0.05 0.409 (1); stock<0.3 in 1/10; fell 1/1; size 0.73; over budget 0.53; majors 106.1
+
+Conditions (fire if):
+   (a) size while stock < 0.05 above 0.1: FIRES: k=1 d/g=0.3 lag=20; k=1 d/g=0.3 lag=100; k=1 d/g=0.3 lag=500; k=3 d/g=0.3 lag=500
+   (b) lag 2 or 20 lowest stock differs from no lag by > 0.05: FIRES: k=1 d/g=0.3 lag=20
+   (c) d/g 0.3, lag >= 100: < half the seeds below 0.3, or < half of those collapse within 200: FIRES: k=1 lag=500; k=3 lag=100; k=3 lag=500
+   (d) d/g 0.2: any seed with stock below 0.5: holds
+
+Sensitivity check and old rule (d/g = 0.3; not part of the conditions):
+   k=1 lag 100 kappa 0.0: stock min 0.001; size while stock<0.05 0.727 (10); stock<0.3 in 10/10; fell 6/10; size 0.73
+   k=1 lag 100 kappa 0.5: stock min 0.001; size while stock<0.05 0.726 (10); stock<0.3 in 10/10; fell 9/10; size 0.73
+   k=1 lag 100 kappa 1.0: stock min 0.001; size while stock<0.05 0.726 (10); stock<0.3 in 10/10; fell 7/10; size 0.73
+   k=1 lag 100 kappa 2.0: stock min 0.001; size while stock<0.05 0.725 (10); stock<0.3 in 10/10; fell 7/10; size 0.73
+   k=1 lag 500 kappa 0.0: stock min 0.001; size while stock<0.05 0.889 (10); stock<0.3 in 10/10; fell 3/10; size 0.89
+   k=1 lag 500 kappa 0.5: stock min 0.001; size while stock<0.05 0.887 (10); stock<0.3 in 10/10; fell 3/10; size 0.89
+   k=1 lag 500 kappa 1.0: stock min 0.001; size while stock<0.05 0.888 (10); stock<0.3 in 10/10; fell 4/10; size 0.89
+   k=1 lag 500 kappa 2.0: stock min 0.001; size while stock<0.05 0.887 (10); stock<0.3 in 10/10; fell 2/10; size 0.89
+   k=3 lag 100 kappa 0.0: stock min 0.599; size while stock<0.05 - (0); stock<0.3 in 0/10; fell 0/0; size 0.76
+   k=3 lag 100 kappa 0.5: stock min 0.588; size while stock<0.05 - (0); stock<0.3 in 0/10; fell 0/0; size 0.75
+   k=3 lag 100 kappa 1.0: stock min 0.579; size while stock<0.05 - (0); stock<0.3 in 0/10; fell 0/0; size 0.75
+   k=3 lag 100 kappa 2.0: stock min 0.559; size while stock<0.05 - (0); stock<0.3 in 0/10; fell 0/0; size 0.75
+   k=3 lag 500 kappa 0.0: stock min 0.538; size while stock<0.05 - (0); stock<0.3 in 0/10; fell 0/0; size 0.78
+   k=3 lag 500 kappa 0.5: stock min 0.488; size while stock<0.05 - (0); stock<0.3 in 0/10; fell 0/0; size 0.77
+   k=3 lag 500 kappa 1.0: stock min 0.363; size while stock<0.05 0.409 (1); stock<0.3 in 1/10; fell 1/1; size 0.73
+   k=3 lag 500 kappa 2.0: stock min 0.001; size while stock<0.05 0.410 (10); stock<0.3 in 10/10; fell 10/10; size 0.43
+
+Fired: a, b, c

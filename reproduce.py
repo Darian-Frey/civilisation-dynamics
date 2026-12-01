@@ -63,6 +63,7 @@ for s in ("lifespans", "eras", "causes", "prop5", "subsets", "popfree"):
     add(f"{s}.py", "", f"hist_{s}.txt", flags=["data"] if s != "popfree" else [])
 add("lemma1.py", "", "lemma1.txt", flags=["multi"])
 add("engine_check.py", "", None, ["engine_check.txt"], ["multi"])
+add("lagfix.py", "--out lagfix.txt", None, ["lagfix.txt", "lagfix.json"], ["multi"])
 add("engine_check.py", "--only lag --seeds 30 --out engine_check_lag30.txt", None, ["engine_check_lag30.txt"], ["multi"])
 add("irrev_res.py", "--procs 8 --out irrev_res.json", "irrev_res.txt", ["irrev_res.json"], ["multi"])
 add("irrev_tech.py", "--procs 8 --out irrev_tech.json", "irrev_tech.txt", ["irrev_tech.json"], ["multi"])

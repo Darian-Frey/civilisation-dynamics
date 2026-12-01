@@ -341,7 +341,42 @@ Predictions for roadmap avenue RM-M4, each recorded before the run that tests it
 
 ## Withdrawn / refuted claims
 
-Predictions made before a run and contradicted by it. Recorded in D-015, D-019, D-020 and D-021.
+Predictions made before a run and contradicted by it. Recorded in D-015, D-019, D-020, D-021 and D-023.
+
+### C-030 When a lagged deficit draws down the resource, long lags give overshoot and collapse; short lags change nothing
+**Status:** Refuted (2026-12-01)
+**Domain:** Simulation
+**Authors:** Shane Hartley (rule chosen, reviewed and approved 2026-12-01), Claude (drafted)
+**Related:** C-019, BUG-003, D-022, D-023, F-013, AV-011
+
+**Origin.** C-019 (a lag produces overshoot) was refuted under a lag rule in which being over budget cost nothing (BUG-003): with the resource destroyed, the society sat at 70% to 90% of its natural size, far over budget, indefinitely. The fix chosen by the author makes the deficit draw down the resource. This claim reopens C-019 under that rule, as C-019's reversal condition allows.
+
+**Setting.** `src/engine.py` with `lag` (failures at rate σ per institution over budget, lag = 1/σ) and `deficit = 1`: while over budget, each unfunded institution draws on the stock at the normal rate per institution in addition to everyone's normal draw. As `lag.py`: natural size 600, pristine budget 1.3 natural size, regrowth g = 0.05, constant draw per institution, harsh rule, 8,000 time units, burn-in 500. Draw d/g = 0.2 (sustainable) and 0.3 (unsustainable); k = 1 and 3; lag none, 2, 20, 100 and 500. Seeds 1 to 10.
+
+**Statement.**
+1. *The defect is gone.* Over-spending now costs the resource, so no society can sit far over budget once its stock is gone.
+2. *Short lags change nothing.* With lags of up to 20 time units (about seven institutional lifetimes) the lowest stock reached is as without a lag, as C-019 found.
+3. *Long lags with unsustainable draw give overshoot and collapse.* With d/g = 0.3 and lags of 100 or more, the society runs its stock down while over budget, and the stock's collapse is followed by a collapse of the society.
+4. *Sustainable draw is safe at any lag.* With d/g = 0.2 the stock never falls far, whatever the lag.
+
+**Falsification conditions.** Across 10 seeds per setting, means over seeds:
+(a) In any setting, the time-averaged size over the periods when the stock is below 0.05 exceeds 0.1 of the natural size.
+(b) For a lag of 2 or 20, the lowest stock reached differs from the no-lag value by more than 0.05.
+(c) For d/g = 0.3 and a lag of 100 or 500, for either k, fewer than half the seeds bring the stock below 0.3, or fewer than half of the seeds that do so see the society fall below a quarter of its natural size within 200 time units of the stock first going below 0.3.
+(d) For d/g = 0.2, any seed at any lag brings the stock below 0.5.
+
+**Sensitivity check, not a condition.** The cost multiplier of 1 is a modelling guess. For d/g = 0.3 and lags of 100 and 500, the measures of (a) and (c) are also reported for deficit = 0.5 and 2, and for deficit = 0 (the old rule, to show the defect). These do not decide the claim.
+
+**Measures.** From the series sampled every 2 time units after the burn-in: the lowest stock; the time-averaged size over samples with the stock below 0.05; the first time the stock goes below 0.3, and whether the size falls below a quarter of the natural size within 200 time units after it. Script: `src/lagfix.py`.
+
+**Current evidence.** Fired on (a), (b) and (c). `src/lagfix.py`, seeds 1 to 10 (`results/lagfix.txt` and `.json`).
+(a) With the stock below 0.05 the society still averaged 0.45 to 0.89 of its natural size (k = 1, d/g = 0.3, lags 20 to 500) and 0.41 (k = 3, lag 500, one seed). The deficit costs something only through the stock; once the stock is at its floor the extra draw has nothing to take, and the lagged shedding rate (about one failure per time unit at lag 500, against about 220 arrivals for k = 1) cannot bring the society down. The sensitivity check agrees: for k = 1 the result barely moves between deficit = 0, 0.5, 1 and 2.
+(b) For k = 1 and d/g = 0.3 a lag of 20 now destroys the stock in all 10 seeds (lowest stock 0.001 against 0.62 with no lag), and in all 10 the society fell below a quarter of its natural size within 200 time units.
+(c) For k = 1 at lag 500 only 4 of the 10 seeds that ran the stock below 0.3 collapsed within 200 time units; for k = 3 the stock stayed above 0.58 at lag 100 and fell below 0.3 in 1 seed of 10 at lag 500 (10 of 10 with deficit = 2).
+(d) held: with sustainable draw the stock never fell below 0.62.
+Unpredicted, and not yet tested on fresh seeds: under deficit financing the loosely connected society (k = 1) overshoots and destroys its resource at a lag of 20 time units, about seven institutional lifetimes, while the interdependent one (k = 3) resists, because each failure removes a large block and quickly brings it back within budget. Recorded in D-023.
+
+**Reversal conditions.** None for this rule. C-019 stays refuted. A lag rule that removes BUG-003 must act on the shedding itself (BUG-003); the k = 1 overshoot at lag 20 may be stated as a new claim and tested on fresh seeds.
 
 ### C-016 Steady depletion acts as a lower budget; stores help only when use is sustainable
 **Status:** Refuted (2026-12-01)
@@ -426,7 +461,7 @@ After the pool is used up the society is identical to the one without technology
 
 **Current evidence.** Fired. Plausible lags gave no overshoot. Very long lags gave collapses that trace to a defect in the lag rule (BUG-003), not to the mechanism. Overshoot was later obtained through population dynamics (C-020).
 
-**Reversal conditions.** Could be reopened with a corrected lag rule.
+**Reversal conditions.** Could be reopened with a corrected lag rule. Tried on 2026-12-01 with the deficit drawn from the resource (C-030), which did not remove the defect; C-019 stays refuted.
 
 ### C-022 Steady depletion harms the interdependent society more
 **Status:** Refuted (2026-12-01)

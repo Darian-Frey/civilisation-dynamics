@@ -35,7 +35,7 @@ Entries BUG-001 to BUG-004 were found during the sessions of 2026-11-30 and 2026
 **Severity:** medium (limits what C-019 can say)
 **Description.** With lagged shedding, failures occur at a rate proportional to the excess over budget and nothing else constrains the society. At small sigma it sits far above its budget for the whole run, which no real society could do, and the collapses seen there are a product of the rule.
 **Reproduction.** `python3 src/lag.py`; compare size ÷ budget at sigma = 0.002 with sigma = 0.5.
-**Notes.** A fix would make the shortfall cost something while it lasts (drawing down stores or the resource faster). C-019 is recorded as refuted at plausible lags and could be reopened once this is fixed. See AV-011. The engine (`src/engine.py`, option `lag`) keeps this behaviour so that it agrees with `lag.py` (D-022); a fix belongs there.
+**Notes.** A fix would make the shortfall cost something while it lasts (drawing down stores or the resource faster). C-019 is recorded as refuted at plausible lags and could be reopened once this is fixed. See AV-011. The engine (`src/engine.py`, option `lag`) keeps this behaviour so that it agrees with `lag.py` (D-022); a fix belongs there. A first fix, drawing the deficit from the resource (engine option `deficit`, C-030), did not remove the defect: once the stock is gone the cost stops, and the lagged shedding rate alone cannot bring the society within budget (D-023). The next candidate is to shed at once whenever the deficit can no longer be paid.
 
 ### BUG-004: Floors in the population integration pin the collapsed state
 **Status:** open

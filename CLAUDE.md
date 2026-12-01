@@ -35,7 +35,7 @@ A mathematical model of the rise and fall of societies: a growing dependency gra
 2. IMP-002 — done 2026-12-01: era table and Proposition 5 fit reproduced; cause shapes reconstructed (1.53 and 0.95 against 1.57 and 0.91, keyword lists lost). See IMPROVEMENTS.md.
 3. F-012 / RM-H2 — done 2026-12-01 (D-021): C-016 and C-018 refuted, C-007, C-008, C-015, C-021 supported, C-029 supported on seeds 11 to 30.
 4. F-014 / IMP-004 — done 2026-12-01: `tests/`, 24 tests, tolerances from the falsification conditions (TESTING.md). Invariant 7 is not yet tested (needs F-013).
-5. F-013 / IMP-001 — done 2026-12-01 (D-022): `src/engine.py`; use it for new single-society work. Remaining in Phase 1: BUG-003, BUG-004, RM-D1.
+5. F-013 / IMP-001 — done 2026-12-01 (D-022): `src/engine.py`; use it for new single-society work. Remaining in Phase 1: BUG-003 (a resource-cost fix failed, D-023; next try shedding at once when the deficit cannot be paid), BUG-004, RM-D1.
 
 In parallel, on the research side, **RM-M4 (irreversible losses)** is in progress with no prediction pending: C-026 supported, C-025 and C-027 refuted (D-019, D-020). Any further RM-M4 claim needs a prediction recorded first; patterns seen in a few seeds need fresh seeds to test them (D-020).
 

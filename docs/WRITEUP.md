@@ -679,6 +679,7 @@ A depletable resource acts on this model as a lower budget and nothing more, sto
 - *A very long lag destroys the resource, but only for the loosely connected society.* With k = 1 and an unsustainable draw, lags of 100 or more ran the stock to its floor and it never recovered. With k = 3 this did not happen, because each failure removes a large block of dependents and brings the society back within budget.
 - *That outcome exposes a flaw.* After the stock was destroyed the society carried on at 70% to 90% of its natural size, far over budget. In this version being over budget costs only a failure rate, so a slow enough rate lets a society ignore its resources. The result is an artefact of the lag rule and not a finding about societies.
 - *Overshoot needs something else.* Classic overshoot comes from growth that continues after resources start to fall. That calls for a population with its own momentum, which the model does not have.
+- *Charging the deficit to the resource does not fix the flaw.* In a later test (C-030, refuted; D-023) each unfunded institution drew on the stock as well, over 10 seeds per setting. Once the stock was gone that cost stopped, and the society again sat far over budget at long lags. One unpredicted result: under this rule the society with one dependency per institution destroyed its resource and collapsed at a lag of only 20 time units in all 10 seeds, while the society with three resisted, because its cascades shed load quickly. That is not yet a tested result.
 
 **Limits.**
 
