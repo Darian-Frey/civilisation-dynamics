@@ -68,7 +68,7 @@ There is no library and no shared engine. `src/` holds 37 Python scripts written
 | `subsets.py` | Search for the study's 324 and 291 cases; refit of the study's curve | Comparison with historical data | No arguments |
 | `lemma1.py` | Lemma 1 with 150,000 founders per value | Lock-in: proofs | `lemma1.py [N]`; imports `lockin` |
 | `popfree.py` | Population equations integrated without floors | Population | `popfree.py [p0]` |
-| `multiseed.py` | F-012: every simulation claim over 10 seeds against its falsification conditions | | `multiseed.py SECTION ...` (core, structure, shock, cycles, deplete, tech, culture, harvest, world); loads functions from the older scripts without running them |
+| `multiseed.py` | F-012: every simulation claim over 10 seeds against its falsification conditions | | `multiseed.py SECTION ...` (core, structure, shock, cycles, deplete, tech, culture, harvest, world; c029 uses seeds 11 to 30); loads functions from the older scripts without running them |
 | `irrev_tech.py` | `res3.py` technology with a finite pool of kinds lost for good on failure | Not yet in the write-up (C-025) | `irrev_tech.py [--K ...] [--seeds ...] [--T ...] [--out FILE]`; `--check` reproduces `results/e3b.txt`; `--c027` runs C-027 |
 | `irrev_res.py` | `res.py` resource with no regrowth, depletion from a settled society | Not yet in the write-up (C-026) | `irrev_res.py [--k ...] [--seeds ...] [--out FILE]` |
 

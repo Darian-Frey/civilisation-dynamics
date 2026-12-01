@@ -397,6 +397,7 @@ Entries D-001 to D-009 were made during the sessions of 2026-11-30 and 2026-12-0
 - C-018 is Refuted: at 3% renewal 2 major collapses occurred in 300,000 time units, where it said renewal ends collapse. Its parts (a) and (b) held. The renewal finding is restated as C-029, Proposed, for testing on seeds 11 to 30.
 - C-007, C-008, C-015 and C-021 move from Proposed to Supported: no condition fired.
 - C-004, C-009, C-010 and C-017 stay Supported, now on 10 seeds.
+- Follow-up the same day: C-029 was run on seeds 11 to 30 and held (99.5% reduction against a 90% threshold); it is Supported.
 
 **Consequences.**
 - No simulation claim now rests on a single run.

@@ -1,0 +1,5 @@
+== c029 (seeds 11-30)
+Soft rule, natural size 300, budget 0.8, 30000 time units, seeds 11-30
+   no renewal: 1.366 major collapses per 1000 (sd 0.184)
+   3% renewal: 0.0068 per 1000 (sd 0.0139); major collapses per seed [0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+   rate with renewal / without: 0.0050 (reduction 99.5%)  C-029 fires if above 0.10: holds

@@ -381,7 +381,22 @@ def sec_world(out):
     return dict(shapes=shp, best_half=list(best), ks=float(ks), targets=[TOT.tolist(), SHARE.tolist()])
 
 
-SECTIONS = dict(core=sec_core, structure=sec_structure, shock=sec_shock, cycles=sec_cycles, deplete=sec_deplete,
+# ---------------------------------------------------------------- c029: C-029 (fresh seeds 11-30)
+def sec_c029(out):
+    seeds = list(range(11, 31))
+    base = dict(retire=1.0, tau=0.05, eps=0.5, repair=0.0, renew=0.0)
+    res = pmap(job_culture, [("soft", c, s) for c in (base, dict(base, renew=0.03)) for s in seeds])
+    r0 = [x[3] for x in res if dict(x[1])["renew"] == 0.0]; r3 = [x[3] for x in res if dict(x[1])["renew"] == 0.03]
+    m3 = [x[4] for x in res if dict(x[1])["renew"] == 0.03]
+    share = mean(r3)/mean(r0)
+    out(f"Soft rule, natural size 300, budget 0.8, 30000 time units, seeds 11-30")
+    out(f"   no renewal: {mean(r0):.3f} major collapses per 1000 (sd {sd(r0):.3f})")
+    out(f"   3% renewal: {mean(r3):.4f} per 1000 (sd {sd(r3):.4f}); major collapses per seed {m3}")
+    out(f"   rate with renewal / without: {share:.4f} (reduction {100*(1 - share):.1f}%)  C-029 fires if above 0.10: {'FIRES' if share > 0.10 else 'holds'}")
+    return dict(seeds=seeds, none=r0, renew=r3, majors_renew=m3, share=share)
+
+
+SECTIONS = dict(c029=sec_c029, core=sec_core, structure=sec_structure, shock=sec_shock, cycles=sec_cycles, deplete=sec_deplete,
                 tech=sec_tech, culture=sec_culture, harvest=sec_harvest, world=sec_world)
 
 if __name__ == "__main__":
@@ -389,7 +404,7 @@ if __name__ == "__main__":
     for name in sys.argv[1:]:
         lines = []
         def out(s): print(s, flush=True); lines.append(s)
-        out(f"== {name} (seeds {SEEDS[0]}-{SEEDS[-1]})")
+        out(f"== {name} (seeds {'11-30' if name == 'c029' else f'{SEEDS[0]}-{SEEDS[-1]}'})")
         data = SECTIONS[name](out)
         open(os.path.join(RESULTS, f"multiseed_{name}.txt"), "w").write("\n".join(lines) + "\n")
         json.dump(data, open(os.path.join(RESULTS, f"multiseed_{name}.json"), "w"), indent=1, default=str)

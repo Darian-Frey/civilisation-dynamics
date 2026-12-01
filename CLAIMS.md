@@ -269,7 +269,7 @@ Data: Scheffer et al. (2023), *PNAS* 120(48), supplementary files sd01 (Seshat) 
 **Reversal conditions.** Refuted if the condition fires on a rerun or a larger set of settings.
 
 ### C-029 Under the soft rule, renewing foundations cuts collapse by over 90%
-**Status:** Proposed
+**Status:** Supported
 **Domain:** Simulation
 **Authors:** Shane Hartley, Claude (drafted 2026-12-01)
 **Related:** F-006, C-018, D-021, AV-001
@@ -282,7 +282,7 @@ Data: Scheffer et al. (2023), *PNAS* 120(48), supplementary files sd01 (Seshat) 
 
 **Falsification conditions.** The mean rate at 3% renewal is above 10% of the mean rate without renewal.
 
-**Current evidence.** None on seeds 11 to 30. On seeds 1 to 10 the reduction was over 99% (C-018).
+**Current evidence.** `src/multiseed.py c029`, seeds 11 to 30 (`results/multiseed_c029.txt` and `.json`): 1.366 major collapses per 1,000 time units without renewal (sd 0.184) and 0.0068 with 3% renewal (sd 0.014; 4 collapses in 600,000 time units), a ratio of 0.005, a reduction of 99.5%. The condition did not fire. On seeds 1 to 10 the reduction was also over 99% (C-018).
 
 **Reversal conditions.** Refuted if the condition fires.
 

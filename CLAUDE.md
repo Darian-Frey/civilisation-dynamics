@@ -34,7 +34,7 @@ A mathematical model of the rise and fall of societies: a growing dependency gra
 
 1. RM-H1 — done 2026-12-01: committed and pushed to the public GitHub repository, MIT for code and CC BY 4.0 for documents (D-017). D-010 is settled: the repository is the master copy (D-018).
 2. IMP-002 — done 2026-12-01: era table and Proposition 5 fit reproduced; cause shapes reconstructed (1.53 and 0.95 against 1.57 and 0.91, keyword lists lost). See IMPROVEMENTS.md.
-3. F-012 / RM-H2 — done 2026-12-01 (D-021): C-016 and C-018 refuted, C-007, C-008, C-015, C-021 supported, C-029 proposed for seeds 11 to 30.
+3. F-012 / RM-H2 — done 2026-12-01 (D-021): C-016 and C-018 refuted, C-007, C-008, C-015, C-021 supported, C-029 supported on seeds 11 to 30.
 4. F-014 / IMP-004 — tests with tolerances from the falsification conditions.
 
 In parallel, on the research side, **RM-M4 (irreversible losses)** is in progress with no prediction pending: C-026 supported, C-025 and C-027 refuted (D-019, D-020). Any further RM-M4 claim needs a prediction recorded first; patterns seen in a few seeds need fresh seeds to test them (D-020).

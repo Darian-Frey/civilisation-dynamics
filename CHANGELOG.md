@@ -28,6 +28,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No version has be
 - 2026-11-30 — Theorems 1 and 2 and their checks (`src/checks.py`); C-001, C-002.
 
 ### Changed
+- 2026-12-01 — C-029 Supported on seeds 11 to 30 (`results/multiseed_c029.*`).
 - 2026-12-01 — After the multi-seed reruns (D-021): C-016 and C-018 Refuted; C-007, C-008, C-015, C-021 Supported; write-up corrected on stores and renewal.
 - 2026-12-01 — C-027 Refuted on 20 new seeds (D-020); write-up updated with the result and the near-independent destruction of copies.
 - 2026-12-01 — C-026 Supported; C-025 Refuted, moved to refuted claims (D-019).
