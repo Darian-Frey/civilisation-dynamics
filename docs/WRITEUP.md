@@ -809,7 +809,7 @@ The condition fails when the draw is heavy and the population responds slowly. T
 
 ## Irreversible losses
 
-A resource that never regrows produces a slow, predictable decline rather than a cliff, with collapses growing more frequent as the budget falls. Technology that cannot be re-created once destroyed makes the collapses that destroy it deeper, but in these runs it did not clearly make collapse more frequent than never having had it. Results are simulation over 10 seeds per case, each tested against a prediction recorded before the run.
+A resource that never regrows produces a slow, predictable decline rather than a cliff, with collapses growing more frequent as the budget falls. Technology that cannot be re-created once destroyed makes the collapses that destroy it deeper, but in these runs it did not clearly make collapse more frequent than never having had it. Results are simulation over 10 or 20 seeds per case, each tested against a prediction recorded before the run.
 
 **A resource that does not regrow** (C-026). Definition 15 with no regrowth (g = 0), N₀ = 600, B = 1.3, d = 0.005. The stock is held at 1 until the society settles, then depletion starts at t₀. While the society is at its natural size the stock falls as e^(−d(t − t₀)), so the budget meets the natural size at t₁ ≈ t₀ + ln(B)/d. From then on crises hold the society at a share β of its budget, and
 
@@ -843,7 +843,16 @@ L is the mean number of kinds lost per major collapse in the same run.
 - *Knowledge goes in a few collapses.* Every kind was lost within about 0.6 K/L major collapses, faster than predicted, probably because kinds are also lost in minor crises.
 - *Its loss deepens collapse.* A major collapse that destroys technology removes about 81% to 84% of the society, against 73% without technology, because losing technology lowers the budget in the middle of the crisis.
 - *The prediction that losing it is worse than never having had it failed.* Collapses were more frequent while knowledge was being lost for every K, but by less than the variation between seeds (C-025, condition (c)).
-- *Duplication may matter more than quantity.* Larger pools were lost in more seeds. With about 35 technologies held, 20 kinds leave nearly two copies of each and 80 kinds fewer than one, and a kind with copies spread through the society rarely loses them all in one crisis. This is stated as C-027 and has not been tested.
+- *A pattern that did not replicate.* In these 10 seeds larger pools were used up more often, which suggested that duplication of knowledge matters more than its quantity. Recorded as C-027 and tested on 20 new seeds with K from 10 to 160, the trend did not appear: the share of seeds that used up the pool was 0.70, 0.85, 0.60, 0.75 and 0.85 (C-027, refuted).
+- *Copies are destroyed almost independently.* In a major collapse that destroys a fraction f of the technologies held, a kind with c copies at its onset was lost with probability close to f^c:
+
+| Copies at onset | Kinds | Share lost | Expected, f^c |
+| --- | --- | --- | --- |
+| 1 | 3,941 | 0.632 | 0.668 |
+| 2 | 1,556 | 0.434 | 0.483 |
+| 3 | 826 | 0.320 | 0.360 |
+
+  The observed share is below the expected one at every copy count up to about 40, so kinds survive slightly more often than independent destruction implies. The reason is not known.
 
 **Limits.**
 

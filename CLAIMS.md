@@ -314,7 +314,7 @@ Data: Scheffer et al. (2023), *PNAS* 120(48), supplementary files sd01 (Seshat) 
 
 ### Irreversible losses
 
-Predictions for roadmap avenue RM-M4, each recorded before the run that tests it. C-025 and C-026 were drafted by Claude on 2026-12-01, revised after review by the author and run the same day; C-025 was refuted and is under Withdrawn / refuted claims.
+Predictions for roadmap avenue RM-M4, each recorded before the run that tests it. C-025 and C-026 were drafted by Claude on 2026-12-01, revised after review by the author and run the same day; C-025 was refuted, and so was C-027, which arose from it. Both are under Withdrawn / refuted claims.
 
 ### C-026 A resource that does not regrow gives a slow decline, not a cliff
 **Status:** Supported
@@ -335,11 +335,15 @@ Predictions for roadmap avenue RM-M4, each recorded before the run that tests it
 
 **Reversal conditions.** Refuted if any condition fires.
 
+## Withdrawn / refuted claims
+
+Predictions made before a run and contradicted by it. Recorded in D-015, D-019 and D-020.
+
 ### C-027 How widely knowledge is duplicated, not how much there is, decides how soon it is lost
-**Status:** Proposed
+**Status:** Refuted (2026-12-01)
 **Domain:** Simulation
 **Authors:** Shane Hartley (direction), Claude (drafted 2026-12-01)
-**Related:** RM-M4, C-025, D-019, AV-001
+**Related:** RM-M4, C-025, D-019, D-020, AV-001
 
 **Origin.** An unpredicted pattern in the C-025 runs: with about 35 technologies held, a pool of 80 kinds was used up in 9 of 10 seeds and a pool of 20 in only 6. The claim is stated before any run designed to test it, and is tested on new seeds only.
 
@@ -351,13 +355,9 @@ Predictions for roadmap avenue RM-M4, each recorded before the run that tests it
 
 **Falsification conditions.** (a) The share of seeds that use up the pool is not higher at K = 160 than at K = 10, or falls between two successive values of K by more than 0.2. (b) Pooling all major collapses across seeds and K, for c = 1, 2 and 3 the observed share of kinds lost differs from the expected share by more than 0.1. The expected share is the mean of f^c over those collapses, weighted by the number of kinds with c copies in each, which is the exact expectation if copies are destroyed independently. Major collapses are counted after a burn-in of 500 time units, as for C-025.
 
-**Current evidence.** None. Script: `src/irrev_tech.py --c027`, which records copies per kind at the onset of each crisis; not yet run.
+**Current evidence.** Fired. `src/irrev_tech.py --c027`, 20 seeds (11 to 30) per K, `results/irrev_c027.txt` and `.json`; the script and this statement were committed before the run (f7be3a4). Condition (a) fired: the share of seeds that used up the pool was 0.70, 0.85, 0.60, 0.75 and 0.85 for K = 10, 20, 40, 80 and 160, higher at K = 160 than at K = 10 but falling by 0.25 between K = 20 and K = 40. There is no consistent trend; the rise seen in the C-025 runs on 10 seeds did not replicate. Condition (b) did not fire: for c = 1, 2 and 3 the share of kinds lost was 0.632, 0.434 and 0.320 against 0.668, 0.483 and 0.360 expected (differences −0.036, −0.049, −0.041, over 3,941, 1,556 and 826 kinds). Unpredicted: the observed share lies below the independent expectation at every copy count from 1 to about 40, by 0.02 to 0.08, so kinds survive slightly more often than independent destruction implies. Recorded in D-020.
 
-**Reversal conditions.** Refuted if either condition fires.
-
-## Withdrawn / refuted claims
-
-Predictions made before a run and contradicted by it. Recorded in D-015 and D-019.
+**Reversal conditions.** Part 1 could be reopened only with a mechanism that predicts a trend and enough seeds to detect it; part 2 could be restated as its own claim, including the systematic shortfall.
 
 ### C-025 Knowledge that cannot be rebuilt is lost in a few collapses, and losing it is worse than never having had it
 **Status:** Refuted (2026-12-01)

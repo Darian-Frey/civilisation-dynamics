@@ -60,7 +60,7 @@ There is no library and no shared engine. `src/` holds 28 standalone Python scri
 | `culture.py` | Cultural settings, two-of-three rule (Definition 18) | Cultural settings | `culture.py MODE BUDGET` |
 | `culture_soft.py` | Cultural settings under failure rule m, with renewal | Cultural settings | `culture_soft.py M BUDGET T` |
 | `pop.py` | Population and resource (Definition 19) | Population | `pop.py A`, `B` or `C`; floors (BUG-004) |
-| `irrev_tech.py` | `res3.py` technology with a finite pool of kinds lost for good on failure | Not yet in the write-up (C-025) | `irrev_tech.py [--K ...] [--seeds ...] [--T ...] [--out FILE]`; `--check` reproduces `results/e3b.txt` |
+| `irrev_tech.py` | `res3.py` technology with a finite pool of kinds lost for good on failure | Not yet in the write-up (C-025) | `irrev_tech.py [--K ...] [--seeds ...] [--T ...] [--out FILE]`; `--check` reproduces `results/e3b.txt`; `--c027` runs C-027 |
 | `irrev_res.py` | `res.py` resource with no regrowth, depletion from a settled society | Not yet in the write-up (C-026) | `irrev_res.py [--k ...] [--seeds ...] [--out FILE]` |
 
 Dependencies between scripts: `life.py` and `harshgaps.py` import `cycles`; `worldfit.py` and `worldrun.py` import `world`. Everything else stands alone.
@@ -91,6 +91,7 @@ On 2026-12-01 every file except the `ser*` and world-model files was regenerated
 | `cu1.txt` | Cultural settings, one at a time | `culture.py one 0.8` |
 | `cu2.txt` | Cultural settings, factorial | `culture.py fact 0.8` (any argument other than `one`) |
 | `irrev_tech.txt`, `irrev_tech.json` | C-025, 10 seeds, K = 20, 40, 80 and baseline | `irrev_tech.py --procs 8 --out ../results/irrev_tech.json` (text is stdout) |
+| `irrev_c027.txt`, `irrev_c027.json` | C-027, 20 seeds (11 to 30), K = 10 to 160 | `irrev_tech.py --c027 --procs 12 --out ../results/irrev_c027.json` (text is stdout) |
 | `irrev_res.txt`, `irrev_res.json` | C-026, 10 seeds, k = 1 and 3 | `irrev_res.py --procs 8 --out ../results/irrev_res.json` (text is stdout) |
 
 Not verified:

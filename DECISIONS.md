@@ -364,3 +364,21 @@ Entries D-001 to D-009 were made during the sessions of 2026-11-30 and 2026-12-0
 **Consequences.** The "great filter" reading of irreversible knowledge loss is not supported at this setting: losing technology deepens the collapses in which it is lost, but does not clearly make collapse more frequent than never having had it. A resource that does not regrow produces a predictable slow decline, not a cliff.
 
 **Reversal conditions.** C-025 part 3 may be reopened as a new claim with a test of greater power.
+
+### D-020 C-027 refuted: a pattern seen in 10 seeds did not replicate
+**Decided:** 2026-12-01
+**Recorded:** 2026-12-01
+**Status:** Accepted
+**Authors:** Shane Hartley, Claude
+**Related:** C-027, C-025, D-019, AV-001
+
+**Context.** C-027 arose from an unpredicted pattern in the C-025 runs: larger pools of technology were used up in more of the 10 seeds. It was recorded before a test on 20 new seeds (commit f7be3a4) and run on 2026-12-01 (`results/irrev_c027.*`).
+
+**Decision.** C-027 is Refuted. Condition (a) fired: the share of seeds that used up the pool showed no consistent trend with K and fell by 0.25 between K = 20 and K = 40. Condition (b) held: copies of a kind are destroyed close to independently, with the share lost within 0.05 of f^c for c = 1 to 3.
+
+**Consequences.**
+- The C-025 pattern was most likely noise. A share estimated from 10 or 20 seeds varies by about ±0.1 from chance alone, so patterns of that size across a few settings are not evidence. This is AV-001 in practice: a new hypothesis drawn from a few seeds needs a fresh test before it is reported.
+- Independent destruction of copies is a usable approximation for kinds with few copies. Kinds survive slightly more often than it predicts at every copy count, a pattern not yet explained.
+- RM-M4 has no further prediction pending.
+
+**Reversal conditions.** As in C-027.
