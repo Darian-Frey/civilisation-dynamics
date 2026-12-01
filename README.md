@@ -35,7 +35,7 @@ civilisation-dynamics/
 └── *.md        project documentation
 ```
 
-The write-up is authored as a Claude document outside the repository; `docs/WRITEUP.md` is an export of it taken on 2026-12-01 (see D-010).
+`docs/WRITEUP.md` is the write-up of record (D-018). It began as an export of a Claude document, which is now archived.
 
 ## Documentation
 

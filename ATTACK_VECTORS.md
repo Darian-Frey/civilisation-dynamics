@@ -97,9 +97,9 @@ Most detection here is not yet implemented. That is stated on each entry and is 
 
 ### AV-013 The write-up and the repository drifting apart
 **Severity:** Major
-**Description.** The write-up is authored outside the repository and exported into `docs/`. The roadmap exists both as `ROADMAP.md` and as a tab. Either copy can go stale.
-**Detection.** Manual / structural review at the end of each session: re-export the write-up; compare the avenue list in `ROADMAP.md` with the tab.
-**Related decisions.** D-010.
+**Description.** Until 2026-12-01 the write-up was authored outside the repository and exported into `docs/`, and the roadmap existed both as `ROADMAP.md` and as a tab. Since D-018 the repository is the only master copy; the remaining risk is that someone edits the archived Claude document and expects the change to count.
+**Detection.** Structural: the archived document carries a notice pointing to the repository. Manual: nothing in the project cites the document as a source.
+**Related decisions.** D-010, D-018.
 
 ### AV-014 Numbers with no saved script or output
 **Severity:** Major

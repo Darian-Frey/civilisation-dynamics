@@ -59,7 +59,7 @@ Research-driven: phases are ordered by what must be true before the next piece o
 
 ## Backlog
 
-All open and completed avenues. IDs carry the prefix `RM-` so that data avenues (RM-D1…) cannot be confused with decisions (D-001…); see D-013. The same list, without the prefix, is the Roadmap tab of the write-up; this file is the source of truth and the tab is updated from it (D-010).
+All open and completed avenues. IDs carry the prefix `RM-` so that data avenues (RM-D1…) cannot be confused with decisions (D-001…); see D-013. This file is the only roadmap. The Roadmap tab of the archived Claude document is no longer updated (D-018).
 
 Priority is Next, Soon or Later. Status uses the standard's vocabulary.
 

@@ -186,7 +186,7 @@ Entries D-001 to D-009 were made during the sessions of 2026-11-30 and 2026-12-0
 ### D-010 The write-up lives in a Claude document; the repository holds a snapshot and the roadmap of record
 **Decided:** 2026-12-01
 **Recorded:** 2026-12-01
-**Status:** Proposed
+**Status:** Superseded by D-018
 **Authors:** Claude (awaiting adjudication by Shane Hartley)
 **Related:** AV-013, ROADMAP.md, docs/WRITEUP.md
 
@@ -325,3 +325,24 @@ Entries D-001 to D-009 were made during the sessions of 2026-11-30 and 2026-12-0
 - Ends the exemption in D-011.
 
 **Reversal conditions.** A change of licence needs the author's decision and a new entry; material already published stays available under the terms it was published with.
+
+### D-018 The repository is the master copy of everything; the Claude document is retired
+**Decided:** 2026-12-01
+**Recorded:** 2026-12-01
+**Status:** Accepted
+**Authors:** Shane Hartley
+**Related:** D-010, AV-013, IMP-006, docs/WRITEUP.md, ROADMAP.md
+
+**Context.** D-010 proposed keeping the write-up in a Claude document and exporting it to the repository each session. The repository is now public and under version control (D-017), and two copies can drift (AV-013).
+
+**Options.** As in D-010: A, the Claude document as master; B, the repository as master and the document retired; C, the split proposed in D-010.
+
+**Decision.** Option B. `docs/WRITEUP.md` is the write-up of record and is edited directly. `ROADMAP.md` is the only roadmap. The Claude document (write-up and Roadmap tab) is kept as an archive, marked as no longer updated, and receives no further edits.
+
+**Consequences.**
+- The write-up has history and review through git, and the repository is self-contained.
+- The two embedded charts did not survive the export; until they are rebuilt from `results/` (IMP-006) the write-up shows a note in their place.
+- The document's comment threads are no longer a channel; it had none open on 2026-12-01.
+- AV-013 is reduced to the risk that someone edits the archived document.
+
+**Reversal conditions.** Revisit if a document tool that stays in sync with the repository becomes available.

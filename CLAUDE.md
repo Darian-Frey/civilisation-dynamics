@@ -32,7 +32,7 @@ A mathematical model of the rise and fall of societies: a growing dependency gra
 
 **Phase 1: Consolidation** (ROADMAP.md). In order:
 
-1. RM-H1 — done 2026-12-01: committed and pushed to the public GitHub repository, MIT for code and CC BY 4.0 for documents (D-017). D-010 still awaits the author's ruling.
+1. RM-H1 — done 2026-12-01: committed and pushed to the public GitHub repository, MIT for code and CC BY 4.0 for documents (D-017). D-010 is settled: the repository is the master copy (D-018).
 2. IMP-002 — save the inline analyses as scripts. Accept when the Chinese-era table, the cause-specific shapes (1.57 and 0.91) and the Proposition 5 fit (q = 0.71 per 1,000 years, r = 0.0053 for MOROS-321) are regenerated, or each difference is explained.
 3. F-012 / RM-H2 — rerun every simulated figure in CLAIMS.md over at least 10 seeds; revise claim statuses.
 4. F-014 / IMP-004 — tests with tolerances from the falsification conditions.
@@ -66,7 +66,7 @@ No test suite yet. Data files and all other commands: BUILD.md.
 - Bugs and improvements are **logged when found, not silently acted on** (BUGS.md, IMPROVEMENTS.md). The author decides.
 - Decisions drafted by an AI partner go in as **Proposed** and wait for the author.
 - New work on the model: add or update the claim first, then the script, then the write-up, then ROADMAP.md and CHANGELOG.md.
-- The write-up is authored in the Claude document and re-exported to `docs/WRITEUP.md` at the end of a session (D-010, Proposed). Do not edit `docs/WRITEUP.md` by hand.
+- `docs/WRITEUP.md` is the write-up of record and is edited directly; `ROADMAP.md` is the only roadmap (D-018). The Claude document is an archive: do not edit it or sync to it.
 - Python: standard library where possible; fixed seeds; one `run(...)` function per script.
 - Commit messages: imperative summary line, with the IDs touched (for example `Add era analysis script (IMP-002, C-013)`).
 

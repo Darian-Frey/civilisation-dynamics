@@ -4,7 +4,7 @@ Nov 30, 2026 · @Shane Hartley
 
 A civilisation is modelled as a growing dependency graph of institutions, each with a permanent maintenance cost, under a fixed energy budget. One dimensionless number, the load factor ρ = λμ/(δĒ), separates collapse in linear time (ρ > 1) from lifetimes that are exponentially long (ρ < 1). When institutions with dependents cannot be retired, the threshold tightens to ρ < 1/(ke): proved in a mean-field model for k = 1, conjectured for k ≥ 2.
 
-Open avenues and what has been done are tracked in Roadmap.
+Open avenues and what has been done are tracked in [ROADMAP.md](../ROADMAP.md).
 
 ## Notation
 
@@ -350,7 +350,7 @@ When going over budget triggers failures, the model produces repeated cycles wit
 
 **Definition 12 (Crisis).** Retirement is constrained, every institution costs 1, and the budget carries n̄ institutions. Whenever N exceeds n̄, institutions fail at random, each taking all its dependents with it, until N ≤ n̄. One such episode is a crisis. A crisis that removes at least half of the society is a major collapse.
 
-&#91;embedded content: Simulation · k = 3, ν = 300, δ = 1, budget at 95% of the natural size keν · lowest value in each 10-unit interval\]
+*Chart not yet reproduced here (IMP-006): simulation, k = 3, ν = 300, δ = 1, budget at 95% of the natural size keν, lowest value in each 10-unit interval. Data: `results/ser3.json`.*
 
 Each cycle repeats the same shape. A major collapse here is a single crisis that removes at least half of the society; the smaller dips are crises the society survives.
 
@@ -585,7 +585,7 @@ The simulated and observed lifespan distributions differ by at most 0.031 in cum
 
 **What the model does on its own.**
 
-&#91;embedded content: Simulation · 576 sites, k = 4, r = 0.0015, a = 0.002, q = 0.0014 per year · a 10,000-year window sampled every 40 years\]
+*Chart not yet reproduced here (IMP-006): simulation, 576 sites, k = 4, r = 0.0015, a = 0.002, q = 0.0014 per year, a 10,000-year window sampled every 40 years. Data: probably `results/worldseries.json` (not verified).*
 
 - *Empires rise slowly and fall at once.* Conquest gathers territory over roughly a thousand years. When the large state collapses it breaks into many new states, and the process restarts. One state held over half the world 31% of the time.
 - *Eras emerge.* Conquests per century varied 19 times more than chance would give. The risk of conquest in a given century ranged from 1.0 to 5.0 per 1,000 state-years between the 5th and 95th percentiles. The cause is the break-ups: each creates a cohort of equally strong new states, which cannot conquer one another until their foundations start to differ.

@@ -61,3 +61,13 @@ Effort vocabulary: trivial | small | medium | large.
 **Proposal.** Port the engine to C++ or Rust with Python bindings, or vectorise with numpy where the structure allows.
 **Trade-offs.** A second implementation to keep in agreement with the first. Dynamic graph updates do not vectorise well, so the numpy route may gain little. Premature while the model is still changing every session.
 **Notes.** Depends on IMP-001.
+
+### IMP-006: Rebuild the two charts lost in the export of the write-up
+**Status:** suggested
+**Found:** 2026-12-01, when making the repository the master copy (D-018)
+**Location:** `docs/WRITEUP.md` (Collapse from within; A world of competing states)
+**Effort:** small
+**Description.** The write-up's two embedded charts, the collapse cycle and the world-model time series, were live widgets in the Claude document and became text placeholders in the export.
+**Proposal.** A script that draws each chart from `results/ser3.json` and the world-model series as an SVG in `docs/figures/`, embedded in the write-up.
+**Trade-offs.** Adds a plotting dependency (matplotlib) or hand-written SVG. The world chart's source file has not been verified against its command.
+**Notes.** Until then the write-up carries a note in place of each chart.
