@@ -314,39 +314,49 @@ Data: Scheffer et al. (2023), *PNAS* 120(48), supplementary files sd01 (Seshat) 
 
 ### Irreversible losses
 
-Predictions for roadmap avenue RM-M4, recorded before any run. Drafted by Claude on 2026-12-01 and awaiting the author's review; the wording, parameters and tolerances may be amended until the first run, and not after.
+Predictions for roadmap avenue RM-M4, recorded before any run. Drafted by Claude on 2026-12-01 and revised after review by the author the same day. They may be amended until the first run, and not after.
 
-### C-025 Knowledge that cannot be rebuilt drives the society to its technology-free collapse rate
+### C-025 Knowledge that cannot be rebuilt is lost in a few collapses, and losing it is worse than never having had it
 **Status:** Proposed
 **Domain:** Simulation
-**Authors:** Claude (drafted 2026-12-01; awaiting review by Shane Hartley)
+**Authors:** Shane Hartley (review), Claude (drafted and revised 2026-12-01)
 **Related:** RM-M4, C-017, F-005, D-008, AV-001
 
-**Setting.** Definition 17 (as in `src/res3.py tech`) with k = 3, budget without technology 0.9 times natural size, ε = 0 and b = 5, changed in one respect: technologies come from a finite pool of K = 40 distinct kinds, and a kind whose last instance is destroyed by failure (not by retirement) can never be created again. In the reversible baseline this setting had no major collapse in 8,000 time units.
+**Setting.** Definition 17 as in `src/res3.py tech`: k = 3, harsh failure rule, budget without technology 0.9 times natural size, 5% of new institutions are technologies, b = 5, ε = 0.5, technologies retirable. Changed in one respect: there is a finite pool of K kinds of technology. Each new technology is of a kind drawn uniformly from the kinds not yet lost. A kind is lost for good when its last living instance is destroyed by failure; retirement never loses a kind. Once every kind is lost, arrivals that would have been technologies are ordinary institutions. K = 20, 40 and 80. Runs of 40,000 time units. The comparison society has no technology (b = 0), same seeds.
 
-**Statement.** Each major collapse destroys most of the technology held (21 to 26 of 26 to 35 in the reversible runs), so the pool is exhausted within a few major collapses. After that the society's major-collapse rate returns to that of the society without technology (mean gap about 170 time units in the reversible runs), whatever the value of b. Irreversibility turns a society that technology had made safe into one that collapses as often as if it had never had technology.
+In the reversible runs at this setting (`results/e3b.txt`, one run) the mean gap between major collapses was 768 with technology and 170 without, and a major collapse destroyed about 26 of the 35 technologies held.
 
-**Falsification conditions.** Across 10 or more seeds: (a) fewer than half the seeds exhaust 90% of the pool within 10 major collapses or 20,000 time units; or (b) after exhaustion, the mean gap between major collapses differs from the no-technology mean gap by more than the spread between seeds.
+**Statement.**
+1. *Exhaustion.* The pool is used up within about K/L major collapses, where L is the mean number of kinds lost per major collapse, measured in the same run.
+2. *Deeper collapses.* Major collapses in which kinds are lost are deeper than major collapses in the society without technology, because losing technology lowers the budget during the crisis below the size the society grew to under ε = 0.5.
+3. *Worse than never having had it.* From the first major collapse that loses a kind until the pool is used up, major collapses are more frequent than in the society without technology.
+
+After the pool is used up the society is identical to the one without technology by construction, so nothing is predicted for that period.
+
+**Falsification conditions.** Across 10 or more seeds for each K: (a) the median number of major collapses to exhaustion lies outside 0.5 to 2 times K/L, or for K = 20 fewer than half the seeds use up the pool within 40,000 time units; (b) the mean loss in major collapses that lose at least one kind does not exceed the mean loss in major collapses of the society without technology by more than the spread between seeds; (c) the rate of major collapse between the first loss of a kind and exhaustion does not exceed that of the society without technology by more than the spread between seeds.
 
 **Current evidence.** None. No script exists.
 
-**Reversal conditions.** Refuted if either condition fires.
+**Reversal conditions.** Refuted if any condition fires. If (a) fires only through the number of copies held per kind, record that and restate the exhaustion law before rerunning.
 
 ### C-026 A resource that does not regrow gives a slow decline, not a cliff
 **Status:** Proposed
 **Domain:** Simulation
-**Authors:** Claude (drafted 2026-12-01; awaiting review by Shane Hartley)
+**Authors:** Shane Hartley (review), Claude (drafted and revised 2026-12-01)
 **Related:** RM-M4, C-016, C-020, F-005, MODEL.md Definition 15
 
-**Setting.** Definition 15 with no regrowth (g = 0), draw proportional to size, pristine budget B = 1.3 times natural size N₀, d = 0.005, k = 1 and k = 3, harsh failure rule.
+**Setting.** Definition 15 as in `src/res.py`, with no regrowth (g = 0) and draw proportional to size: natural size N₀ = 600, pristine budget B = 1.3 times N₀, d = 0.005, k = 1 and k = 3, harsh failure rule. The stock is held at 1 for 1,000 time units so that the society settles at its natural size, and depletion starts at t₀ = 1,000.
 
-**Statement.** The stock falls as e^(−dt) until the budget meets the natural size at t₁ = ln(B)/d. From then on the society is held at its budget, so the stock follows dρ/dt = −dBρ² and the size declines hyperbolically as N₀/(1 + d(t − t₁)), halving every further 1/d. There is no single permanent collapse as in Proposition 7. Instead, as the budget falls further below the natural size, major collapses become steadily more frequent, approaching the rates of the 60% row of the collapse-from-within table.
+**Statement.**
+1. *First phase.* While the society is at its natural size the stock falls as e^(−d(t − t₀)), so the budget meets the natural size at t₁ ≈ t₀ + ln(B)/d ≈ t₀ + 52.
+2. *Decline.* From t₁ crises hold the society at a roughly constant share β of its budget, measured as the time average of size over budget after t₁. Then dρ/dt = −dβBρ², and the size declines hyperbolically as βN₀/(1 + dβ(t − t₁)), halving roughly every 1/(dβ). There is no single permanent collapse as in Proposition 7.
+3. *More frequent collapses.* As the budget falls further below the natural size, major collapses become more frequent.
 
-**Falsification conditions.** Across 10 or more seeds: (a) the time-averaged size over any window of length 1/(2d) after t₁ differs from N₀/(1 + d(t − t₁)) by more than 15%; or (b) the major-collapse rate in the second 1/d after t₁ is not higher than in the first by more than the spread between seeds.
+**Falsification conditions.** Across 10 or more seeds for each k: (a) the measured t₁ − t₀ differs from ln(B)/d by more than 15%; (b) the time-averaged size over any window of length 1/(2d) between t₁ and t₁ + 3/d differs from βN₀/(1 + dβ(t − t₁)) by more than 15%; (c) the rate of major collapse in the second interval of length 1/d after t₁ is not higher than in the first by more than the spread between seeds.
 
-**Current evidence.** None. The decline law is derived from Definition 15 under the assumption that size tracks the budget; that assumption is part of what is tested.
+**Current evidence.** None. The decline law is derived from Definition 15 on the assumption that β stays constant as the budget falls; that assumption is part of what is tested.
 
-**Reversal conditions.** Refuted if either condition fires.
+**Reversal conditions.** Refuted if any condition fires.
 
 ## Withdrawn / refuted claims
 

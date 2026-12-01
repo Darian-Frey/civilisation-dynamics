@@ -23,6 +23,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No version has be
 - 2026-11-30 — Theorems 1 and 2 and their checks (`src/checks.py`); C-001, C-002.
 
 ### Changed
+- 2026-12-01 — C-025 and C-026 revised after review: C-025 moved to a setting that has crises (ε = 0.5), with K = 20, 40, 80 and a part true by construction dropped; C-026 starts depletion from a settled society and allows for the society sitting below its budget.
 - 2026-12-01 — The repository is the master copy of the write-up and roadmap; the Claude document is archived (D-018, superseding D-010). `docs/WRITEUP.md` now points to ROADMAP.md and marks the two missing charts (IMP-006).
 - 2026-12-01 — Project named `civilisation-dynamics` (D-016, superseding D-014).
 - 2026-12-01 — C-005 (Theorem 5) reattributed: the threshold was proved earlier by Fayolle, Krikun and Lasgouttes (AV-008).
