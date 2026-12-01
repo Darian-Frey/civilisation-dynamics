@@ -4,7 +4,7 @@ Describes the code as it is on 2026-12-01. Reasons are in [DECISIONS.md](DECISIO
 
 ## Overview
 
-There is no library and no shared engine. `src/` holds 26 standalone Python scripts written during exploration. Each defines a `run(...)` function and a small `__main__` block that prints results. Scripts were copied and extended as the model grew, so the same event loop appears in several of them with small differences (IMP-001, AV-012).
+There is no library and no shared engine. `src/` holds 28 standalone Python scripts written during exploration. Each defines a `run(...)` function and a small `__main__` block that prints results. Scripts were copied and extended as the model grew, so the same event loop appears in several of them with small differences (IMP-001, AV-012).
 
 ```
               write-up (docs/WRITEUP.md)
@@ -60,6 +60,8 @@ There is no library and no shared engine. `src/` holds 26 standalone Python scri
 | `culture.py` | Cultural settings, two-of-three rule (Definition 18) | Cultural settings | `culture.py MODE BUDGET` |
 | `culture_soft.py` | Cultural settings under failure rule m, with renewal | Cultural settings | `culture_soft.py M BUDGET T` |
 | `pop.py` | Population and resource (Definition 19) | Population | `pop.py A`, `B` or `C`; floors (BUG-004) |
+| `irrev_tech.py` | `res3.py` technology with a finite pool of kinds lost for good on failure | Not yet in the write-up (C-025) | `irrev_tech.py [--K ...] [--seeds ...] [--T ...] [--out FILE]`; `--check` reproduces `results/e3b.txt` |
+| `irrev_res.py` | `res.py` resource with no regrowth, depletion from a settled society | Not yet in the write-up (C-026) | `irrev_res.py [--k ...] [--seeds ...] [--out FILE]` |
 
 Dependencies between scripts: `life.py` and `harshgaps.py` import `cycles`; `worldfit.py` and `worldrun.py` import `world`. Everything else stands alone.
 

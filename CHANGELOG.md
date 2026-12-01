@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No version has be
 ## [Unreleased]
 
 ### Added
+- 2026-12-01 — `src/irrev_tech.py` (C-025) and `src/irrev_res.py` (C-026) for RM-M4, not yet run; how seeds are compared is written into both claims.
 - 2026-12-01 — `LICENSE` (MIT, code) and `LICENSE-DOCS` (CC BY 4.0, write-up, documentation and results) (D-017, superseding D-011); `.gitignore` for `data/` and Python caches.
 - 2026-12-01 — C-025 and C-026, the predictions for RM-M4 (irreversible losses), drafted as Proposed before any run.
 - 2026-12-01 — MODEL.md note on the unused numbers Theorem 4, Proposition 6 and Conjectures 1 and 2.

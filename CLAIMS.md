@@ -333,9 +333,9 @@ In the reversible runs at this setting (`results/e3b.txt`, one run) the mean gap
 
 After the pool is used up the society is identical to the one without technology by construction, so nothing is predicted for that period.
 
-**Falsification conditions.** Across 10 or more seeds for each K: (a) the median number of major collapses to exhaustion lies outside 0.5 to 2 times K/L, or for K = 20 fewer than half the seeds use up the pool within 40,000 time units; (b) the mean loss in major collapses that lose at least one kind does not exceed the mean loss in major collapses of the society without technology by more than the spread between seeds; (c) the rate of major collapse between the first loss of a kind and exhaustion does not exceed that of the society without technology by more than the spread between seeds.
+**Falsification conditions.** Across 10 or more seeds for each K: (a) the median number of major collapses to exhaustion lies outside 0.5 to 2 times K/L, or for K = 20 fewer than half the seeds use up the pool within 40,000 time units; (b) the mean loss in major collapses that lose at least one kind does not exceed the mean loss in major collapses of the society without technology by more than the spread between seeds; (c) the rate of major collapse between the first loss of a kind and exhaustion does not exceed that of the society without technology by more than the spread between seeds. The spread is the larger of the two across-seed standard deviations, since the two groups are different societies. Major collapses are counted after a burn-in of 500 time units, as in `src/res3.py`.
 
-**Current evidence.** None. No script exists.
+**Current evidence.** None. Script: `src/irrev_tech.py`, not yet run. With an unlimited pool it reproduces `results/e3b.txt` exactly.
 
 **Reversal conditions.** Refuted if any condition fires. If (a) fires only through the number of copies held per kind, record that and restate the exhaustion law before rerunning.
 
@@ -352,9 +352,9 @@ After the pool is used up the society is identical to the one without technology
 2. *Decline.* From t₁ crises hold the society at a roughly constant share β of its budget, measured as the time average of size over budget after t₁. Then dρ/dt = −dβBρ², and the size declines hyperbolically as βN₀/(1 + dβ(t − t₁)), halving roughly every 1/(dβ). There is no single permanent collapse as in Proposition 7.
 3. *More frequent collapses.* As the budget falls further below the natural size, major collapses become more frequent.
 
-**Falsification conditions.** Across 10 or more seeds for each k: (a) the measured t₁ − t₀ differs from ln(B)/d by more than 15%; (b) the time-averaged size over any window of length 1/(2d) between t₁ and t₁ + 3/d differs from βN₀/(1 + dβ(t − t₁)) by more than 15%; (c) the rate of major collapse in the second interval of length 1/d after t₁ is not higher than in the first by more than the spread between seeds.
+**Falsification conditions.** Across 10 or more seeds for each k: (a) the measured t₁ − t₀ differs from ln(B)/d by more than 15%; (b) the time-averaged size over any window of length 1/(2d) between t₁ and t₁ + 3/d differs from βN₀/(1 + dβ(t − t₁)) by more than 15%; (c) the rate of major collapse in the second interval of length 1/d after t₁ is not higher than in the first by more than the spread between seeds. Conditions (a) and (b) compare the mean over seeds (of t₁ − t₀, of β and of each window's size) with the prediction. For (c) the two intervals come from the same runs, so the comparison is paired: the condition fires unless the mean of the per-seed increase exceeds its standard deviation across seeds.
 
-**Current evidence.** None. The decline law is derived from Definition 15 on the assumption that β stays constant as the budget falls; that assumption is part of what is tested.
+**Current evidence.** None. Script: `src/irrev_res.py`, not yet run. The decline law is derived from Definition 15 on the assumption that β stays constant as the budget falls; that assumption is part of what is tested.
 
 **Reversal conditions.** Refuted if any condition fires.
 
