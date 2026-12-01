@@ -1,0 +1,5 @@
+== world (seeds 1-10)
+(b) conquest Weibull shape at the fitted parameters (16 x 16 grid, 40,000 years, burn-in 4,000): mean 1.62 (sd 0.02, min 1.59)  C-015 (b) fires if not above 1.2: holds
+(a) fit half: 160 states (split seed 2026), targets total risk [2.51, 4.3, 6.17, 5.17], conquest share [0.27, 0.64, 0.79, 0.9]
+   best on the fit half: k=4 r=0.0015 a=0.002 q=0.0014 (loss 0.350); full-data fit was k=4 r=0.0015 a=0.002 q=0.0014
+   KS distance, simulated lifespans (133702, no rescaling) against the held-out half (157 completed): 0.044  C-015 (a) fires if above 0.10: holds

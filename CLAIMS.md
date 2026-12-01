@@ -8,7 +8,7 @@ Every mathematical, simulated and empirical assertion the project makes, each wi
 - **Simulation** — a statement about what the model does, supported by runs of the scripts in `src/`. Refuted by reruns.
 - **Empirical** — a statement about the historical record. Refuted by data.
 
-No claim here has been reviewed by anyone outside the sessions that produced it (AV-007). "Supported" means supported by the evidence listed and nothing stronger. Unless an entry says otherwise, simulated figures come from a single run or a handful of seeds and carry no confidence interval (AV-001).
+No claim here has been reviewed by anyone outside the sessions that produced it (AV-007). "Supported" means supported by the evidence listed and nothing stronger. On 2026-12-01 every simulation claim was rerun over 10 seeds against its falsification conditions (F-012; `src/multiseed.py`, `results/multiseed_*`); figures cited from the write-up alone may still come from single runs (AV-001).
 
 Status vocabulary: Proposed | Supported | Refuted | Withdrawn.
 
@@ -72,7 +72,7 @@ Authors, unless an entry says otherwise: Shane Hartley (direction and adjudicati
 
 **Falsification conditions.** A run of `src/constrained.py` or `src/core.py` at ν ≥ 2000, equilibrated for at least 500 time units, with N/ν outside 2.72 ± 0.05 or leaf fraction outside 0.368 ± 0.01.
 
-**Current evidence.** Agreement to about 1% at ν = 2000. An earlier table showing a multiple of about 2.5 came from runs that had not equilibrated and was corrected (AV-005).
+**Current evidence.** 10 seeds at ν = 2000, averaged over t = 2,000 to 4,000 (`results/multiseed_core.txt`): N/ν = 2.712 (sd 0.016, range 2.674–2.732), leaf fraction 0.370 (sd 0.002); no seed outside the bounds. An earlier table showing a multiple of about 2.5 came from runs that had not equilibrated and was corrected (AV-005).
 
 **Reversal conditions.** Refuted if the condition fires. Would move to Mathematical if RM-P2 is proved.
 
@@ -105,7 +105,7 @@ Authors, unless an entry says otherwise: Shane Hartley (direction and adjudicati
 **Reversal conditions.** Refuted if (a) or (b) fires. Novelty withdrawn if (c) fires.
 
 ### C-007 The finite society settles at N = keν (Conjecture 3)
-**Status:** Proposed
+**Status:** Supported
 **Domain:** Simulation
 **Authors:** Shane Hartley, Claude
 **Related:** F-001, C-006, RM-P1, RM-P2
@@ -114,12 +114,12 @@ Authors, unless an entry says otherwise: Shane Hartley (direction and adjudicati
 
 **Falsification conditions.** A run of `src/core.py` or `src/core3.py` with k = 2 or 3 at ν ≥ 2000, equilibrated for at least 1,000 time units, with N/(keν) outside 1 ± 0.03.
 
-**Current evidence.** Agreement for k = 1, 2, 3 in runs of `src/core.py` reported in the write-up; the output was not saved (AV-014). No proof of erosion.
+**Current evidence.** 10 seeds at ν = 2000, averaged over t = 2,000 to 4,000 (`results/multiseed_core.txt`): N/(keν) = 0.994 for k = 2 (range 0.982–1.003) and 0.992 for k = 3 (range 0.984–0.996); no seed outside 1 ± 0.03. Both were still rising slowly (from 5.365 and 8.050 times ν over t = 1,000 to 2,000), so the approach is slow (AV-005). Supported as a simulation result; there is still no proof of erosion (RM-P1).
 
 **Reversal conditions.** Refuted if the condition fires. Promoted to Supported (Mathematical) if RM-P1 is proved.
 
 ### C-008 The core is frozen, old and fragile (Conjecture 4)
-**Status:** Proposed
+**Status:** Supported
 **Domain:** Simulation
 **Authors:** Shane Hartley, Claude
 **Related:** F-001, F-004, AV-001
@@ -128,7 +128,7 @@ Authors, unless an entry says otherwise: Shane Hartley (direction and adjudicati
 
 **Falsification conditions.** Across 10 or more seeds at ν ≥ 300, (a) the median age of core institutions is less than half the age of the society, or (b) 30 random failures remove less than half the society on average.
 
-**Current evidence.** `src/core2.py`, `src/core3.py`, as reported in the write-up; output not saved (AV-014). Few seeds.
+**Current evidence.** 10 seeds at ν = 300 to t = 2,400 (`results/multiseed_structure.txt`), the core taken as institutions older than 100: it holds 56% of the society for k = 2 and 70% for k = 3, with median age 2,393 in both, against a society aged 2,400. Thirty random failures with cascade removed 95% (k = 2, minimum 85%) and 100% (k = 3) of the society. Neither condition fired.
 
 **Reversal conditions.** Refuted if either condition fires.
 
@@ -142,7 +142,7 @@ Authors, unless an entry says otherwise: Shane Hartley (direction and adjudicati
 
 **Falsification conditions.** Across 10 or more seeds of `src/shock.py`, the survival of the recovery cohort at a fixed age is not higher than that of the equilibrium cohort.
 
-**Current evidence.** `results/s*.txt`. This is what Theorem 5 predicts, since a rises as N falls.
+**Current evidence.** 10 seeds of `src/shock.py` at ν = 1000 (`results/multiseed_shock.txt`): a 20-unit cohort created at equilibrium has 0.020ν (k = 2) and 0.021ν (k = 3) alive 300 later; one created just after a 50% or 90% shock has 0.67ν to 3.45ν, an increase of 1.7 to 4.5 standard deviations of the per-seed difference. `results/s*.txt` holds the original single runs. This is what Theorem 5 predicts, since a rises as N falls.
 
 **Reversal conditions.** Refuted if the condition fires.
 
@@ -158,7 +158,7 @@ Authors, unless an entry says otherwise: Shane Hartley (direction and adjudicati
 
 **Falsification conditions.** `src/cycles.py` with k ≥ 2 and a budget of 0.85 times natural size run for 30,000 time units shows no major collapse in any of 10 seeds.
 
-**Current evidence.** `results/c*.txt`, `results/l*.txt`, `results/gaps_harsh_k3.json`.
+**Current evidence.** 10 seeds at budget 0.85 keν, ν = 300, 30,000 time units (`results/multiseed_cycles.txt`): 366 to 397 major collapses per seed for k = 2 (mean gap 78, sd 2) and 250 to 289 for k = 3 (mean gap 112, sd 4). Original runs: `results/c*.txt`, `results/l*.txt`, `results/gaps_harsh_k3.json`.
 
 **Reversal conditions.** Refuted if the condition fires.
 
@@ -225,7 +225,7 @@ Data: Scheffer et al. (2023), *PNAS* 120(48), supplementary files sd01 (Seshat) 
 ### A world of states
 
 ### C-015 A world of competing states reproduces the lifespan distribution and both kinds of ending
-**Status:** Proposed
+**Status:** Supported
 **Domain:** Simulation
 **Authors:** Shane Hartley, Claude
 **Related:** F-008, D-007, AV-002, C-023
@@ -234,25 +234,11 @@ Data: Scheffer et al. (2023), *PNAS* 120(48), supplementary files sd01 (Seshat) 
 
 **Falsification conditions.** (a) Parameters fitted to a random half of the states give a KS distance above 0.10 on the other half. (b) With the fitted parameters, the Weibull shape of simulated conquests does not exceed 1.2.
 
-**Current evidence.** `src/worldfit.py`, `src/worldrun.py`, `results/worldfit.json`. Four parameters were chosen by grid search to match eight summary numbers from the same 321 states (risk and conquest share in four age bands). The lifespan distribution was not fitted directly, but it is not independent of those numbers, and no held-out test has been run (AV-002). Values of k from 3 to 6 fit nearly as well when kr is near 0.006. Held at Proposed for these reasons.
+**Current evidence.** `src/worldfit.py`, `src/worldrun.py`, `results/worldfit.json`. Four parameters were chosen by grid search to match eight summary numbers from the same 321 states (risk and conquest share in four age bands). The lifespan distribution was not fitted directly, but it is not independent of those numbers, and no held-out test had been run (AV-002). Values of k from 3 to 6 fit nearly as well when kr is near 0.006. Held-out test, 2026-12-01 (`results/multiseed_world.txt`): the grid search rerun on a random half of the 321 states (160, split seed 2026; conquest shares from the reconstructed keyword lists of `src/causes.py`) chose the same parameters, and simulated lifespans differ from the other half's 157 completed lifespans by a KS distance of 0.044, against the limit of 0.10. The conquest Weibull shape at the fitted parameters is 1.62 (sd 0.02) over 10 seeds. Neither condition fired. The half fit landing on the full-data values suggests the grid is coarse, so the held-out test is weaker than it looks.
 
 **Reversal conditions.** Refuted if either condition fires.
 
 ### Resources, technology, culture
-
-### C-016 Steady depletion acts as a lower budget; stores help only when use is sustainable
-**Status:** Supported
-**Domain:** Simulation
-**Authors:** Shane Hartley, Claude
-**Related:** F-005, C-022, AV-001
-
-**Statement.** A steadily drawn-down resource changes the collapse rate as an equivalent reduction of the budget would, and no more. A store reduces collapses when the draw is below regrowth and only delays them when it is not.
-
-**Falsification conditions.** Across 10 or more seeds of `src/res.py` and `src/res2.py store`, the collapse rate under depletion differs from that at the equivalent fixed budget by more than the spread between seeds; or stores reduce the long-run collapse rate under unsustainable draw.
-
-**Current evidence.** Depletion table in the write-up and `results/e2.txt`, `results/e2b.txt`; single runs per setting.
-
-**Reversal conditions.** Refuted if the condition fires.
 
 ### C-017 Technology helps only if growth does not absorb it
 **Status:** Supported
@@ -264,23 +250,41 @@ Data: Scheffer et al. (2023), *PNAS* 120(48), supplementary files sd01 (Seshat) 
 
 **Falsification conditions.** Across 10 or more seeds of `src/res3.py`, the collapse rate at ε = 1 with technology is lower than without it by more than the spread between seeds; or the rate at ε = 0.5 is not lower.
 
-**Current evidence.** `results/e3b.txt` and the write-up; single runs per setting. The growth response is imposed, not derived (RM-M8).
+**Current evidence.** 10 seeds of `src/res3.py` (`results/multiseed_tech.txt`), majors per 1,000 time units against 6.97 (sd 0.83) without technology: at ε = 0.5, 4.37 (b = 2) and 1.05 (b = 5); at ε = 1, 7.07 and 6.71, no reduction beyond the spread. `results/e3b.txt` holds the original single runs. The growth response is imposed, not derived (RM-M8).
 
 **Reversal conditions.** Refuted if the condition fires.
 
-### C-018 Readiness to retire institutions dominates the cultural settings; under the soft rule renewal, not repair, prevents collapse
-**Status:** Proposed
+### C-028 Steady depletion acts as a lower budget
+**Status:** Supported
 **Domain:** Simulation
 **Authors:** Shane Hartley, Claude
-**Related:** F-006, AV-001, AV-010, RM-M5
+**Related:** F-005, C-016, C-022, D-021, AV-001
 
-**Statement.** Of the cultural settings, the retirement rate has the largest effect on the collapse rate under the two-of-three rule. Under the soft rule, repairing lost supports raises the collapse rate (by about 40% in the run reported), while making 3% of new institutions self-standing ends collapse.
+**Statement.** A steadily drawn-down resource changes the collapse rate as an equivalent reduction of the budget would, and no more. Stated on 2026-12-01 as the depletion half of C-016, which predicted it before the multi-seed run.
 
-**Falsification conditions.** Across 10 or more seeds, (a) another setting has a larger effect than retirement over the same relative range, or (b) repair lowers the collapse rate under the soft rule, or (c) collapses continue at a renewal share of 3%.
+**Falsification conditions.** Across 10 or more seeds of `src/res.py`, the collapse rate under depletion differs from that at a fixed budget set at the same mean stock by more than the spread between seeds (the larger of the two standard deviations).
 
-**Current evidence.** `src/culture.py`, `src/culture_soft.py`, `results/cu*.txt` (soft-rule output not saved, AV-014). Each case was run twice; the ranges compared are arbitrary (AV-010); abolishing institutions is free in the model (RM-M5).
+**Current evidence.** `src/multiseed.py deplete` (`results/multiseed_deplete.txt`): k = 1 and 3, d/g = 0.3 and 0.5, g = 0.005, pristine budget 1.3 natural size. Differences of −0.47 to +0.18 major collapses per 1,000 time units, all within spreads of 0.66 to 1.73. Related finding, not a prediction: under unsustainable draw a store of 1 to 20 time units of upkeep cuts major collapses by 23% to 34% (C-016).
 
-**Reversal conditions.** Refuted if any condition fires.
+**Reversal conditions.** Refuted if the condition fires on a rerun or a larger set of settings.
+
+### C-029 Under the soft rule, renewing foundations cuts collapse by over 90%
+**Status:** Proposed
+**Domain:** Simulation
+**Authors:** Shane Hartley, Claude (drafted 2026-12-01)
+**Related:** F-006, C-018, D-021, AV-001
+
+**Origin.** Restates part (c) of C-018, which said 3% renewal ends collapse; over 10 seeds it left 2 major collapses in 300,000 time units. To be tested on seeds not yet used.
+
+**Setting.** `src/culture_soft.py`: k = 3, soft rule (m = 3), natural size 300, budget 0.8 natural size, retirement 1, adoption 5%, ε = 0.5, no repair, 30,000 time units. Renewal 0 and 3%. Seeds 11 to 30.
+
+**Statement.** Founding 3% of new institutions with no supports cuts the rate of major collapse by more than 90% against no renewal.
+
+**Falsification conditions.** The mean rate at 3% renewal is above 10% of the mean rate without renewal.
+
+**Current evidence.** None on seeds 11 to 30. On seeds 1 to 10 the reduction was over 99% (C-018).
+
+**Reversal conditions.** Refuted if the condition fires.
 
 ### Population
 
@@ -299,7 +303,7 @@ Data: Scheffer et al. (2023), *PNAS* 120(48), supplementary files sd01 (Seshat) 
 **Reversal conditions.** Refuted if either condition fires.
 
 ### C-021 Sudden harvest failures hit the interdependent society harder
-**Status:** Proposed
+**Status:** Supported
 **Domain:** Simulation
 **Authors:** Shane Hartley, Claude
 **Related:** F-007, C-022, AV-001
@@ -308,7 +312,7 @@ Data: Scheffer et al. (2023), *PNAS* 120(48), supplementary files sd01 (Seshat) 
 
 **Falsification conditions.** Across 10 or more seeds of `src/pop.py`, the ratio of major-collapse rates between k = 3 and k = 1 has an interval that includes 1.
 
-**Current evidence.** Single runs.
+**Current evidence.** 10 seeds of `src/pop.py`, steady regime, harvest failures every 200 time units on average (`results/multiseed_harvest.txt`): the ratio of major-collapse rates for k = 3 to k = 1 is 5.9 (95% bootstrap interval 3.8–12.3) at a 50% loss and 2.7 (2.3–3.3) at 70%. At a 30% loss k = 1 had no major collapse and k = 3 had 0.09 per 1,000, so no ratio is defined. The populations still use the floors of BUG-004, which matter little in this steady regime.
 
 **Reversal conditions.** Refuted if the condition fires.
 
@@ -337,7 +341,35 @@ Predictions for roadmap avenue RM-M4, each recorded before the run that tests it
 
 ## Withdrawn / refuted claims
 
-Predictions made before a run and contradicted by it. Recorded in D-015, D-019 and D-020.
+Predictions made before a run and contradicted by it. Recorded in D-015, D-019, D-020 and D-021.
+
+### C-016 Steady depletion acts as a lower budget; stores help only when use is sustainable
+**Status:** Refuted (2026-12-01)
+**Domain:** Simulation
+**Authors:** Shane Hartley, Claude
+**Related:** F-005, C-022, C-028, D-021, AV-001
+
+**Statement.** A steadily drawn-down resource changes the collapse rate as an equivalent reduction of the budget would, and no more. A store reduces collapses when the draw is below regrowth and only delays them when it is not.
+
+**Falsification conditions.** Across 10 or more seeds of `src/res.py` and `src/res2.py store`, the collapse rate under depletion differs from that at the equivalent fixed budget by more than the spread between seeds; or stores reduce the long-run collapse rate under unsustainable draw.
+
+**Current evidence.** Fired on the stores part. 10 seeds (`results/multiseed_deplete.txt`). Depletion held: for k = 1 and 3 at d/g = 0.3 and 0.5 the collapse rate under depletion was within the spread of the rate at a fixed budget at the same mean stock (differences −0.47 to +0.18 per 1,000 against spreads of 0.66 to 1.73). Stores did not: under unsustainable draw (k = 3, d/g = 0.3) stores of 1, 5 and 20 time units of upkeep cut major collapses from 10.16 to 7.83, 6.89 and 6.71 per 1,000, reductions of 3 to 5 times the spread. The original single run (`results/e2b.txt`, mean gap 98 rising to 133–147) already pointed this way. The depletion half is restated as C-028. Recorded in D-021.
+
+**Reversal conditions.** None; the stores finding is recorded in C-028's evidence.
+
+### C-018 Readiness to retire institutions dominates the cultural settings; under the soft rule renewal, not repair, prevents collapse
+**Status:** Refuted (2026-12-01)
+**Domain:** Simulation
+**Authors:** Shane Hartley, Claude
+**Related:** F-006, C-029, D-021, AV-001, AV-010, RM-M5
+
+**Statement.** Of the cultural settings, the retirement rate has the largest effect on the collapse rate under the two-of-three rule. Under the soft rule, repairing lost supports raises the collapse rate (by about 40% in the run reported), while making 3% of new institutions self-standing ends collapse.
+
+**Falsification conditions.** Across 10 or more seeds, (a) another setting has a larger effect than retirement over the same relative range, or (b) repair lowers the collapse rate under the soft rule, or (c) collapses continue at a renewal share of 3%.
+
+**Current evidence.** Fired on (c). 10 seeds (`results/multiseed_culture.txt`). (a) held as far as it was tested: in the factorial, going from the low to the high level multiplied the collapse rate by 0.030 for retirement (0.8 to 1.25), 0.26 for restraint (ε 1 to 0), 0.37 for adoption (1% to 10%) and 0.68 for repair (0 to 0.2); the ranges are not the same relative range, as the condition asks (AV-010). (b) held: under the soft rule repair raised the rate from 1.34 to 1.82 (repair 0.2) and 1.86 (repair 1.0) per 1,000. (c) fired: at 3% renewal there were 2 major collapses in 300,000 time units (seeds 5 and 8), a reduction of over 99% but not an end to collapse. The renewal finding is restated as C-029. Recorded in D-021.
+
+**Reversal conditions.** None; parts (a) and (b) can be restated as their own claims if needed.
 
 ### C-027 How widely knowledge is duplicated, not how much there is, decides how soon it is lost
 **Status:** Refuted (2026-12-01)

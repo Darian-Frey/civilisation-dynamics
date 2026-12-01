@@ -1,0 +1,12 @@
+== culture (seeds 1-10)
+Factorial, two-of-three rule, budget 0.8 natural size, 8000 time units: main effect = factor on the collapse rate (log(rate + 0.06), as culture.py), per seed
+   retire  0.8 -> 1.25: rate multiplied by 0.030 (log effect -3.52, sd 0.16)
+   tau     0.01 -> 0.1: rate multiplied by 0.369 (log effect -1.00, sd 0.17)
+   eps     1.0 -> 0.0: rate multiplied by 0.263 (log effect -1.34, sd 0.12)
+   repair  0.0 -> 0.2: rate multiplied by 0.682 (log effect -0.38, sd 0.19)
+   largest effect: retire. C-018 (a) as worded compares effects over the same relative range, which this factorial does not; here it fires only if another setting's effect exceeds retirement's by more than the spread -> holds
+Soft rule (m = k = 3), natural size 300, budget 0.8, 30000 time units:
+   baseline: 1.34 per 1000 (sd 0.10)
+   repair 0.2: 1.82 (sd 0.15); reduction -0.48, spread 0.15  C-018 (b): holds
+   repair 1.0: 1.86 (sd 0.16); reduction -0.52, spread 0.16  C-018 (b): holds
+   renewal 3%: major collapses per seed [0, 0, 0, 0, 1, 0, 0, 1, 0, 0]  C-018 (c) fires if any: FIRES

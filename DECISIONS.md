@@ -382,3 +382,26 @@ Entries D-001 to D-009 were made during the sessions of 2026-11-30 and 2026-12-0
 - RM-M4 has no further prediction pending.
 
 **Reversal conditions.** As in C-027.
+
+### D-021 Multi-seed reruns (F-012): two claims refuted, four promoted
+**Decided:** 2026-12-01
+**Recorded:** 2026-12-01
+**Status:** Accepted
+**Authors:** Shane Hartley, Claude
+**Related:** F-012, RM-H2, AV-001, C-004, C-007, C-008, C-009, C-010, C-015, C-016, C-017, C-018, C-021, C-028, C-029
+
+**Context.** Every simulation claim had rested on one or two runs per setting (AV-001). Each was rerun over seeds 1 to 10 against its own falsification conditions (`src/multiseed.py`, `results/multiseed_*`). How ambiguous conditions were read was fixed in the script before the run.
+
+**Decision.**
+- C-016 is Refuted: stores reduced the long-run collapse rate under unsustainable draw by 23% to 34%, which its condition said would refute it. Its depletion half held and is kept as C-028, Supported.
+- C-018 is Refuted: at 3% renewal 2 major collapses occurred in 300,000 time units, where it said renewal ends collapse. Its parts (a) and (b) held. The renewal finding is restated as C-029, Proposed, for testing on seeds 11 to 30.
+- C-007, C-008, C-015 and C-021 move from Proposed to Supported: no condition fired.
+- C-004, C-009, C-010 and C-017 stay Supported, now on 10 seeds.
+
+**Consequences.**
+- No simulation claim now rests on a single run.
+- Stores protect even under unsustainable use, against what the write-up said; the write-up is corrected.
+- C-007 holds within its tolerance, but the society is still growing slowly at t = 4,000.
+- C-015's held-out test is weaker than it looks: the half-data fit chose the same grid point.
+
+**Reversal conditions.** As in each claim.

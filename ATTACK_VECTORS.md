@@ -11,9 +11,10 @@ Most detection here is not yet implemented. That is stated on each entry and is 
 ### AV-001 A single run reported as a result
 **Severity:** Critical
 **Description.** Most simulated tables come from one run, or two, per setting. A difference between settings may be no larger than the difference between seeds. One comparison in the write-up already shows run-to-run variation of about 40% in the mean gap between collapses.
-**Detection.** Not implemented (would require F-012: every figure in CLAIMS.md from at least 10 seeds with an interval). Until then, manual review: any claim citing a single run is held at Proposed or says so in its evidence.
+**Detection.** Implemented 2026-12-01: `src/multiseed.py` reruns every simulation claim over 10 seeds against its falsification conditions (F-012). New simulation claims must be run to the same standard before they are marked Supported.
 **Related decisions.** D-012.
 **Related claims.** C-008, C-016, C-017, C-018, C-021.
+**History.** Fired twice when the reruns were made, 2026-12-01: C-016 and C-018 each made a statement stronger than their single runs supported (D-021). Also C-027 (D-020).
 
 ### AV-002 A good fit mistaken for evidence of the mechanism
 **Severity:** Critical

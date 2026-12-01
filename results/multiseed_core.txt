@@ -1,0 +1,7 @@
+== core (seeds 1-10)
+k=1: N/nu 2.712 (sd 0.016, range 2.674-2.732) vs ke = 2.718; N/(ke nu) 0.9978; leaf 0.3699 (sd 0.0019) vs 0.3679; N/nu over t in [1000, 2000) 2.702
+   C-004: fires if any seed has N/nu outside 2.72 +- 0.05 or leaf outside 0.368 +- 0.01 -> seeds outside: none
+k=2: N/nu 5.403 (sd 0.036, range 5.340-5.452) vs ke = 5.437; N/(ke nu) 0.9938; leaf 0.1851 (sd 0.0012) vs 0.1839; N/nu over t in [1000, 2000) 5.365
+   C-007: fires if any seed has N/(ke nu) outside 1 +- 0.03 -> seeds outside: none
+k=3: N/nu 8.090 (sd 0.031, range 8.026-8.120) vs ke = 8.155; N/(ke nu) 0.9920; leaf 0.1240 (sd 0.0010) vs 0.1226; N/nu over t in [1000, 2000) 8.050
+   C-007: fires if any seed has N/(ke nu) outside 1 +- 0.03 -> seeds outside: none

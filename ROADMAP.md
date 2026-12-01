@@ -4,7 +4,7 @@ Research-driven: phases are ordered by what must be true before the next piece o
 
 ## Current phase
 
-**Phase 1: Consolidation.** In progress: RM-H1 and IMP-002 complete. Phase 0 closed on 2026-12-01.
+**Phase 1: Consolidation.** In progress: RM-H1, RM-H2 (F-012) and IMP-002 complete. Phase 0 closed on 2026-12-01.
 
 ## Phases
 
@@ -66,7 +66,7 @@ Priority is Next, Soon or Later. Status uses the standard's vocabulary.
 | ID | Area | Avenue | What it would settle | Phase | Priority | Status |
 |---|---|---|---|---|---|---|
 | RM-H1 | Housekeeping | Put the simulation code under version control | Committed and pushed to GitHub on 2026-12-01 under MIT and CC BY 4.0 (D-017) | 1 | Next | Complete |
-| RM-H2 | Housekeeping | Repeat single-run results with several seeds and larger systems | Puts error bars on the resource, technology and culture tables | 1 | Soon | Not started |
+| RM-H2 | Housekeeping | Repeat single-run results with several seeds and larger systems | Done 2026-12-01 over 10 seeds (F-012, D-021): C-016 and C-018 refuted, four claims promoted | 1 | Soon | Complete |
 | RM-P1 | Proof | Prove the core erodes above the natural size | Makes N = keν exact instead of a lower bound | 2 | Soon | Not started |
 | RM-P2 | Proof | Prove the finite society converges to the mean-field model | Carries Theorems 3, 5 and 6 over to the full model | 2 | Later | Not started |
 | RM-P3 | Proof | Exact probability of lock-in | Gives the rate at which the core recruits. Fayolle, Krikun and Lasgouttes give bounds to start from | 2 | Later | Not started |
@@ -105,6 +105,7 @@ Priority is Next, Soon or Later. Status uses the standard's vocabulary.
 
 ## Recently completed
 
+- 2026-12-01 — RM-H2 / F-012 Multi-seed reruns of every simulation claim (D-021)
 - 2026-12-01 — IMP-002 Inline analyses saved as scripts; F-009 complete
 - 2026-12-01 — RM-M4 follow-up: C-027 refuted (D-020)
 - 2026-12-01 — RM-M4 first predictions tested: C-026 supported, C-025 refuted (D-019)

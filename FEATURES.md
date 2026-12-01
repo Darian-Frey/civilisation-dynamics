@@ -111,8 +111,8 @@ The author and AI development partners, running and extending the simulations be
 **Priority:** Must
 **Acceptance:**
 - Every simulated figure cited in CLAIMS.md is reported as a mean with an interval over at least 10 seeds.
-**Status:** Not started
-**Notes:** Detection for AV-001. Roadmap avenue RM-H2.
+**Status:** Complete (Phase 1)
+**Notes:** Detection for AV-001. Roadmap avenue RM-H2. `src/multiseed.py`, 10 seeds per claim; results in `results/multiseed_*`; outcomes in D-021.
 
 ### F-013 Unified simulation engine
 **Priority:** Should

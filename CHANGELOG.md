@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No version has be
 ## [Unreleased]
 
 ### Added
+- 2026-12-01 — F-012: `src/multiseed.py` and `results/multiseed_*`; C-028 (Supported) and C-029 (Proposed).
 - 2026-12-01 — IMP-002: `src/histdata.py`, `lifespans.py`, `eras.py`, `causes.py`, `prop5.py`, `subsets.py`, `lemma1.py`, `popfree.py`, with outputs in `results/hist_*.txt` and `results/lemma1.txt`; `requirements.txt` pinning numpy 2.5.5 and scipy 1.18.1; F-009 complete.
 - 2026-12-01 — `results/irrev_c027.*`; `irrev_tech.py` records copies per kind at the onset of each crisis (`--c027`).
 - 2026-12-01 — RM-M4 results: `results/irrev_tech.*` and `results/irrev_res.*` (10 seeds each); write-up section "Irreversible losses"; C-027 proposed (D-019).
@@ -27,6 +28,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No version has be
 - 2026-11-30 — Theorems 1 and 2 and their checks (`src/checks.py`); C-001, C-002.
 
 ### Changed
+- 2026-12-01 — After the multi-seed reruns (D-021): C-016 and C-018 Refuted; C-007, C-008, C-015, C-021 Supported; write-up corrected on stores and renewal.
 - 2026-12-01 — C-027 Refuted on 20 new seeds (D-020); write-up updated with the result and the near-independent destruction of copies.
 - 2026-12-01 — C-026 Supported; C-025 Refuted, moved to refuted claims (D-019).
 - 2026-12-01 — C-025 and C-026 revised after review: C-025 moved to a setting that has crises (ε = 0.5), with K = 20, 40, 80 and a part true by construction dropped; C-026 starts depletion from a settled society and allows for the society sitting below its budget.

@@ -651,7 +651,7 @@ A depletable resource acts on this model as a lower budget and nothing more, sto
 | 80 | 512 | none seen | 136 |
 
 - *Small stores remove most crises.* A store worth one time unit of upkeep cut the crisis rate about 15-fold for k = 1 and quadrupled the time between collapses for k = 3. Most crises are set off by brief fluctuations, and a store rides them out.
-- *Stores do not rescue unsustainable use.* When the draw at natural size exceeds what the resource can regrow, stores of any size add little, and the stock is run lower: its minimum fell from 0.64 to 0.53.
+- *Stores help even under unsustainable use.* When the draw at natural size exceeds what the resource can regrow, the single run above suggested stores add little. Over 10 seeds they cut major collapses by 23% to 34% (from 10.2 to between 6.7 and 7.8 per 1,000 time units), though the stock is run lower: in the single run its minimum fell from 0.64 to 0.53. The earlier claim that stores only delay collapse here was refuted (C-016, D-021).
 
 **Technology.** Budget without technology 0.9 times the natural size, k = 3, 5% of new institutions are technologies, 8,000 time units. Entries are the mean time between major collapses.
 
@@ -746,7 +746,7 @@ The society has k = 3 under the two-of-three failure rule, with a budget before 
 
 - *The first three settings act as before.* Readier retirement, more adoption and restrained growth each lower the collapse rate, with retirement again the strongest.
 - *Repair makes things slightly worse.* Replacing lost supports cannot save a society from losing its founders, by the argument of Proposition 3: the oldest institution has nothing older to attach to. Repair also keeps the society larger, which brings more crises and so more random failures, and the collapse rate rose by about 40%.
-- *Renewal of foundations ends collapse.* When 3% of new institutions are founded to stand alone, no major collapse occurred in 90,000 time units. At 1% the rate fell fourfold.
+- *Renewal of foundations nearly ends collapse.* When 3% of new institutions are founded to stand alone, no major collapse occurred in the 90,000 time units of the runs above, but over 10 seeds of 30,000 there were 2, a cut of over 99% (C-018 refuted on that wording; C-029). At 1% the rate fell fourfold.
 - *The prediction was half right.* Care of foundations was expected to matter more under this rule. It does, but only as the founding of new self-standing institutions. Maintaining the supports of existing ones does not help.
 
 **Limits.**
@@ -859,6 +859,26 @@ L is the mean number of kinds lost per major collapse in the same run.
 - *One setting for each.* The results hold at the parameters above; neither was varied.
 - *Technology kinds are interchangeable.* Every kind adds the same benefit, and new ones are drawn uniformly. Real knowledge builds on earlier knowledge.
 - *Nothing replaces what is lost.* No new kinds are invented, and the resource has no substitute.
+
+## Multi-seed reruns
+
+Every simulation result above was rerun over 10 seeds against the falsification conditions recorded for it (`src/multiseed.py`, `results/multiseed_*`, D-021). Most held; two claims were stated more strongly than their single runs supported.
+
+| Result | Over 10 seeds | Outcome |
+| --- | --- | --- |
+| Natural size, k = 1 (ν = 2000) | N/ν = 2.712 (sd 0.016), leaf fraction 0.370 | Held |
+| Natural size, k = 2, 3 | 0.994 and 0.992 of keν, still rising slowly at t = 4,000 | Held |
+| The core is old and fragile | Median core age 2,393 of 2,400; 30 failures remove 95% (k = 2) and 100% (k = 3) | Held |
+| A shock reopens lock-in | Recovery cohort 0.67ν to 3.45ν surviving, equilibrium cohort 0.02ν | Held |
+| Collapse from within, budget 0.85 keν | 250 to 397 major collapses per seed; mean gap 78 (k = 2), 112 (k = 3) | Held |
+| Depletion acts as a lower budget | Within the spread of the equivalent fixed budget in all four cases | Held (now C-028) |
+| Stores only delay collapse under unsustainable use | Stores cut major collapses by 23% to 34% | Refuted (C-016) |
+| Technology helps only if growth does not absorb it | ε = 0.5: 7.0 to 4.4 (b = 2) and 1.1 (b = 5) per 1,000; ε = 1: no change | Held |
+| Retirement dominates; repair hurts under the soft rule | Retirement factor 0.03 against 0.26 to 0.68; repair raises the rate 1.34 to 1.8 | Held |
+| 3% renewal ends collapse | 2 major collapses in 300,000 time units | Refuted (C-018); restated as C-029 |
+| Harvest failures hit k = 3 harder | Ratio 5.9 (3.8–12.3) at a 50% loss, 2.7 (2.3–3.3) at 70% | Held |
+| World model: conquest risk rises with age | Weibull shape 1.62 (sd 0.02) | Held |
+| World model: fitted on half the states, tested on the other | Same parameters chosen; KS distance 0.044 | Held, but the coarse grid weakens the test |
 
 ## Numerical checks
 

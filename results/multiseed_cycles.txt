@@ -1,0 +1,3 @@
+== cycles (seeds 1-10)
+k=2: major collapses per seed [387, 393, 377, 366, 397, 393, 368, 370, 388, 386]; mean gap 78 (sd 2)  C-010 fires if any seed has none -> holds
+k=3: major collapses per seed [250, 263, 267, 289, 275, 272, 268, 254, 267, 263]; mean gap 112 (sd 4)  C-010 fires if any seed has none -> holds

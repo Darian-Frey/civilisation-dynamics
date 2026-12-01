@@ -1,0 +1,7 @@
+== shock (seeds 1-10)
+k=1 shock 0.5: alive 300 later per nu, equilibrium cohort 0.013, recovery cohort 0.024 (sd 0.013); increase +0.011, sd 0.009  (k = 1, for comparison)
+k=1 shock 0.9: alive 300 later per nu, equilibrium cohort 0.013, recovery cohort 0.074 (sd 0.032); increase +0.060, sd 0.029  (k = 1, for comparison)
+k=2 shock 0.5: alive 300 later per nu, equilibrium cohort 0.020, recovery cohort 0.672 (sd 0.373); increase +0.652, sd 0.373  C-009: holds
+k=2 shock 0.9: alive 300 later per nu, equilibrium cohort 0.020, recovery cohort 1.725 (sd 0.138); increase +1.704, sd 0.141  C-009: holds
+k=3 shock 0.5: alive 300 later per nu, equilibrium cohort 0.021, recovery cohort 2.144 (sd 0.759); increase +2.123, sd 0.763  C-009: holds
+k=3 shock 0.9: alive 300 later per nu, equilibrium cohort 0.021, recovery cohort 3.450 (sd 0.284); increase +3.429, sd 0.284  C-009: holds

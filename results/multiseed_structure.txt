@@ -1,0 +1,5 @@
+== structure (seeds 1-10)
+k=2: share older than 100 0.557; median age of those 2393 (sd 1) against half the society's age 1200; 30 random failures remove 0.954 (sd 0.054, min 0.845)
+   C-008 (a) fires if the median core age < 1200: mean 2393 -> holds; (b) fires if the mean removed < 0.5: 0.954 -> holds
+k=3: share older than 100 0.701; median age of those 2393 (sd 1) against half the society's age 1200; 30 random failures remove 1.000 (sd 0.001, min 0.998)
+   C-008 (a) fires if the median core age < 1200: mean 2393 -> holds; (b) fires if the mean removed < 0.5: 1.000 -> holds

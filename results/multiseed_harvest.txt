@@ -1,0 +1,4 @@
+== harvest (seeds 1-10)
+loss 0.3: majors per 1000, k=3 0.09 (sd 0.08), k=1 0.00 (sd 0.00); ratio inf, 95% bootstrap interval inf-inf  C-021: holds
+loss 0.5: majors per 1000, k=3 0.89 (sd 0.25), k=1 0.15 (sd 0.13); ratio 5.92, 95% bootstrap interval 3.79-12.33  C-021: holds
+loss 0.7: majors per 1000, k=3 2.55 (sd 0.37), k=1 0.94 (sd 0.26); ratio 2.72, 95% bootstrap interval 2.28-3.31  C-021: holds
