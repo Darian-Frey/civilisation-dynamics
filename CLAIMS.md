@@ -349,9 +349,9 @@ Predictions for roadmap avenue RM-M4, each recorded before the run that tests it
 1. *Larger pools are lost more often.* The share of seeds whose pool is used up within 40,000 time units rises with K, because the same number of technologies spread over more kinds leaves fewer copies of each.
 2. *Copies are destroyed independently.* In a major collapse that destroys a fraction f of the technologies held, a kind with c living copies at its onset is lost with probability close to f^c.
 
-**Falsification conditions.** (a) The share of seeds that use up the pool is not higher at K = 160 than at K = 10, or falls between two successive values of K by more than 0.2. (b) Pooling all major collapses across seeds and K, for c = 1, 2 and 3 the observed share of kinds lost differs from the mean of f^c over those collapses by more than 0.1.
+**Falsification conditions.** (a) The share of seeds that use up the pool is not higher at K = 160 than at K = 10, or falls between two successive values of K by more than 0.2. (b) Pooling all major collapses across seeds and K, for c = 1, 2 and 3 the observed share of kinds lost differs from the expected share by more than 0.1. The expected share is the mean of f^c over those collapses, weighted by the number of kinds with c copies in each, which is the exact expectation if copies are destroyed independently. Major collapses are counted after a burn-in of 500 time units, as for C-025.
 
-**Current evidence.** None. `src/irrev_tech.py` does not yet record copies per kind at the onset of each collapse; that is needed before the run.
+**Current evidence.** None. Script: `src/irrev_tech.py --c027`, which records copies per kind at the onset of each crisis; not yet run.
 
 **Reversal conditions.** Refuted if either condition fires.
 

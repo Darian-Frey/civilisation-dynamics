@@ -22,6 +22,11 @@ Usage (from src/):
   python3 irrev_tech.py                    # full C-025 run: K = 20, 40, 80 and the baseline, seeds 1-10
   python3 irrev_tech.py --seeds 1 2 --T 4000 --K 20      # smaller run
   python3 irrev_tech.py --check            # reproduce the eps = 0.5, b = 5 line of results/e3b.txt
+  python3 irrev_tech.py --c027             # C-027: K = 10, 20, 40, 80, 160, seeds 11-30, no baseline
+
+C-027 (b) compares, for c = 1, 2, 3 copies at the onset of a major collapse, the share of such kinds lost
+with the share expected if copies are destroyed independently: the sum over collapses of (kinds with c
+copies) * f^c, divided by the number of such kinds, pooled over seeds and K.
 """
 import argparse, json, math, random, statistics
 from multiprocessing import Pool
@@ -30,7 +35,9 @@ from multiprocessing import Pool
 def run(K, seed, T=40000.0, k=3, N0=600, B=0.9, tau=0.05, b=5.0, eps=0.5, sample=20.0):
     """One society. K = number of kinds (None: unlimited, reversible). Returns crises, series, exhaustion time.
 
-    crises: list of (t, fraction of society lost, technologies lost, kinds lost for good)
+    crises: list of (t, fraction of society lost, technologies lost, kinds lost for good,
+                     f = fraction of the technologies held at onset that were destroyed,
+                     {copies at onset: [kinds with that many copies, of which lost]})
     series: list of (t, size/N0, living technologies, budget/N0, kinds lost so far)
     """
     rng = random.Random(seed)
@@ -50,9 +57,11 @@ def run(K, seed, T=40000.0, k=3, N0=600, B=0.9, tau=0.05, b=5.0, eps=0.5, sample
     def rem_alive(i):
         p = pos.pop(i); last = alive.pop()
         if last != i: alive[p] = last; pos[last] = p
+    just_lost = set()
     def lose_kind(c):
         p = apos.pop(c); last = available.pop()
         if last != c: available[p] = last; apos[last] = p
+        just_lost.add(c)
     nid = 0; t = 0.0; crises = []; series = []; nexts = 0.0
     def budget(): return B*N0 + b*len(tech)
     while t < T:
@@ -88,6 +97,8 @@ def run(K, seed, T=40000.0, k=3, N0=600, B=0.9, tau=0.05, b=5.0, eps=0.5, sample
             del children[i]
         if len(alive) > budget():
             n0 = len(alive); t0 = len(tech); kinds_lost = 0
+            snap = {c: count[c] for c in available if count.get(c, 0) > 0} if K else {}   # copies per kind at onset
+            just_lost.clear()
             while len(alive) > budget() and alive:
                 j = alive[rng.randrange(len(alive))]
                 doomed = {j}; stack = [j]
@@ -109,7 +120,10 @@ def run(K, seed, T=40000.0, k=3, N0=600, B=0.9, tau=0.05, b=5.0, eps=0.5, sample
                             children[p].discard(x)
                             if not children[p]: add_leaf(p)
                     del parents[x]; del children[x]
-            crises.append((t, 1 - len(alive)/n0, t0 - len(tech), kinds_lost))
+            hist = {}                                  # copies at onset -> [kinds with that many, of which lost]
+            for c, n in snap.items():
+                h = hist.setdefault(n, [0, 0]); h[0] += 1; h[1] += c in just_lost
+            crises.append((t, 1 - len(alive)/n0, t0 - len(tech), kinds_lost, (t0 - len(tech))/t0 if t0 else 0.0, hist))
             if K and not available and t_ex is None: t_ex = t
     return crises, series, t_ex
 
@@ -122,6 +136,11 @@ def measure(K, crises, t_ex, T, burn=500.0):
                t_ex=t_ex)
     if not K:
         return out
+    pooled = {}                                    # C-027 (b): per copy count, kinds, lost, expected lost = sum f^c
+    for c in major:
+        for n, (kinds, lost) in c[5].items():
+            q = pooled.setdefault(n, [0, 0, 0.0]); q[0] += kinds; q[1] += lost; q[2] += kinds*c[4]**n
+    out['copies'] = pooled
     before = [c for c in major if t_ex is None or c[0] <= t_ex]
     losing = [c for c in major if c[3] > 0]
     out.update(
@@ -151,6 +170,34 @@ def stats(v):
     return statistics.mean(v), (statistics.stdev(v) if len(v) > 1 else 0.0), len(v)
 
 
+def c027(a):
+    Ks = a.K if a.K != [20, 40, 80] else [10, 20, 40, 80, 160]
+    seeds = a.seeds if a.seeds != list(range(1, 11)) else list(range(11, 31))
+    if set(seeds) & set(range(1, 11)):
+        raise SystemExit("C-027 must use seeds not used for C-025 (1-10)")
+    with Pool(a.procs) as pool: res = pool.map(job, [(K, s, a.T) for K in Ks for s in seeds], chunksize=1)
+    by = {}
+    for K, s, m in res: by.setdefault(K, []).append(dict(seed=s, **m))
+    print(f"C-027. k=3, B=0.9, tau=0.05, b=5, eps=0.5, T={a.T:.0f}, seeds {seeds[0]}-{seeds[-1]}")
+    share = [sum(1 for x in by[K] if x['t_ex'] is not None)/len(by[K]) for K in Ks]
+    print("  (a) share of seeds that used up the pool: " + ", ".join(f"K={K} {v:.2f}" for K, v in zip(Ks, share)))
+    fall = max([0.0] + [x - y for x, y in zip(share[:-1], share[1:])])
+    print(f"      K={Ks[-1]} vs K={Ks[0]}: {share[-1]:.2f} vs {share[0]:.2f}; largest fall between successive K {fall:.2f}  "
+          "fires if not higher at the largest K, or a fall above 0.2")
+    pooled = {}
+    for K in Ks:
+        for x in by[K]:
+            for n, q in x['copies'].items():
+                p = pooled.setdefault(n, [0, 0, 0.0]); p[0] += q[0]; p[1] += q[1]; p[2] += q[2]
+    print("  (b) major collapses pooled over seeds and K: copies at onset, kinds, share lost, expected f^c, difference")
+    for n in sorted(pooled):
+        kinds, lost, exp = pooled[n]
+        flag = "  <- tested, fires if |difference| > 0.1" if n <= 3 else ""
+        print(f"      c={n}: {kinds} kinds, lost {lost/kinds:.3f}, expected {exp/kinds:.3f}, difference {(lost - exp)/kinds:+.3f}{flag}")
+    if a.out:
+        json.dump({str(K): v for K, v in by.items()}, open(a.out, "w"), indent=1)
+
+
 def check():
     """Reversible pool must reproduce results/e3b.txt, eps = 0.5, b = 5 (seed 5, 8,000 time units)."""
     crises, series, _ = run(None, 5, T=8000.0)
@@ -172,9 +219,12 @@ if __name__ == "__main__":
     ap.add_argument("--procs", type=int, default=8)
     ap.add_argument("--out", help="write per-seed results as JSON to this path")
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--c027", action="store_true")
     a = ap.parse_args()
     if a.check:
         check(); raise SystemExit
+    if a.c027:
+        c027(a); raise SystemExit
     jobs = [(K, s, a.T) for K in [None] + a.K for s in a.seeds]
     with Pool(a.procs) as pool: res = pool.map(job, jobs, chunksize=1)
     by = {}
