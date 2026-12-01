@@ -29,7 +29,7 @@ import ast, contextlib, io, json, math, os, random, statistics, sys
 from multiprocessing import Pool
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-RESULTS = os.path.join(HERE, "..", "results")
+RESULTS = os.environ.get("MULTISEED_OUT", os.path.join(HERE, "..", "results"))   # reproduce.py redirects this
 SEEDS = list(range(1, 11))
 PROCS = 15
 

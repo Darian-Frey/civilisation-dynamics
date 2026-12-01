@@ -1,0 +1,14 @@
+a/delta=0.250: locked in 0.0000 (+-0.0000); mean lifetime of the rest 1.46; simple bound 1-delta/a = 0.000
+a/delta=0.300: locked in 0.0000 (+-0.0000); mean lifetime of the rest 1.68; simple bound 1-delta/a = 0.000
+a/delta=0.340: locked in 0.0000 (+-0.0000); mean lifetime of the rest 2.01; simple bound 1-delta/a = 0.000
+a/delta=0.360: locked in 0.0000 (+-0.0000); mean lifetime of the rest 2.27; simple bound 1-delta/a = 0.000
+a/delta=0.368: locked in 0.0000 (+-0.0000); mean lifetime of the rest 2.58; simple bound 1-delta/a = 0.000
+a/delta=0.380: locked in 0.0020 (+-0.0011); mean lifetime of the rest 2.65; simple bound 1-delta/a = 0.000
+a/delta=0.400: locked in 0.0073 (+-0.0022); mean lifetime of the rest 2.34; simple bound 1-delta/a = 0.000
+a/delta=0.450: locked in 0.0322 (+-0.0045); mean lifetime of the rest 2.13; simple bound 1-delta/a = 0.000
+a/delta=0.500: locked in 0.0628 (+-0.0061); mean lifetime of the rest 1.82; simple bound 1-delta/a = 0.000
+a/delta=0.700: locked in 0.1913 (+-0.0100); mean lifetime of the rest 1.24; simple bound 1-delta/a = 0.000
+a/delta=1.000: locked in 0.3433 (+-0.0120); mean lifetime of the rest 0.86; simple bound 1-delta/a = 0.000
+a/delta=1.500: locked in 0.5022 (+-0.0127); mean lifetime of the rest 0.58; simple bound 1-delta/a = 0.333
+a/delta=2.000: locked in 0.6008 (+-0.0124); mean lifetime of the rest 0.45; simple bound 1-delta/a = 0.500
+a/delta=4.000: locked in 0.7728 (+-0.0106); mean lifetime of the rest 0.23; simple bound 1-delta/a = 0.750

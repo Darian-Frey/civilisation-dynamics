@@ -61,7 +61,7 @@ python3 cycles4.py 2 2 20000
 # Historical fits
 python3 rawfit.py ../data/pnas.2218834120.sd02.csv ../data/pnas.2218834120.sd01.csv
 
-# World model (worldfit.py uses all cores and takes tens of minutes)
+# World model (worldfit.py takes about 25 seconds)
 python3 worldfit.py
 python3 worldrun.py ../data/pnas.2218834120.sd02.csv
 
@@ -89,6 +89,12 @@ python3 lemma1.py
 ```
 
 The arguments shown are examples of the form each script takes. The verified command for each file in `results/` is in the results table of ARCHITECTURE.md.
+
+To rerun every stored result and compare it with the file in `results/` (about 25 minutes on 16 cores):
+
+```bash
+.venv/bin/python reproduce.py          # --list for the manifest, --only TEXT for a subset
+```
 
 ## Tests
 

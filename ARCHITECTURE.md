@@ -106,14 +106,27 @@ On 2026-12-01 every file except the `ser*` and world-model files was regenerated
 | `irrev_c027.txt`, `irrev_c027.json` | C-027, 20 seeds (11 to 30), K = 10 to 160 | `irrev_tech.py --c027 --procs 12 --out ../results/irrev_c027.json` (text is stdout) |
 | `irrev_res.txt`, `irrev_res.json` | C-026, 10 seeds, k = 1 and 3 | `irrev_res.py --procs 8 --out ../results/irrev_res.json` (text is stdout) |
 
-Not verified:
+Added for F-011 (2026-12-01): output of runs reported in the write-up that had not been saved. Each was regenerated with the command below and checked against the write-up's numbers, which it matched.
 
-| File | Contents | Script | Why not verified |
-|---|---|---|---|
-| `ser.txt`, `ser1.json`, `ser3.json` | Time series of size for k = 1 and k = 3 (source of the cycle chart) | `cycles.py` | Written by calling `run(..., series=...)` directly; that call was not saved |
-| `worldfit.json`, `worldseries.json` | World model: grid search and long run | `worldfit.py`, `worldrun.py` | Long runs; `worldrun.py` needs the MOROS file and scipy |
+| File | Contents | Command |
+|---|---|---|
+| `checks.txt` | Numerical checks of Theorems 1 and 2, Corollary 1, Propositions 1 and 2, cascade heuristic | `checks.py` |
+| `core.txt` | Theorem 3 simulation table (ν = 2000, k = 1, 2, 3) | `core.py 2000 1000` |
+| `core3_1.txt`, `core3_2.txt`, `core3_3.txt` | Founders alive by time, three system sizes | `core3.py K` |
+| `core2.txt`, `core2_over.txt` | Surviving share, dependence on old institutions; start at twice the natural size | `core2.py 1000 1200`, `core2.py 1000 1200 over` |
+| `lockin.txt` | Lock-in table of the isolated process | `lockin.py` |
+| `res.txt` | Depletion table | `res.py` |
+| `lag.txt` | Lag table | `lag.py` |
+| `culture_soft.txt` | Cultural settings under the soft rule | `culture_soft.py 3 0.8 30000` |
+| `pop_A.txt`, `pop_B.txt`, `pop_C.txt` | Population runs; harvest failures at 30% | `pop.py A`, `B`, `C` |
+| `worldrun.txt`, `worldseries.json` | World model long run, structure, Zhou test | `worldrun.py ../data/pnas.2218834120.sd02.csv` (needs the data) |
+| `worldfit.json` | World model grid search | `worldfit.py` (about 25 seconds) |
 
-The g files were earlier attributed to `cycles4.py`/`cycles5.py`; the rerun showed they come from the superseded `cycles3.py` (AV-012). Output of the core, lock-in, lag, soft-culture and population runs was not saved; their numbers survive only in the write-up (AV-014).
+`reproduce.py` at the repository root reruns every file listed in this section and compares it with the stored copy (F-011). On 2026-12-01 all 84 outputs matched.
+
+Not reproducible: `ser.txt`, `ser1.json`, `ser3.json` (the cycle chart's data), written by a direct call of `cycles.run(..., series=...)` that was not recorded. Also unsaved: the 50% and 70% rows of the write-up's harvest table, from a modified `pop.py` run; the multi-seed harvest results cover those sizes.
+
+The g files were earlier attributed to `cycles4.py`/`cycles5.py`; the rerun showed they come from the superseded `cycles3.py` (AV-012). 
 
 ## Invariants
 

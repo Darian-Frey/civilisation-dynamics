@@ -1,0 +1,30 @@
+k=1 nu=1000 T=1200.0 n0=0: N/nu path [2.62, 2.76, 2.67, 2.77, 2.66, 2.73]  (ke=2.72)
+   founding: born before t=20: 0.021
+   born t=20 to T-100: 0.130
+   age 10 to 100: 0.229
+   age under 10: 0.620
+   standing cohort still alive after s: [(1, 0.753), (3, 0.568), (10, 0.359), (30, 0.239), (100, 0.145), (300, 0.085), (600, 0.06)]
+   retirements per unit time /lam: all 1.000, of institutions older than 100: 0.00181
+   older than 100: median share of system depending on it 0.0253, with more than 1% depending 0.79, more than 10% 0.09
+   age 10 to 100: median share of system depending on it 0.0029, with more than 1% depending 0.08, more than 10% 0.00
+   age under 10: median share of system depending on it 0.0004, with more than 1% depending 0.00, more than 10% 0.00
+k=2 nu=1000 T=1200.0 n0=0: N/nu path [5.08, 5.37, 5.36, 5.36, 5.3, 5.38]  (ke=5.44)
+   founding: born before t=20: 0.345
+   born t=20 to T-100: 0.221
+   age 10 to 100: 0.119
+   age under 10: 0.316
+   standing cohort still alive after s: [(1, 0.881), (3, 0.782), (10, 0.68), (30, 0.599), (100, 0.541), (300, 0.507), (600, 0.496)]
+   retirements per unit time /lam: all 0.999, of institutions older than 100: 0.00213
+   older than 100: median share of system depending on it 0.1670, with more than 1% depending 0.90, more than 10% 0.64
+   age 10 to 100: median share of system depending on it 0.0017, with more than 1% depending 0.05, more than 10% 0.00
+   age under 10: median share of system depending on it 0.0000, with more than 1% depending 0.00, more than 10% 0.00
+k=3 nu=1000 T=1200.0 n0=0: N/nu path [7.74, 7.89, 7.78, 7.89, 8.02, 7.93]  (ke=8.15)
+   founding: born before t=20: 0.482
+   born t=20 to T-100: 0.232
+   age 10 to 100: 0.079
+   age under 10: 0.206
+   standing cohort still alive after s: [(1, 0.923), (3, 0.858), (10, 0.791), (30, 0.737), (100, 0.699), (300, 0.678), (600, 0.667)]
+   retirements per unit time /lam: all 0.999, of institutions older than 100: 0.00233
+   older than 100: median share of system depending on it 0.1399, with more than 1% depending 0.94, more than 10% 0.62
+   age 10 to 100: median share of system depending on it 0.0009, with more than 1% depending 0.00, more than 10% 0.00
+   age under 10: median share of system depending on it 0.0000, with more than 1% depending 0.00, more than 10% 0.00

@@ -17,8 +17,7 @@ A mathematical model of the rise and fall of societies: a growing dependency gra
 - Historical analyses (fits, eras, causes, Proposition 5, subsets) in `src/lifespans.py` and siblings, sharing `src/histdata.py`; data in `data/` (BUILD.md), Python env in `.venv/`.
 
 **Partial**
-- `results/` holds output for only some runs (AV-014). The command for each stored file except `ser*` and the world-model files is verified in the ARCHITECTURE.md results table.
-- F-011 is in progress: simulation outputs for the core, lock-in, lag, soft-culture and population runs are still unsaved.
+- `reproduce.py` reruns every stored result and compares it with `results/` (84 outputs, all matching, about 26 minutes). Only the cycle-chart series (`ser*`) has no known command.
 
 **Broken or superseded**
 - `src/lag.py`: lag rule lets the society sit over budget (BUG-003, open).
@@ -26,7 +25,7 @@ A mathematical model of the rise and fall of societies: a growing dependency gra
 - `src/cycles2.py`, `src/cycles3.py`, technology part of `src/res2.py`: superseded, kept on purpose (BUG-001, BUG-002).
 
 **Does not exist**
-- A unified engine (F-013); a single command that reruns every stored result (F-011).
+- A unified engine (F-013).
 
 ## Active task / next milestone
 

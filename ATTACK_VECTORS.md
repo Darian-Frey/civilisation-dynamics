@@ -92,7 +92,7 @@ Most detection here is not yet implemented. That is stated on each entry and is 
 ### AV-012 Results produced by a script variant that is no longer the current one
 **Severity:** Major
 **Description.** Scripts were copied and changed (`cycles` to `cycles5`, `res` to `res3` to `lag`). A number in the write-up may come from a superseded variant.
-**Detection.** Partial: the results index in ARCHITECTURE.md now gives a rerun-verified command for every stored file except the `ser*` and world-model files. Numbers in the write-up with no stored file are not covered (F-011, IMP-002).
+**Detection.** Implemented: `reproduce.py` ties every stored file to the command that makes it and checks they still agree (F-011). Not covered: the `ser*` files.
 **Related decisions.** D-012.
 **History.** Fired once, found 2026-12-01: `results/g22.txt` and `results/g33.txt` had been attributed to `cycles4.py` and cited for C-011, but come from the superseded `cycles3.py`.
 
@@ -104,7 +104,7 @@ Most detection here is not yet implemented. That is stated on each entry and is 
 
 ### AV-014 Numbers with no saved script or output
 **Severity:** Major
-**Description.** Several analyses were run inline and existed only as numbers in the write-up. The historical analyses, the Lemma 1 check and the floor-free population integration are now saved scripts (IMP-002, applied 2026-12-01). Still without saved output: the core, lock-in, lag, soft-culture and population simulation runs, and the cycle and world charts.
-**Detection.** Partial: the results table in ARCHITECTURE.md ties each stored file to a verified command. Full detection needs F-011. Manual: CLAIMS.md marks each affected claim.
+**Description.** Several analyses were run inline and existed only as numbers in the write-up. The historical analyses, the Lemma 1 check and the floor-free population integration are now saved scripts (IMP-002, applied 2026-12-01). The simulation runs behind the write-up's tables were saved for F-011. Still without a source: the cycle chart's series and two rows of the harvest table.
+**Detection.** Implemented: `reproduce.py` reruns every stored output and compares it with the file in `results/` (F-011). Manual: CLAIMS.md marks each affected claim.
 **Related claims.** C-007, C-008, C-018.
 **History.** Fired once, found 2026-12-01: C-012 cited `src/rawfit.py`, which does not produce the MOROS 321 numbers it was cited for.

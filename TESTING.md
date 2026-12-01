@@ -1,10 +1,11 @@
 # Testing
 
-How the project's code and claims are checked. There are two levels:
+How the project's code and claims are checked. There are three levels:
 
 | Level | What it checks | Command | Time |
 |---|---|---|---|
 | Test suite (`tests/`) | The proved results against simulation and exact formulas, and exact regeneration of stored results | `.venv/bin/python -m pytest` | about 15 seconds |
+| Reproduction (`reproduce.py`) | Every stored output regenerated and compared byte for byte (F-011) | `.venv/bin/python reproduce.py` | about 26 minutes |
 | Multi-seed reruns (`src/multiseed.py`) | Every simulation claim against its own falsification conditions over 10 seeds (F-012) | `cd src && ../.venv/bin/python multiseed.py core structure shock cycles deplete tech culture harvest world c029` | about 12 minutes on 15 processes |
 
 Run the suite after any change to `src/`. Run the multi-seed reruns before changing the status of a simulation claim.

@@ -1,0 +1,15 @@
+endings 94863: mean 235, median 200, CV 0.73, share before quarter-mean 0.124; conquest 0.66, exhaustion 0.010
+cause-specific Weibull shape: conquest 1.63, internal 1.03
+   conquest [np.float64(1.25), np.float64(2.79), np.float64(3.82), np.float64(5.21)]
+   internal [np.float64(1.39), np.float64(1.42), np.float64(1.47), np.float64(1.55)]
+simulated lifespans vs MOROS-321, no rescaling: KS 0.031; MOROS mean 239; quantiles sim/MOROS 10% 49/54, 50% 200/200, 90% 465/479; KS critical 5% for n=317: 0.076
+states: mean 193 of 576 sites, range 1-576; largest state's share: mean 0.38, max 1.00; time largest > 25%: 0.477, > 50%: 0.314
+size at ending: mean 3.9 ; share of endings that were single-site 0.71 ; lifespan by size 1 / 2-9 / 10+: [202, 298, 402] counts [66980, 24243, 3640]
+conquests per century: mean 54.6, variance/mean 18.85 (1 = no era effect); min 0, max 125
+conquest risk per 1000 state-years by century: 5th pct 0.96, median 3.02, 95th pct 4.95
+no overlord survivors of 81: [np.float64(73.3), np.float64(51.6), np.float64(33.0), np.float64(28.5), np.float64(19.2), np.float64(14.1), np.float64(10.2), np.float64(7.2), np.float64(4.9), np.float64(4.1), np.float64(2.3), np.float64(1.0), np.float64(0.5)]
+   as share of those alive at year 275: [np.float64(1.0), np.float64(0.67), np.float64(0.5), np.float64(0.36), np.float64(0.25), np.float64(0.17), np.float64(0.14), np.float64(0.08), np.float64(0.03), np.float64(0.02)]
+conquest suppressed until year 275 survivors of 81: [np.float64(75.9), np.float64(65.8), np.float64(57.0), np.float64(54.3), np.float64(38.0), np.float64(28.7), np.float64(21.2), np.float64(15.3), np.float64(10.8), np.float64(9.0), np.float64(5.0), np.float64(2.1), np.float64(1.0)]
+   as share of those alive at year 275: [np.float64(1.0), np.float64(0.7), np.float64(0.53), np.float64(0.39), np.float64(0.28), np.float64(0.2), np.float64(0.17), np.float64(0.09), np.float64(0.04), np.float64(0.02)]
+Zhou data survivors of 82: [79, 78, 77, 76, 63, 47, 34, 30, 23, 17, 11, 7, 2]
+   as share of those alive in 771 BCE: [1.0, 0.83, 0.62, 0.45, 0.39, 0.3, 0.22, 0.14, 0.09, 0.03]

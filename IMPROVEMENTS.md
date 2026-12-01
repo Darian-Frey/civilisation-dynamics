@@ -33,14 +33,14 @@ Effort vocabulary: trivial | small | medium | large.
 **Notes.** Blocks F-011. Offered to the author on 2026-12-01; not yet requested. See AV-014.
 
 ### IMP-003: Command-line arguments, seeds and a run manifest
-**Status:** suggested
+**Status:** applied in part (2026-12-01)
 **Found:** 2026-12-01
 **Location:** all of `src/`; `results/`
 **Effort:** small
 **Description.** Arguments are positional and differ between scripts; seeds are fixed inside the code; nothing records which command made which results file.
 **Proposal.** `argparse` in each script with a `--seed` option; a `results/MANIFEST.md` (or a `make` target per file) listing the command for every output.
 **Trade-offs.** Changing how seeds are set changes the numbers unless the defaults are kept exactly. Touching every script before IMP-001 means doing some of the work twice.
-**Notes.** Supports F-011 and F-012. As of 2026-12-01 the commands for all stored results except `ser*` and the world-model files are recovered and verified in the ARCHITECTURE.md results table, which can seed the manifest. Most reruns take 1 to 4 minutes; the culture factorial and the `j*` runs take longer.
+**Notes.** Supports F-011 and F-012. As of 2026-12-01 the commands for all stored results except `ser*` and the world-model files are recovered and verified in the ARCHITECTURE.md results table, which can seed the manifest. Most reruns take 1 to 4 minutes; the culture factorial and the `j*` runs take longer. The manifest part is applied: `reproduce.py` lists the command behind every stored output and checks it. Positional arguments and seeds fixed in code remain, except in the newer scripts.
 
 ### IMP-004: Turn the numerical checks into tests
 **Status:** applied (2026-12-01)

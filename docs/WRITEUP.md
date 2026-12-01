@@ -288,7 +288,7 @@ Two parts of Conjecture 4 are now theorems in the mean-field model. An instituti
 | 2.0 | 60% | 50% |
 | 4.0 | 77% | 75% |
 
-Lemma 1 was also rechecked with 150,000 founders at each value: the predicted mean lifetimes for a/δ = 0.10, 0.25, 0.30 and 0.34 are 1.118, 1.430, 1.631 and 1.923, and the simulated ones were 1.113, 1.431, 1.637 and 1.931.
+Lemma 1 was also rechecked with 150,000 founders at each value: the predicted mean lifetimes for a/δ = 0.10, 0.25, 0.30 and 0.34 are 1.118, 1.430, 1.631 and 1.923, and the simulated ones were 1.113, 1.431, 1.637 and 1.931. Those runs were not saved; `src/lemma1.py` repeats the check with new seeds and gets 1.115, 1.430, 1.632 and 1.927, all within 1.1 standard errors.
 
 **Theorem 6 (Size of the core).** Suppose a society under rule R(k) is in a steady state in which N is constant, every newly created institution is eventually retired, and the living institutions consist of those in turnover and a core that is not retired. Then the core's share of all institutions is
 
@@ -795,6 +795,8 @@ The condition fails when the draw is heavy and the population responds slowly. T
 | 30% | 1 (17%) | 0 (no crises) |
 | 50% | 8 (27%) | 2 (4%) |
 | 70% | 25 (32%) | 10 (6%) |
+
+The 30% row comes from `src/pop.py C` (`results/pop_C.txt`); the 50% and 70% rows and the bracketed losses came from a modified run that was not saved. The multi-seed reruns below cover all three loss sizes over 10 seeds.
 
 - *Sudden shortfalls hit the interdependent society harder.* A harvest failure lowers the population, which lowers the budget, which forces shedding. With k = 3 each crisis removes about a quarter of the society, against about a twentieth with k = 1.
 - *This is where the earlier prediction holds.* Steady depletion did not hurt the interdependent society more, but sudden loss does.

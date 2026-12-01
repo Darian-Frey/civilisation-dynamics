@@ -1,0 +1,19 @@
+T1 mean tau 50.99402381572797 predicted 51.0 bounds 50.0 52.0
+Cor ruin E0 0.0 0.4971 exact exp-costs 0.5 bound 0.5
+Cor ruin E0 5.0 0.04135 exact exp-costs 0.0410424993119494 bound 0.5
+T2 K 15 rho~ 0.69 sim 67.40850126362248 exact 67.72484476211201 exp(nbar*h)/lam 2.429466214167674
+T2 K 18 rho~ 0.571 sim 219.50515465663872 exact 217.19046791617535 exp(nbar*h)/lam 9.907343886646569
+T2 K 8 rho~ 1.333 sim 12.592977701572316 exact 12.514264 exp(nbar*h)/lam 1.4083016243197575
+T2 rho=2 sim 0.6932299949045001 t* 0.6931471805599453
+cascade P(S>=2) 0.50004 pred 0.5
+cascade P(S>=5) 0.200735 pred 0.2
+cascade P(S>=10) 0.09975 pred 0.1
+cascade P(S>=50) 0.01987 pred 0.02
+cascade P(S>=100) 0.009835 pred 0.01
+leaf fraction k 1 0.50162 pred 0.5
+leaf fraction k 2 0.33227 pred 0.3333333333333333
+leaf fraction k 3 0.24886 pred 0.25
+leaf fraction k 5 0.1669 pred 0.16666666666666666
+k 1 n 20000 median cascade frac 5e-05 P(frac>0.1) 0.0 P(frac>0.5) 0.0
+k 2 n 20000 median cascade frac 0.00015 P(frac>0.1) 0.013333333333333334 P(frac>0.5) 0.006666666666666667
+k 3 n 20000 median cascade frac 0.0002 P(frac>0.1) 0.06333333333333334 P(frac>0.5) 0.01

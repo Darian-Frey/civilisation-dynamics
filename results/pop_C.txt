@@ -1,0 +1,5 @@
+C. bad harvests: the stock loses 30% at random, on average every 200 time units; steady regime; budget 1.2 x natural size
+k=3 gamma=0.0: population mean 0.97 min 0.70 max 1.01 (1 = equilibrium); population busts below half 0; stock mean 0.68 min 0.35; institutions mean 0.93 min 0.40 of natural size; crises 7, major collapses 1 (share while population falling 1.00)
+k=3 gamma=0.6: population mean 0.93 min 0.55 max 1.01 (1 = equilibrium); population busts below half 0; stock mean 0.70 min 0.38; institutions mean 0.89 min 0.27 of natural size; crises 2, major collapses 1 (share while population falling 1.00)
+k=1 gamma=0.0: population mean 0.97 min 0.73 max 1.01 (1 = equilibrium); population busts below half 0; stock mean 0.68 min 0.42; institutions mean 0.97 min 0.69 of natural size; crises 0, major collapses 0 (share while population falling 0.00)
+k=1 gamma=0.6: population mean 0.95 min 0.63 max 1.04 (1 = equilibrium); population busts below half 0; stock mean 0.69 min 0.40; institutions mean 0.95 min 0.62 of natural size; crises 4, major collapses 0 (share while population falling 0.00)

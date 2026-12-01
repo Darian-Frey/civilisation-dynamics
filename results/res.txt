@@ -1,0 +1,13 @@
+A. depletable resource against a fixed budget of the same average level (harsh rule)
+k=1 regrowth g=0.005 draw/regrowth=0.1: stock mean 0.90 (min 0.90), size 1.00 of natural, major collapses 0, mean gap nan, crises/time 0.00, share major 0.000  || fixed budget at same level: majors 0, gap nan, size 1.00
+k=1 regrowth g=0.005 draw/regrowth=0.3: stock mean 0.73 (min 0.73), size 0.90 of natural, major collapses 25, mean gap 197, crises/time 1.71, share major 0.003  || fixed budget at same level: majors 19, gap 281, size 0.91
+k=1 regrowth g=0.005 draw/regrowth=0.5: stock mean 0.62 (min 0.62), size 0.76 of natural, major collapses 99, mean gap 55, crises/time 7.73, share major 0.002  || fixed budget at same level: majors 92, gap 58, size 0.76
+k=1 regrowth g=0.05 draw/regrowth=0.1: stock mean 0.90 (min 0.90), size 1.00 of natural, major collapses 0, mean gap nan, crises/time 0.00, share major 0.000  || fixed budget at same level: majors 0, gap nan, size 1.00
+k=1 regrowth g=0.05 draw/regrowth=0.3: stock mean 0.73 (min 0.72), size 0.90 of natural, major collapses 19, mean gap 288, crises/time 1.86, share major 0.002  || fixed budget at same level: majors 20, gap 277, size 0.91
+k=1 regrowth g=0.05 draw/regrowth=0.5: stock mean 0.62 (min 0.61), size 0.76 of natural, major collapses 80, mean gap 67, crises/time 8.05, share major 0.002  || fixed budget at same level: majors 101, gap 54, size 0.76
+k=3 regrowth g=0.005 draw/regrowth=0.1: stock mean 0.90 (min 0.90), size 0.98 of natural, major collapses 0, mean gap nan, crises/time 0.00, share major 0.000  || fixed budget at same level: majors 0, gap nan, size 0.98
+k=3 regrowth g=0.005 draw/regrowth=0.3: stock mean 0.74 (min 0.73), size 0.87 of natural, major collapses 10, mean gap 576, crises/time 0.01, share major 0.132  || fixed budget at same level: majors 9, gap 480, size 0.88
+k=3 regrowth g=0.005 draw/regrowth=0.5: stock mean 0.64 (min 0.63), size 0.71 of natural, major collapses 54, mean gap 99, crises/time 0.08, share major 0.116  || fixed budget at same level: majors 56, gap 98, size 0.72
+k=3 regrowth g=0.05 draw/regrowth=0.1: stock mean 0.90 (min 0.90), size 0.98 of natural, major collapses 0, mean gap nan, crises/time 0.00, share major 0.000  || fixed budget at same level: majors 0, gap nan, size 0.98
+k=3 regrowth g=0.05 draw/regrowth=0.3: stock mean 0.74 (min 0.73), size 0.86 of natural, major collapses 17, mean gap 281, crises/time 0.02, share major 0.165  || fixed budget at same level: majors 13, gap 392, size 0.88
+k=3 regrowth g=0.05 draw/regrowth=0.5: stock mean 0.65 (min 0.62), size 0.71 of natural, major collapses 71, mean gap 77, crises/time 0.08, share major 0.155  || fixed budget at same level: majors 58, gap 94, size 0.73
