@@ -1,0 +1,20 @@
+k=3 f=0.0 seed=1: 
+   N/nu path (time since shock): [('before', 7.96), ('after', 7.96), (2, 7.92), (5, 7.93), (10, 7.93), (20, 7.84), (50, 7.98), (100, 8.03), (300, 8.04), (700, 8.14)] ke=8.15
+   cohort of 20 time units, alive 300 later, per nu: {'founding 0-20': 3.815, 'equilibrium 380-400': 0.036, 'recovery 700-720': 0.022, 'late 1000-1020': 0.011}
+   who is alive at t=1400, per nu: {'founders, born 0-20': 3.8, 'born 20-700': 1.51, 'recovery, born 700-720': 0.01, 'born 720-1300': 0.47, 'born after 1300': 2.33}
+k=3 f=0.5 seed=1: failures 10, removed 0.70, founders 3.81 -> 2.26 per nu
+   N/nu path (time since shock): [('before', 7.96), ('after', 2.4), (2, 3.28), (5, 4.15), (10, 5.04), (20, 6.04), (50, 7.04), (100, 7.48), (300, 7.74), (700, 8.08)] ke=8.15
+   cohort of 20 time units, alive 300 later, per nu: {'founding 0-20': 3.815, 'equilibrium 380-400': 0.036, 'recovery 700-720': 2.027, 'late 1000-1020': 0.025}
+   who is alive at t=1400, per nu: {'founders, born 0-20': 1.91, 'born 20-700': 0.05, 'recovery, born 700-720': 1.99, 'born 720-1300': 1.58, 'born after 1300': 2.54}
+k=3 f=0.5 seed=2: failures 5, removed 0.75, founders 3.90 -> 1.87 per nu
+   N/nu path (time since shock): [('before', 7.75), ('after', 1.94), (2, 2.92), (5, 3.79), (10, 4.8), (20, 5.88), (50, 6.85), (100, 7.54), (300, 7.86), (700, 7.96)] ke=8.15
+   cohort of 20 time units, alive 300 later, per nu: {'founding 0-20': 3.911, 'equilibrium 380-400': 0.003, 'recovery 700-720': 2.158, 'late 1000-1020': 0.023}
+   who is alive at t=1400, per nu: {'founders, born 0-20': 1.65, 'born 20-700': 0.03, 'recovery, born 700-720': 2.14, 'born 720-1300': 1.76, 'born after 1300': 2.41}
+k=3 f=0.9 seed=1: failures 14, removed 0.91, founders 3.81 -> 0.72 per nu
+   N/nu path (time since shock): [('before', 7.96), ('after', 0.73), (2, 2.13), (5, 3.44), (10, 4.6), (20, 5.71), (50, 6.82), (100, 7.47), (300, 7.85), (700, 8.2)] ke=8.15
+   cohort of 20 time units, alive 300 later, per nu: {'founding 0-20': 3.815, 'equilibrium 380-400': 0.036, 'recovery 700-720': 3.128, 'late 1000-1020': 0.029}
+   who is alive at t=1400, per nu: {'founders, born 0-20': 0.69, 'born 20-700': 0.0, 'recovery, born 700-720': 3.12, 'born 720-1300': 1.93, 'born after 1300': 2.48}
+k=3 f=0.9 seed=2: failures 8, removed 1.00, founders 3.90 -> 0.01 per nu
+   N/nu path (time since shock): [('before', 7.75), ('after', 0.01), (2, 1.67), (5, 3.11), (10, 4.36), (20, 5.77), (50, 6.74), (100, 7.3), (300, 7.86), (700, 7.89)] ke=8.15
+   cohort of 20 time units, alive 300 later, per nu: {'founding 0-20': 3.911, 'equilibrium 380-400': 0.003, 'recovery 700-720': 3.69, 'late 1000-1020': 0.048}
+   who is alive at t=1400, per nu: {'founders, born 0-20': 0.01, 'born 20-700': 0.0, 'recovery, born 700-720': 3.67, 'born 720-1300': 1.88, 'born after 1300': 2.33}

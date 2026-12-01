@@ -1,0 +1,13 @@
+E3. technology: each new institution is a technology with probability 0.02; budget without technology = 0.9 x natural size; resource held fixed
+k=3 fixed needs            benefit per technology 0.0: majors 44, gap 170, share of crises major 0.167, mean loss in major 0.70, size 0.79, technologies held 0, lost per major collapse 0, budget 0.90 x natural size
+k=3 fixed needs            benefit per technology 2.0: majors 0, gap nan, share of crises major 0.000, mean loss in major nan, size 12.34, technologies held 6286, lost per major collapse nan, budget 21.85 x natural size
+k=3 fixed needs            benefit per technology 5.0: majors 0, gap nan, share of crises major 0.000, mean loss in major nan, size 12.34, technologies held 6286, lost per major collapse nan, budget 53.29 x natural size
+k=3 growth fills capacity  benefit per technology 0.0: majors 196, gap 38, share of crises major 0.161, mean loss in major 0.76, size 0.74, technologies held 0, lost per major collapse 0, budget 0.90 x natural size
+k=3 growth fills capacity  benefit per technology 2.0: majors 212, gap 35, share of crises major 0.142, mean loss in major 0.73, size 0.88, technologies held 43, lost per major collapse 48, budget 1.04 x natural size
+k=3 growth fills capacity  benefit per technology 5.0: majors 172, gap 44, share of crises major 0.149, mean loss in major 0.73, size 1.50, technologies held 93, lost per major collapse 102, budget 1.68 x natural size
+k=1 fixed needs            benefit per technology 0.0: majors 88, gap 85, share of crises major 0.007, mean loss in major 0.80, size 0.84, technologies held 0, lost per major collapse 0, budget 0.90 x natural size
+k=1 fixed needs            benefit per technology 2.0: majors 0, gap nan, share of crises major 0.000, mean loss in major nan, size 33.25, technologies held 18683, lost per major collapse nan, budget 63.18 x natural size
+k=1 fixed needs            benefit per technology 5.0: majors 0, gap nan, share of crises major 0.000, mean loss in major nan, size 33.25, technologies held 18683, lost per major collapse nan, budget 156.59 x natural size
+k=1 growth fills capacity  benefit per technology 0.0: majors 277, gap 27, share of crises major 0.005, mean loss in major 0.81, size 0.83, technologies held 0, lost per major collapse 0, budget 0.90 x natural size
+k=1 growth fills capacity  benefit per technology 2.0: majors 300, gap 25, share of crises major 0.004, mean loss in major 0.83, size 0.95, technologies held 41, lost per major collapse 40, budget 1.04 x natural size
+k=1 growth fills capacity  benefit per technology 5.0: majors 261, gap 29, share of crises major 0.004, mean loss in major 0.82, size 1.31, technologies held 60, lost per major collapse 57, budget 1.40 x natural size

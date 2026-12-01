@@ -1,0 +1,3 @@
+k=3 m=1 ceiling=0.85 nbar=2079: failures/time 0.07, crises/time 0.068, biggest loss 0.998, share >=1%: 0.6029, >=10%: 0.3585, >=50%: 0.15257; major 83, mean gap 96, CV 0.59; at end: N/nbar 0.93, have lost a parent 0.00, one loss from falling 1.00
+   chance of major collapse in next quarter-lifespan at ages 0, .25, .5, 1, 1.5 of mean: [0.0, 0.2, 0.26, 0.47, 0.23]
+k=3 m=1 ceiling=1.00 nbar=2446: failures/time 0.01, crises/time 0.006, biggest loss 0.866, share >=1%: 0.6250, >=10%: 0.4583, >=50%: 0.14583; major 7, mean gap 1082, CV 0.78; at end: N/nbar 0.95, have lost a parent 0.00, one loss from falling 1.00

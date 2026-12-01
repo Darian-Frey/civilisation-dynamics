@@ -1,0 +1,93 @@
+# CLAUDE.md
+
+Handoff for AI-assisted sessions. Current state, not history. Refresh at the end of every significant session.
+
+Last refreshed: 2026-12-01.
+
+## Project summary
+
+A mathematical model of the rise and fall of societies: a growing dependency graph of institutions with permanent upkeep costs under a budget. The project proves what it can, simulates the rest, and tests against the recorded lifespans of pre-modern states.
+
+## Current state
+
+**Works**
+- Theorems 1, 2, 3, 5, 6 and Propositions 1–5, 7, with proofs in `docs/WRITEUP.md`.
+- Standalone simulators in `src/` for every section of the write-up (map in ARCHITECTURE.md). `checks.py` runs in seconds.
+- Fits to MOROS and Seshat lifespans in `src/rawfit.py`.
+
+**Partial**
+- `results/` holds output for only some runs (AV-014). The command for each stored file except `ser*` and the world-model files is verified in the ARCHITECTURE.md results table.
+- Six analyses were run inline and are not in the repository (IMP-002).
+- F-009 and F-011 are in progress for that reason.
+
+**Broken or superseded**
+- `src/lag.py`: lag rule lets the society sit over budget (BUG-003, open).
+- `src/pop.py`: floors pin the collapsed state (BUG-004, open).
+- `src/cycles2.py`, `src/cycles3.py`, technology part of `src/res2.py`: superseded, kept on purpose (BUG-001, BUG-002).
+
+**Does not exist**
+- Tests (F-014), multi-seed runs (F-012), a unified engine (F-013).
+
+## Active task / next milestone
+
+**Phase 1: Consolidation** (ROADMAP.md). In order:
+
+1. RM-H1 — done 2026-12-01: committed and pushed to the public GitHub repository, MIT for code and CC BY 4.0 for documents (D-017). D-010 still awaits the author's ruling.
+2. IMP-002 — save the inline analyses as scripts. Accept when the Chinese-era table, the cause-specific shapes (1.57 and 0.91) and the Proposition 5 fit (q = 0.71 per 1,000 years, r = 0.0053 for MOROS-321) are regenerated, or each difference is explained.
+3. F-012 / RM-H2 — rerun every simulated figure in CLAIMS.md over at least 10 seeds; revise claim statuses.
+4. F-014 / IMP-004 — tests with tolerances from the falsification conditions.
+
+In parallel, on the research side, **RM-M4 (irreversible losses)** is the avenue in progress. Its predictions are drafted in CLAIMS.md as C-025 (knowledge that cannot be rebuilt) and C-026 (a resource that does not regrow), Proposed and awaiting the author's review. Do not run anything for them until the author has reviewed them; after the first run they may not be amended.
+
+## Architectural invariants
+
+1. Nothing is called new without a recorded literature search (AV-008). The 1/e threshold is due to Fayolle, Krikun and Lasgouttes.
+2. Every claim has falsification conditions. A prediction is written down before the run that tests it, and a failed prediction is kept as Refuted, with a DECISIONS entry.
+3. Mathematical claims are about the model they were proved for. Mean-field results are not restated for the finite graph (AV-009).
+4. A simulated number from fewer than 10 seeds is labelled as such wherever it appears (AV-001).
+5. Superseded scripts and their results are not deleted.
+6. IDs are append-only: F-, C-, D-, AV-, BUG-, IMP-, and RM- for roadmap avenues (D-013).
+7. `leaves` must equal the set of living institutions with no living children after every event.
+
+## Build & test commands
+
+```bash
+cd src
+python3 checks.py            # Theorems 1 and 2, seconds
+python3 lockin.py            # lock-in threshold
+python3 core.py 2000 1000    # N/nu -> k*e, leaf fraction -> 1/(k*e)
+```
+
+No test suite yet. Data files and all other commands: BUILD.md.
+
+## Conventions
+
+- British English. ISO 8601 dates. Plain language in anything the author will read; state results with their caveats.
+- Bugs and improvements are **logged when found, not silently acted on** (BUGS.md, IMPROVEMENTS.md). The author decides.
+- Decisions drafted by an AI partner go in as **Proposed** and wait for the author.
+- New work on the model: add or update the claim first, then the script, then the write-up, then ROADMAP.md and CHANGELOG.md.
+- The write-up is authored in the Claude document and re-exported to `docs/WRITEUP.md` at the end of a session (D-010, Proposed). Do not edit `docs/WRITEUP.md` by hand.
+- Python: standard library where possible; fixed seeds; one `run(...)` function per script.
+- Commit messages: imperative summary line, with the IDs touched (for example `Add era analysis script (IMP-002, C-013)`).
+
+## Known pitfalls
+
+The canonical list is ATTACK_VECTORS.md. The ones that have already bitten:
+
+- Reporting before the system has equilibrated (AV-005).
+- A founder convention producing the result (AV-004, BUG-001).
+- Floors and convenience rules creating behaviour (AV-011, BUG-002 to BUG-004).
+- Deriving a known theorem and calling it ours (AV-008).
+- The symbol ρ means the load factor in the fixed-budget theorems and the resource stock from Definition 15 on.
+- Model time is in units of 1/δ, not years. Only the world model and the lifespan fits are in years.
+
+## Out of scope
+
+Do not do these without asking:
+
+- Change the licence (D-017) or rename the project (D-016).
+- Delete or rewrite superseded scripts or stored results.
+- Change a claim's status to Supported on the strength of a single run.
+- Add the data files to the repository.
+- Start the interactive map (RM-T1) or any Phase 4 work.
+- Edit the development documentation standard itself.

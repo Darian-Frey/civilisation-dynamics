@@ -1,0 +1,5 @@
+k=1 ceiling=0.60x(ke nu) nbar=489: crises 76716 (12.786/time); loss median 0.0041, 90th pct 0.027; share of crises losing >=10%: 0.026, >=50%: 0.005; major collapses 383, gap mean 16, median 12, min 2, max 71, CV 0.80
+k=1 ceiling=0.85x(ke nu) nbar=693: crises 20528 (3.421/time); loss median 0.0029, 90th pct 0.026; share of crises losing >=10%: 0.025, >=50%: 0.004; major collapses 87, gap mean 68, median 49, min 4, max 240, CV 0.85
+k=1 ceiling=0.95x(ke nu) nbar=774: crises 7254 (1.209/time); loss median 0.0026, 90th pct 0.031; share of crises losing >=10%: 0.033, >=50%: 0.005; major collapses 37, gap mean 160, median 134, min 10, max 614, CV 0.92
+k=1 ceiling=1.00x(ke nu) nbar=815: crises 2919 (0.486/time); loss median 0.0025, 90th pct 0.036; share of crises losing >=10%: 0.039, >=50%: 0.005; major collapses 14, gap mean 428, median 277, min 50, max 1851, CV 1.11
+k=1 ceiling=1.05x(ke nu) nbar=856: crises 844 (0.141/time); loss median 0.0023, 90th pct 0.036; share of crises losing >=10%: 0.045, >=50%: 0.009; major collapses 8, gap mean 723, median 761, min 94, max 1372, CV 0.58

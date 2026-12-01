@@ -1,0 +1,20 @@
+(0, 0, 0, 0) major collapses per 1000 time units 20.87 (runs: [160, 153]), crises/time 1.514, size 0.88 of budget, weakened share 0.32, technologies 4
+(0, 0, 0, 1) major collapses per 1000 time units 18.00 (runs: [135, 135]), crises/time 3.648, size 0.90 of budget, weakened share 0.13, technologies 4
+(0, 0, 1, 0) major collapses per 1000 time units 18.13 (runs: [132, 140]), crises/time 1.370, size 0.89 of budget, weakened share 0.32, technologies 4
+(0, 0, 1, 1) major collapses per 1000 time units 15.53 (runs: [118, 115]), crises/time 3.459, size 0.91 of budget, weakened share 0.12, technologies 4
+(0, 1, 0, 0) major collapses per 1000 time units 18.20 (runs: [140, 133]), crises/time 1.335, size 1.18 of budget, weakened share 0.32, technologies 57
+(0, 1, 0, 1) major collapses per 1000 time units 17.07 (runs: [134, 122]), crises/time 3.293, size 1.21 of budget, weakened share 0.12, technologies 58
+(0, 1, 1, 0) major collapses per 1000 time units 2.67 (runs: [22, 18]), crises/time 0.202, size 1.28 of budget, weakened share 0.28, technologies 63
+(0, 1, 1, 1) major collapses per 1000 time units 2.00 (runs: [17, 13]), crises/time 0.534, size 1.32 of budget, weakened share 0.02, technologies 64
+(1, 0, 0, 0) major collapses per 1000 time units 1.00 (runs: [6, 9]), crises/time 0.076, size 0.93 of budget, weakened share 0.29, technologies 4
+(1, 0, 0, 1) major collapses per 1000 time units 0.67 (runs: [7, 3]), crises/time 0.190, size 0.95 of budget, weakened share 0.01, technologies 5
+(1, 0, 1, 0) major collapses per 1000 time units 0.67 (runs: [6, 4]), crises/time 0.054, size 0.92 of budget, weakened share 0.26, technologies 4
+(1, 0, 1, 1) major collapses per 1000 time units 0.27 (runs: [3, 1]), crises/time 0.096, size 0.93 of budget, weakened share 0.01, technologies 5
+(1, 1, 0, 0) major collapses per 1000 time units 0.80 (runs: [4, 8]), crises/time 0.060, size 1.26 of budget, weakened share 0.32, technologies 60
+(1, 1, 0, 1) major collapses per 1000 time units 0.67 (runs: [6, 4]), crises/time 0.157, size 1.30 of budget, weakened share 0.01, technologies 64
+(1, 1, 1, 0) major collapses per 1000 time units 0.00 (runs: [0, 0]), crises/time 0.000, size 0.96 of budget, weakened share 0.00, technologies 43
+(1, 1, 1, 1) major collapses per 1000 time units 0.00 (runs: [0, 0]), crises/time 0.000, size 0.96 of budget, weakened share 0.00, technologies 43
+main effect of retire (second level vs first): collapse rate multiplied by 0.03
+main effect of tau (second level vs first): collapse rate multiplied by 0.35
+main effect of eps (second level vs first): collapse rate multiplied by 0.26
+main effect of repair (second level vs first): collapse rate multiplied by 0.78

@@ -1,0 +1,1 @@
+k=3 ceiling=0.85x(ke nu) nbar=2079: crises 2091 (0.070/time); loss median 0.0250, 90th pct 0.561; share of crises losing >=10%: 0.365, >=50%: 0.125; major collapses 262, gap mean 114, median 84, min 30, max 513, CV 0.75

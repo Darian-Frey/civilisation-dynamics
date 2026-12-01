@@ -1,0 +1,8 @@
+k=2 ceiling=0.85x(ke nu) nbar=1386: crises 8428 (0.211/time); loss median 0.0072, 90th pct 0.311; share of crises losing >=10%: 0.195, >=50%: 0.062; major collapses 524, gap mean 76, median 62, min 19, max 382, CV 0.68
+k=2 c=0.85: n=524 mean=76; quantiles/mean: 10%=0.35 25%=0.51 50%=0.82 90%=1.98  (memoryless: 0.11 0.29 0.69 2.30)
+   age 0.00x mean: at risk 524, collapse within next quarter-mean: 0.00
+   age 0.25x mean: at risk 523, collapse within next quarter-mean: 0.24
+   age 0.50x mean: at risk 396, collapse within next quarter-mean: 0.26
+   age 1.00x mean: at risk 194, collapse within next quarter-mean: 0.32
+   age 1.50x mean: at risk 89, collapse within next quarter-mean: 0.21
+   crises when young (<0.5 mean age): count, share major, mean loss (2386, 0.054, 0.083)  when old: (6042, 0.066, 0.093)

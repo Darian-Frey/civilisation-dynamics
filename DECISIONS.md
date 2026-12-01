@@ -1,0 +1,327 @@
+# Decisions
+
+Append-only log of significant design decisions.
+Each entry: D-NNN, with Decided and Recorded dates (ISO 8601; equal for normal entries, divergent for retroactive ones), status, context, alternatives, decision, consequences, and reversal conditions.
+Status vocabulary: Proposed | Accepted | Superseded by D-NNN | Deprecated.
+
+Entries D-001 to D-009 were made during the sessions of 2026-11-30 and 2026-12-01 and recorded retroactively on 2026-12-01 when the documentation standard was adopted (D-012). Entries marked **Proposed** were drafted by Claude and await the author's adjudication.
+
+### D-001 Model a society as institutions with permanent costs under a budget
+**Decided:** 2026-11-30
+**Recorded:** 2026-12-01
+**Status:** Accepted
+**Authors:** Shane Hartley, Claude
+**Related:** C-001, C-002, MODEL.md §1
+
+**Context.** The project needed one clean definition of rise and fall from which theorems could follow.
+
+**Options.**
+- **A. Population and resource equations** (the Lotka–Volterra family, as in HANDY). Well studied; little room for a new theorem.
+- **B. Structural-demographic variables** (Turchin). Rich, but many coupled quantities and no single clean definition.
+- **C. Tainter's idea made exact:** problems arrive, each is solved by an institution with a permanent upkeep cost, and collapse is the load exceeding the budget. Chosen.
+
+**Decision.** Option C: Definitions 1 to 7.
+
+**Consequences.**
+- Collapse time becomes a first-passage problem with known tools.
+- Benefits of institutions are absent; diminishing returns are assumed, not derived (RM-M8).
+- Population, inequality and geography had to be added later or are still missing (RM-M13).
+
+**Reversal conditions.** Revisit if the benefit side (RM-M8) cannot be added without replacing the cost-only framing.
+
+### D-002 Theory first, simulation second
+**Decided:** 2026-11-30
+**Recorded:** 2026-12-01
+**Status:** Accepted
+**Authors:** Shane Hartley
+**Related:** ROADMAP.md
+
+**Context.** Whether to start from a simulator or from definitions and proofs.
+
+**Options.**
+- **A. Build a simulator and explore.**
+- **B. Find a clean definition and a theorem, then build models to simulate it.** Chosen by the author.
+
+**Decision.** Option B.
+
+**Consequences.** Simulations exist to test stated conjectures. The interactive tool is deferred to Phase 4.
+
+**Reversal conditions.** None foreseen; the order has already been followed.
+
+### D-003 Constrained retirement: only institutions with no dependents can be retired
+**Decided:** 2026-11-30
+**Recorded:** 2026-12-01
+**Status:** Accepted
+**Authors:** Shane Hartley, Claude
+**Related:** C-003 to C-008, MODEL.md Definition 8
+
+**Context.** Free retirement (Theorem 2) lets a society shed anything. Real institutions that others rely on are hard to abolish.
+
+**Options.**
+- **A. Free retirement only.** Tractable, but no entrenchment.
+- **B. Retirement cost rising with the number of dependents.** More realistic; more parameters.
+- **C. Hard constraint: leaves only.** Chosen.
+
+**Decision.** Option C.
+
+**Consequences.** Produces the 1/e threshold, the permanent core and the natural size keν. Abolition is free once an institution is a leaf, which tilts the model towards shedding the old (RM-M5).
+
+**Reversal conditions.** Revisit if RM-M5 shows the core result does not survive a graded cost of abolition.
+
+### D-004 Each new institution depends on k living institutions chosen uniformly
+**Decided:** 2026-11-30
+**Recorded:** 2026-12-01
+**Status:** Accepted
+**Authors:** Claude
+**Related:** C-006, C-007, RM-M9
+
+**Context.** A rule was needed for how new institutions attach to old ones.
+
+**Options.**
+- **A. Uniform choice of k parents (rule R(k)).** Simplest; gives random recursive structures with known limit laws. Chosen.
+- **B. Preferential attachment.** Plausible, but adds a second source of heavy tails.
+- **C. k growing with complexity.** Bears on whether ageing is inevitable; deferred to RM-M9.
+
+**Decision.** Option A with fixed k.
+
+**Consequences.** k is a free parameter with no measured counterpart in real societies.
+
+**Reversal conditions.** Revisit if a way is found to estimate attachment from data (RM-D4), or when RM-M9 is taken up.
+
+### D-005 Failure rule m, with founders that stand alone
+**Decided:** 2026-11-30
+**Recorded:** 2026-12-01
+**Status:** Accepted
+**Authors:** Shane Hartley, Claude
+**Related:** C-011, C-012, BUG-001, AV-004, F-003
+
+**Context.** Under the harsh rule (an institution falls with any one support) the risk of collapse does not rise with age (C-024). A softer rule was tested. The first, literal version (threshold = min(m, number of parents)) made every collapse hinge on a single root institution.
+
+**Options.**
+- **A. Literal threshold.** Rejected: collapses were an artefact of the first institution (BUG-001).
+- **B. Institutions created with fewer than m supports cannot fall by cascade ("standalone founders").** Chosen.
+
+**Decision.** Option B (Definition 13).
+
+**Consequences.** Under m = k the society dies exactly when its last founder fails (Proposition 3), which gives the lifespan law that fits the data. That result rests on this convention.
+
+**Reversal conditions.** Revisit when a principled failure rule is available (RM-M10), or if a different treatment of founders gives a lifespan law that fits as well.
+
+### D-006 Data subsets: 321 MOROS states and 287 Seshat polities
+**Decided:** 2026-11-30
+**Recorded:** 2026-12-01
+**Status:** Accepted
+**Authors:** Claude
+**Related:** C-012, AV-003, RM-D1
+
+**Context.** Scheffer et al. report 324 MOROS states and 291 Seshat polities. Their selection could not be reproduced exactly from the supplementary files.
+
+**Options.**
+- **A. Use every row with usable dates** (468 and 361).
+- **B. Use the nearest reproducible subsets:** MOROS states in the window 2000 BCE to 1800 CE excluding the 147 from the source coded "Xu"; Seshat polities not flagged as quasi-polities. Chosen.
+
+**Decision.** Option B, with the mismatch disclosed wherever the numbers are used.
+
+**Consequences.** Refitting the study's own curve on these subsets recovers its published parameters closely, which suggests the subsets are near enough. Exact reproduction remains open.
+
+**Reversal conditions.** Replace when RM-D1 identifies the study's exact subsets.
+
+### D-007 The world of states is a separate, reduced model
+**Decided:** 2026-12-01
+**Recorded:** 2026-12-01
+**Status:** Accepted
+**Authors:** Claude
+**Related:** C-015, F-008, RM-W1
+
+**Context.** Conquest needs many states. Running a full dependency graph in each was too slow for scratch code.
+
+**Options.**
+- **A. A full institution graph per state.**
+- **B. Each state reduced to a count of foundations, lost at rate r** (the soft rule's summary of a society). Chosen.
+
+**Decision.** Option B (Definition 14).
+
+**Consequences.** The world model and the graph model are linked by analogy only. Nothing proved about one transfers to the other.
+
+**Reversal conditions.** Superseded when RM-W1 joins the two.
+
+### D-008 Technology is a retirable institution, with an explicit growth response
+**Decided:** 2026-12-01
+**Recorded:** 2026-12-01
+**Status:** Accepted
+**Authors:** Claude
+**Related:** C-017, BUG-002, F-005
+
+**Context.** The first technology rule let technologies accumulate without limit, so the budget grew for ever.
+
+**Options.**
+- **A. Permanent technologies.** Rejected (BUG-002).
+- **B. Technologies cost upkeep and can be retired or lost like any institution; the arrival rate of new institutions responds to the budget with exponent ε.** Chosen.
+
+**Decision.** Option B (Definition 17).
+
+**Consequences.** Whether technology helps turns on ε, which is imposed. Deriving it is RM-M8 and RM-M14.
+
+**Reversal conditions.** Revisit once the growth response is derived from population or benefit.
+
+### D-009 Population as a logistic variable drawing on a logistic resource
+**Decided:** 2026-12-01
+**Recorded:** 2026-12-01
+**Status:** Accepted
+**Authors:** Claude
+**Related:** C-020, C-021, F-007, BUG-004
+
+**Context.** A lag alone did not give overshoot (C-019). Population was added as its own variable.
+
+**Options.**
+- **A. HANDY's four equations** (commoners, elites, nature, wealth).
+- **B. Two equations: logistic population towards the capacity the resource allows, and a logistic resource drawn down per head.** Chosen for the smallest model that can overshoot.
+
+**Decision.** Option B (Definition 19).
+
+**Consequences.** A stability line in closed form (Proposition 7). No elites or stored wealth (RM-M13).
+
+**Reversal conditions.** Revisit when inequality is added (RM-M13).
+
+### D-010 The write-up lives in a Claude document; the repository holds a snapshot and the roadmap of record
+**Decided:** 2026-12-01
+**Recorded:** 2026-12-01
+**Status:** Proposed
+**Authors:** Claude (awaiting adjudication by Shane Hartley)
+**Related:** AV-013, ROADMAP.md, docs/WRITEUP.md
+
+**Context.** Definitions, proofs and results were written in a Claude document with a Roadmap tab. The repository now needs the same content.
+
+**Options.**
+- **A. Claude document is the source of truth for everything; the repository links to it.** The repository is then not self-contained.
+- **B. Repository is the source of truth for everything; the Claude document is retired.** Loses the live charts and comment threads.
+- **C. Split:** the write-up is authored in the Claude document and exported to `docs/WRITEUP.md` at the end of each session; `ROADMAP.md` in the repository is the roadmap of record and the tab mirrors it. Proposed.
+
+**Decision.** Option C, pending the author's choice.
+
+**Consequences.** Two copies that can drift (AV-013). The export drops the two embedded charts.
+
+**Reversal conditions.** Choose B if the write-up is to be published from the repository, or if drift is found twice.
+
+### D-011 Tier 1 exemption: no LICENSE file yet
+**Decided:** 2026-12-01
+**Recorded:** 2026-12-01
+**Status:** Superseded by D-017
+**Authors:** Claude (awaiting adjudication by Shane Hartley)
+**Related:** README.md §Licence
+
+**Context.** The standard requires a LICENSE. The choice of licence is the author's and has not been made.
+
+**Options.**
+- **A. Claude picks one.** Rejected: not Claude's decision.
+- **B. Record an exemption until the author chooses.** Proposed.
+
+**Decision.** Option B. The document that does not yet apply is `LICENSE`; the reason is that the repository is private and unpublished and the author has not chosen.
+
+**Consequences.** No rights are granted to anyone. The repository must not be made public in this state.
+
+**Reversal conditions.** The exemption ends at the first public commit, or as soon as the author names a licence, whichever is first.
+
+### D-012 Retroactive adoption of the development documentation standard
+**Decided:** 2026-12-01
+**Recorded:** 2026-12-01
+**Status:** Accepted
+**Authors:** Shane Hartley
+**Related:** all documents
+
+**Context.** Two sessions of work existed as a Claude document and scratch scripts, with no project documents.
+
+**Decision.** Apply the author's development documentation standard in its research-driven variation: CLAIMS first, FEATURES for the tooling, MODEL.md as the domain-named SPEC, plus the Tier 2 and Tier 3 documents that already have content. No TESTING.md yet (no tests exist; F-014).
+
+**Consequences.** Dates of decisions D-001 to D-009 are reconstructed from the session record. Maintenance Rule 8 applies from here on: bugs and improvements are logged when found.
+
+**Reversal conditions.** None.
+
+### D-013 Roadmap avenues carry the prefix RM-
+**Decided:** 2026-12-01
+**Recorded:** 2026-12-01
+**Status:** Accepted
+**Authors:** Claude
+**Related:** ROADMAP.md
+
+**Context.** The Roadmap tab numbers its data avenues D1 to D5, which collides with decision IDs. This is a project-specific extension to the standard and is recorded as the standard requires.
+
+**Decision.** In the repository every avenue is written RM-H1, RM-P1, RM-M1, RM-W1, RM-D1, RM-T1 and so on. The tab keeps its short forms.
+
+**Consequences.** One extra ID family beside F-, C-, D-, AV-, BUG- and IMP-.
+
+**Reversal conditions.** Drop the prefix if the avenues are folded into FEATURES and CLAIMS entries.
+
+### D-014 The project runs under a working name
+**Decided:** 2026-12-01
+**Recorded:** 2026-12-01
+**Status:** Superseded by D-016
+**Authors:** Claude
+**Related:** README.md
+
+**Context.** The author names projects himself and has not named this one.
+
+**Decision.** Use the descriptive working name "ratchet model" and the directory `ratchet-model` until the author supplies a name.
+
+**Consequences.** A rename will touch the README title, the directory and CLAUDE.md.
+
+**Reversal conditions.** Superseded when the author names the project.
+
+### D-015 Four predictions recorded as refuted
+**Decided:** 2026-12-01
+**Recorded:** 2026-12-01
+**Status:** Accepted
+**Authors:** Shane Hartley, Claude
+**Related:** C-019, C-022, C-023, C-024
+
+**Context.** The standard requires a decision entry when a claim's status changes to Refuted. Four predictions were stated before a run and contradicted by it.
+
+**Decision.** Record all four in CLAIMS.md with status Refuted: a lag yields overshoot (C-019); steady depletion harms the interdependent society more (C-022); the world model explains the Zhou peace (C-023); the harsh rule gives ageing (C-024).
+
+**Consequences.** The failures stay visible. Each has a stated condition for reopening.
+
+**Reversal conditions.** As given in each claim.
+
+### D-016 The project is named civilisation-dynamics
+**Decided:** 2026-12-01
+**Recorded:** 2026-12-01
+**Status:** Accepted
+**Authors:** Shane Hartley
+**Related:** D-014, README.md
+
+**Context.** The project needed a permanent name. The author's other projects take names from Greek and Latin mythology.
+
+**Options.**
+- **A. A mythological name** (Ananke, Aion and others were considered). Rejected by the author for this research project.
+- **B. A name for the mechanism** (`institutional-ratchet`). Accurate today, narrower than the planned scope.
+- **C. A descriptive name for the whole scope: `civilisation-dynamics`.** Chosen.
+
+**Decision.** Option C. Repository `civilisation-dynamics`; title "Civilisation Dynamics". "The ratchet model" remains the name of the core model within it.
+
+**Consequences.** The name covers population, war, migration and the interactive map as they arrive. It is generic, so the README must say what is distinctive.
+
+**Reversal conditions.** None foreseen.
+
+### D-017 MIT for the code, CC BY 4.0 for the write-up, documentation and results
+**Decided:** 2026-12-01
+**Recorded:** 2026-12-01
+**Status:** Accepted
+**Authors:** Shane Hartley
+**Related:** D-011, README.md §Licence, RM-H1
+
+**Context.** The GitHub repository is public, so a licence was needed before the first push (D-011). The repository holds both code and research writing.
+
+**Options.**
+- **A. MIT for everything.** Simple, but MIT is written for software.
+- **B. MIT for the code in `src/`, CC BY 4.0 for `docs/`, the root documentation and `results/`.** Chosen.
+- **C. GPL-3.0 and CC BY-SA 4.0.** Copyleft; derived work must stay open.
+- **D. All rights reserved.** Public to read, no reuse granted.
+
+**Decision.** Option B. `LICENSE` holds the MIT text; `LICENSE-DOCS` states CC BY 4.0 and links to the legal code. Copyright Shane Hartley, 2026.
+
+**Consequences.**
+- Anyone may reuse the code and the writing with attribution.
+- The Scheffer et al. datasets stay out of the repository and are covered by neither licence (BUILD.md, `.gitignore`).
+- Ends the exemption in D-011.
+
+**Reversal conditions.** A change of licence needs the author's decision and a new entry; material already published stays available under the terms it was published with.

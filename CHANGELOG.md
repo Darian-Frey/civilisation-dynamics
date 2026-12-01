@@ -1,0 +1,39 @@
+# Changelog
+
+Format follows [Keep a Changelog](https://keepachangelog.com). No version has been released.
+
+## [Unreleased]
+
+### Added
+- 2026-12-01 — `LICENSE` (MIT, code) and `LICENSE-DOCS` (CC BY 4.0, write-up, documentation and results) (D-017, superseding D-011); `.gitignore` for `data/` and Python caches.
+- 2026-12-01 — C-025 and C-026, the predictions for RM-M4 (irreversible losses), drafted as Proposed before any run.
+- 2026-12-01 — MODEL.md note on the unused numbers Theorem 4, Proposition 6 and Conjectures 1 and 2.
+- 2026-12-01 — Project documentation under the development documentation standard (D-012): README, CLAIMS, FEATURES, ROADMAP, DECISIONS, ARCHITECTURE, MODEL, ATTACK_VECTORS, BUGS, IMPROVEMENTS, BUILD, CLAUDE, CHANGELOG.
+- 2026-12-01 — `docs/WRITEUP.md`, an export of the research write-up (D-010).
+- 2026-12-01 — Roadmap avenues RM-M12 to RM-M14, RM-W5 to RM-W8, RM-T1, RM-T2.
+- 2026-12-01 — F-007 population dynamics (`src/pop.py`); C-020, C-021.
+- 2026-12-01 — F-006 cultural settings (`src/culture.py`, `src/culture_soft.py`); C-018.
+- 2026-12-01 — F-005 resource, stores, technology, lag (`src/res.py`, `src/res2.py`, `src/res3.py`, `src/lag.py`); C-016, C-017.
+- 2026-12-01 — F-008 world of competing states (`src/world.py`, `src/worldfit.py`, `src/worldrun.py`); C-015.
+- 2026-11-30 — F-009 historical lifespan fitting (`src/rawfit.py`, `src/fitref.py`); C-012, C-013, C-014.
+- 2026-11-30 — F-003 failure rule m (`src/cycles4.py`, `src/cycles5.py`); C-011.
+- 2026-11-30 — F-002 crises and cycles (`src/cycles.py`, `src/life.py`, `src/harshgaps.py`); C-010.
+- 2026-11-30 — F-004 shock experiments (`src/shock.py`); C-009.
+- 2026-11-30 — F-001 and F-010 dependency-graph and mean-field simulators (`src/constrained.py`, `src/core*.py`, `src/lockin.py`); C-003 to C-008.
+- 2026-11-30 — Theorems 1 and 2 and their checks (`src/checks.py`); C-001, C-002.
+
+### Changed
+- 2026-12-01 — Project named `civilisation-dynamics` (D-016, superseding D-014).
+- 2026-12-01 — C-005 (Theorem 5) reattributed: the threshold was proved earlier by Fayolle, Krikun and Lasgouttes (AV-008).
+- 2026-12-01 — C-019, C-022, C-023, C-024 recorded as Refuted (D-015).
+- 2026-11-30 — Constrained-retirement multiple corrected from about 2.5 to e after equilibrated runs (AV-005).
+
+### Fixed
+- 2026-12-01 — Results index in ARCHITECTURE.md: the command behind each stored file was verified by rerunning and matching byte for byte (all except `ser*` and the world-model files). `g22.txt` and `g33.txt` turned out to come from the superseded `cycles3.py`, not `cycles4.py`; removed from the evidence for C-011 and recorded under AV-012.
+- 2026-12-01 — Stray "k" in the Seshat 300–500 cell of the risk-by-age table, fixed in the Claude document and re-exported to `docs/WRITEUP.md` (the export differed from the old snapshot in that cell only).
+- 2026-12-01 — RM-H1 description in ROADMAP.md brought up to date: the files are on disk in a git repository with no commits.
+- 2026-12-01 — BUG-002: unbounded technology; replaced by retirable technology in `src/res3.py` (D-008).
+- 2026-11-30 — BUG-001: literal soft rule; replaced by standalone founders in `src/cycles4.py` (D-005).
+
+### Known issues
+- BUG-003 (lag rule) and BUG-004 (population floors) are open.

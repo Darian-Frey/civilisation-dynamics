@@ -1,0 +1,111 @@
+# Architecture
+
+Describes the code as it is on 2026-12-01. Reasons are in [DECISIONS.md](DECISIONS.md).
+
+## Overview
+
+There is no library and no shared engine. `src/` holds 26 standalone Python scripts written during exploration. Each defines a `run(...)` function and a small `__main__` block that prints results. Scripts were copied and extended as the model grew, so the same event loop appears in several of them with small differences (IMP-001, AV-012).
+
+```
+              write-up (docs/WRITEUP.md)
+                        │ definitions, theorems
+        ┌───────────────┼──────────────────────────┐
+   single society    world of states           data fitting
+   (graph of         (grid of states,          (MOROS, Seshat)
+    institutions)     foundations)
+        │                 │                         │
+   constrained, core*,  world.py ──► worldfit.py   rawfit.py
+   shock, cycles*,        │          worldrun.py ◄─ MOROS csv
+   res*, lag, culture*,   └──────────────┘         fitref.py
+   pop, life, harshgaps
+        │
+   results/*.txt, *.json
+```
+
+## Common structure of the single-society scripts
+
+- **State.** `alive` (list of institution ids) with `pos` (index of each id) for O(1) removal; `parents[i]` (list) and `children[i]` (set); `leaves` with `lpos`, the institutions with no living dependents.
+- **Event loop.** A Gillespie loop: total rate = arrival rate + retirement rate × number of leaves (+ other clocks); draw an exponential waiting time; pick the event in proportion to its rate.
+- **Arrival.** A new institution samples k parents from `alive` (fewer if fewer exist) and becomes a leaf; its parents stop being leaves.
+- **Retirement.** A uniformly chosen leaf is removed; any parent left with no children becomes a leaf.
+- **Crisis.** While N exceeds the budget, a uniformly chosen institution fails and takes its dependents according to the failure rule.
+- **Continuous variables** (resource, population, stores) are advanced by an Euler step of the waiting time inside the same loop.
+
+## Scripts
+
+| Script | Model | Write-up section | Notes |
+|---|---|---|---|
+| `checks.py` | Ratchet and free retirement, no graph | Theorems 1 and 2; Numerical checks | No arguments |
+| `constrained.py` | Constrained retirement, rule R(k) | Entrenchment and cascades | |
+| `core.py` | As above, measuring size and leaf fraction | The core | `core.py NU T` |
+| `core2.py` | As above, tracking the core's membership and age | The core | `core2.py NU T [mode]` |
+| `core3.py` | As above, fragility under random failures | The core | `core3.py K` |
+| `lockin.py` | Mean-field institution from one founder (Definition 11) | Lock-in: proofs | No arguments |
+| `shock.py` | Imposed shock, cohort survival | Shock test | `shock.py K NU` |
+| `cycles.py` | Budget, crises, harsh rule (Definition 12) | Collapse from within | `cycles.py K NU T` |
+| `life.py` | Gaps between major collapses, from `cycles.py` | Collapse from within | Imports `cycles` |
+| `harshgaps.py` | Gap lengths under the harsh rule, to JSON | Testing the failure rule | Imports `cycles` |
+| `cycles2.py`, `cycles3.py` | Failure rule m, literal threshold | superseded | Kept for the record (BUG-001) |
+| `cycles4.py` | Failure rule m with standalone founders (Definition 13) | Testing the failure rule | `cycles4.py K M T` |
+| `cycles5.py` | As `cycles4.py`, with system size as an argument | Testing the failure rule | |
+| `fitref.py` | Published saturating-hazard curves as a reference | Comparison with historical data | Used before the raw data arrived |
+| `rawfit.py` | Maximum-likelihood fits to MOROS and Seshat | Comparison with historical data | `rawfit.py MOROS.csv SESHAT.csv` |
+| `world.py` | World of states (Definition 14) | A world of competing states | Module; uses numpy |
+| `worldfit.py` | Grid search for the world model's four parameters | A world of competing states | Imports `world`; multiprocessing |
+| `worldrun.py` | Long run and cohort run at the fitted parameters | A world of competing states | `worldrun.py MOROS.csv` |
+| `res.py` | Resource depletion (Definition 15) | Resources, stores and technology | No arguments; output not saved |
+| `res2.py` | Stores (Definition 16) and the first technology rule | Resources, stores and technology | `res2.py store`; technology part superseded (BUG-002) |
+| `res3.py` | Stores under unsustainable draw; retirable technology and growth response (Definition 17) | Resources, stores and technology | `res3.py store` or `res3.py tech` |
+| `lag.py` | `res3.py` plus lagged shedding | Resources (lag) | No arguments; known defect (BUG-003) |
+| `culture.py` | Cultural settings, two-of-three rule (Definition 18) | Cultural settings | `culture.py MODE BUDGET` |
+| `culture_soft.py` | Cultural settings under failure rule m, with renewal | Cultural settings | `culture_soft.py M BUDGET T` |
+| `pop.py` | Population and resource (Definition 19) | Population | `pop.py A`, `B` or `C`; floors (BUG-004) |
+
+Dependencies between scripts: `life.py` and `harshgaps.py` import `cycles`; `worldfit.py` and `worldrun.py` import `world`. Everything else stands alone.
+
+## Results
+
+`results/` holds the terminal output and JSON written by some of the runs reported in the write-up. File names are short labels from the sessions.
+
+On 2026-12-01 every file except the `ser*` and world-model files was regenerated by rerunning the command below from `src/` (Python 3.12) and compared byte for byte with the stored file. Each one matched exactly. Seeds are fixed in the scripts, so a match identifies the command. Text files are the terminal output, redirected; JSON files are written by the script into the current directory.
+
+| File | Contents | Command (verified) |
+|---|---|---|
+| `c1.txt`, `c2.txt`, `c3.txt` | Crises and major collapses at five budgets, harsh rule, k = 1, 2, 3 | `cycles.py K 300 6000` |
+| `l1.txt`, `l2.txt`, `l3.txt` | Gaps between major collapses and risk by age, k = 1, 2, 3 | `life.py K 0.85 40000` |
+| `s1.txt`, `s2.txt`, `s3.txt` | Shock tests, k = 1, 2, 3 | `shock.py K 1000` |
+| `f21.txt`, `f22.txt`, `f31.txt`, `f32.txt`, `f33.txt` | Failure rule m, literal threshold (BUG-001), budgets 0.85 and 1.0 | `cycles2.py K M 8000` |
+| `g22.txt`, `g33.txt` | Failure rule m = k, **literal threshold (BUG-001)**, budget 0.85 | `cycles3.py K M 40000 0.85` |
+| `h22.txt`, `h32.txt`, `h33.txt` | Failure rule m with standalone founders, budget 0.85 | `cycles4.py K M 20000 0.85` |
+| `h32b.txt` | As above, k = 3, m = 2, budget 1.0 | `cycles4.py 3 2 20000 1.0` (`cycles3.py` with the same arguments gives identical output) |
+| `j22.txt`, `gaps_k2_m2_nu100.json` | Standalone founders, k = 2, m = 2, ν = 100 | `cycles5.py 2 2 150000 0.85 100` |
+| `j32.txt`, `gaps_k3_m2_nu300.json` | Standalone founders, k = 3, m = 2, ν = 300 | `cycles5.py 3 2 30000 0.85` |
+| `j33.txt`, `gaps_k3_m3_nu100.json` | Standalone founders, k = 3, m = 3, ν = 100 | `cycles5.py 3 3 200000 0.85 100` |
+| `jh3.txt`, `gaps_harsh_k3.json` | Harsh-rule gaps, k = 3 | `harshgaps.py 3` |
+| `e2.txt` | Stores, sustainable draw | `res2.py store` |
+| `e2b.txt` | Stores, unsustainable draw | `res3.py store` |
+| `e3.txt` | Technology, first rule (BUG-002) | `res2.py tech` (any argument other than `store`) |
+| `e3b.txt` | Technology, retirable | `res3.py tech` (any argument other than `store`) |
+| `cu1.txt` | Cultural settings, one at a time | `culture.py one 0.8` |
+| `cu2.txt` | Cultural settings, factorial | `culture.py fact 0.8` (any argument other than `one`) |
+
+Not verified:
+
+| File | Contents | Script | Why not verified |
+|---|---|---|---|
+| `ser.txt`, `ser1.json`, `ser3.json` | Time series of size for k = 1 and k = 3 (source of the cycle chart) | `cycles.py` | Written by calling `run(..., series=...)` directly; that call was not saved |
+| `worldfit.json`, `worldseries.json` | World model: grid search and long run | `worldfit.py`, `worldrun.py` | Long runs; `worldrun.py` needs the MOROS file and scipy |
+
+The g files were earlier attributed to `cycles4.py`/`cycles5.py`; the rerun showed they come from the superseded `cycles3.py` (AV-012). Output of the core, lock-in, lag, soft-culture and population runs was not saved; their numbers survive only in the write-up (AV-014).
+
+## Invariants
+
+1. **Seeds are fixed in the scripts.** A rerun of the same command gives the same numbers.
+2. **The parent of a living institution is living** under constrained retirement and the harsh rule. Under failure rule m an institution can outlive supports; `lost[i]` counts them.
+3. **`leaves` is exactly the set of living institutions with no living children.** Every arrival, retirement and cascade must maintain it.
+4. **Superseded scripts are not deleted.** `cycles2.py`, `cycles3.py` and `res2.py` remain so that earlier results can be traced.
+
+## Not in the repository
+
+- The MOROS and Seshat data files (BUILD.md).
+- Analyses run inline during the sessions: Chinese states by era, risk by recorded cause, the Proposition 5 fit, the subset search, the large-sample check of Lemma 1, and the floor-free integration of the population equations (IMP-002).

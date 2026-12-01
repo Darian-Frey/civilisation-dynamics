@@ -1,0 +1,10 @@
+E3b. technology (5% of new institutions; retirable like any other), budget without technology 0.9 x natural size, k=3
+growth response 0.0, benefit 0.0: majors 44, gap 170, crises/time 0.035, share major 0.167, mean loss in major 0.70, size 0.79, budget 0.90, headroom budget/size 1.15, technologies 0, lost per major 0
+growth response 0.0, benefit 2.0: majors 14, gap 509, crises/time 0.008, share major 0.241, mean loss in major 0.73, size 0.89, budget 1.00, headroom budget/size 1.12, technologies 30, lost per major 21
+growth response 0.0, benefit 5.0: majors 0, gap nan, crises/time 0.000, share major 0.000, mean loss in major nan, size 0.96, budget 1.18, headroom budget/size 1.23, technologies 34, lost per major nan
+growth response 0.5, benefit 0.0: majors 44, gap 170, crises/time 0.035, share major 0.167, mean loss in major 0.70, size 0.79, budget 0.90, headroom budget/size 1.15, technologies 0, lost per major 0
+growth response 0.5, benefit 2.0: majors 21, gap 335, crises/time 0.022, share major 0.130, mean loss in major 0.73, size 0.87, budget 0.99, headroom budget/size 1.13, technologies 27, lost per major 22
+growth response 0.5, benefit 5.0: majors 10, gap 768, crises/time 0.005, share major 0.270, mean loss in major 0.79, size 1.06, budget 1.20, headroom budget/size 1.13, technologies 35, lost per major 26
+growth response 1.0, benefit 0.0: majors 44, gap 170, crises/time 0.035, share major 0.167, mean loss in major 0.70, size 0.79, budget 0.90, headroom budget/size 1.15, technologies 0, lost per major 0
+growth response 1.0, benefit 2.0: majors 57, gap 125, crises/time 0.037, share major 0.203, mean loss in major 0.75, size 0.85, budget 0.99, headroom budget/size 1.16, technologies 26, lost per major 22
+growth response 1.0, benefit 5.0: majors 50, gap 151, crises/time 0.034, share major 0.195, mean loss in major 0.77, size 1.01, budget 1.17, headroom budget/size 1.15, technologies 32, lost per major 25

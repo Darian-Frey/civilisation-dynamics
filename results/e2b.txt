@@ -1,0 +1,6 @@
+E2b. stores when demand at natural size exceeds what the resource can regrow (draw d/g=0.3 > 0.25), k=3
+stores  0.0: majors 73, gap 98, mean loss in major 0.73, size 0.73, stock mean 0.68 min 0.639, time stock below 0.3: 0.00
+stores  1.0: majors 54, gap 133, mean loss in major 0.78, size 0.77, stock mean 0.64 min 0.605, time stock below 0.3: 0.00
+stores  5.0: majors 50, gap 147, mean loss in major 0.72, size 0.78, stock mean 0.61 min 0.569, time stock below 0.3: 0.00
+stores 20.0: majors 59, gap 129, mean loss in major 0.74, size 0.79, stock mean 0.61 min 0.529, time stock below 0.3: 0.00
+stores 80.0: majors 55, gap 136, mean loss in major 0.70, size 0.79, stock mean 0.61 min 0.534, time stock below 0.3: 0.00

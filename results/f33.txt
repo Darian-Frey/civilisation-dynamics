@@ -1,0 +1,2 @@
+k=3 m=3 ceiling=0.85 nbar=2079: failures/time 3.57, crises/time 3.569, biggest loss 1.000, share >=1%: 0.0049, >=10%: 0.0008, >=50%: 0.00053; major 15, mean gap 532, CV 1.19; at end: N/nbar 0.86, have lost a parent 0.00, one loss from falling 0.00
+k=3 m=3 ceiling=1.00 nbar=2446: failures/time 0.20, crises/time 0.204, biggest loss 0.007, share >=1%: 0.0000, >=10%: 0.0000, >=50%: 0.00000; major 0, mean gap nan, CV nan; at end: N/nbar 0.98, have lost a parent 0.42, one loss from falling 0.19
