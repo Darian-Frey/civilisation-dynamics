@@ -346,3 +346,21 @@ Entries D-001 to D-009 were made during the sessions of 2026-11-30 and 2026-12-0
 - AV-013 is reduced to the risk that someone edits the archived document.
 
 **Reversal conditions.** Revisit if a document tool that stays in sync with the repository becomes available.
+
+### D-019 RM-M4 results: C-025 refuted, C-026 supported, C-027 proposed
+**Decided:** 2026-12-01
+**Recorded:** 2026-12-01
+**Status:** Accepted
+**Authors:** Shane Hartley, Claude
+**Related:** C-025, C-026, C-027, RM-M4, D-015
+
+**Context.** The standard requires a decision entry when a claim is refuted. The two RM-M4 predictions were run over 10 seeds each on 2026-12-01 (`results/irrev_tech.*`, `results/irrev_res.*`).
+
+**Decision.**
+- C-025 is Refuted: condition (c) fired for every pool size. Collapses were more frequent while knowledge was being lost, but by less than the spread between seeds. Conditions (a) and (b) held and are recorded in its evidence.
+- C-026 is Supported: no condition fired, for k = 1 or k = 3.
+- C-027 is added as Proposed, from a pattern in the C-025 runs that was not predicted: larger pools of technology were used up more often. It is to be tested on seeds not yet used.
+
+**Consequences.** The "great filter" reading of irreversible knowledge loss is not supported at this setting: losing technology deepens the collapses in which it is lost, but does not clearly make collapse more frequent than never having had it. A resource that does not regrow produces a predictable slow decline, not a cliff.
+
+**Reversal conditions.** C-025 part 3 may be reopened as a new claim with a test of greater power.

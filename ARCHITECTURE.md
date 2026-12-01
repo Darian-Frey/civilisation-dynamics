@@ -90,6 +90,8 @@ On 2026-12-01 every file except the `ser*` and world-model files was regenerated
 | `e3b.txt` | Technology, retirable | `res3.py tech` (any argument other than `store`) |
 | `cu1.txt` | Cultural settings, one at a time | `culture.py one 0.8` |
 | `cu2.txt` | Cultural settings, factorial | `culture.py fact 0.8` (any argument other than `one`) |
+| `irrev_tech.txt`, `irrev_tech.json` | C-025, 10 seeds, K = 20, 40, 80 and baseline | `irrev_tech.py --procs 8 --out ../results/irrev_tech.json` (text is stdout) |
+| `irrev_res.txt`, `irrev_res.json` | C-026, 10 seeds, k = 1 and 3 | `irrev_res.py --procs 8 --out ../results/irrev_res.json` (text is stdout) |
 
 Not verified:
 

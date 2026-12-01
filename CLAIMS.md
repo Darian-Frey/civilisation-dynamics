@@ -314,13 +314,56 @@ Data: Scheffer et al. (2023), *PNAS* 120(48), supplementary files sd01 (Seshat) 
 
 ### Irreversible losses
 
-Predictions for roadmap avenue RM-M4, recorded before any run. Drafted by Claude on 2026-12-01 and revised after review by the author the same day. They may be amended until the first run, and not after.
+Predictions for roadmap avenue RM-M4, each recorded before the run that tests it. C-025 and C-026 were drafted by Claude on 2026-12-01, revised after review by the author and run the same day; C-025 was refuted and is under Withdrawn / refuted claims.
 
-### C-025 Knowledge that cannot be rebuilt is lost in a few collapses, and losing it is worse than never having had it
-**Status:** Proposed
+### C-026 A resource that does not regrow gives a slow decline, not a cliff
+**Status:** Supported
 **Domain:** Simulation
 **Authors:** Shane Hartley (review), Claude (drafted and revised 2026-12-01)
-**Related:** RM-M4, C-017, F-005, D-008, AV-001
+**Related:** RM-M4, C-016, C-020, F-005, MODEL.md Definition 15
+
+**Setting.** Definition 15 as in `src/res.py`, with no regrowth (g = 0) and draw proportional to size: natural size N₀ = 600, pristine budget B = 1.3 times N₀, d = 0.005, k = 1 and k = 3, harsh failure rule. The stock is held at 1 for 1,000 time units so that the society settles at its natural size, and depletion starts at t₀ = 1,000.
+
+**Statement.**
+1. *First phase.* While the society is at its natural size the stock falls as e^(−d(t − t₀)), so the budget meets the natural size at t₁ ≈ t₀ + ln(B)/d ≈ t₀ + 52.
+2. *Decline.* From t₁ crises hold the society at a roughly constant share β of its budget, measured as the time average of size over budget after t₁. Then dρ/dt = −dβBρ², and the size declines hyperbolically as βN₀/(1 + dβ(t − t₁)), halving roughly every 1/(dβ). There is no single permanent collapse as in Proposition 7.
+3. *More frequent collapses.* As the budget falls further below the natural size, major collapses become more frequent.
+
+**Falsification conditions.** Across 10 or more seeds for each k: (a) the measured t₁ − t₀ differs from ln(B)/d by more than 15%; (b) the time-averaged size over any window of length 1/(2d) between t₁ and t₁ + 3/d differs from βN₀/(1 + dβ(t − t₁)) by more than 15%; (c) the rate of major collapse in the second interval of length 1/d after t₁ is not higher than in the first by more than the spread between seeds. Conditions (a) and (b) compare the mean over seeds (of t₁ − t₀, of β and of each window's size) with the prediction. For (c) the two intervals come from the same runs, so the comparison is paired: the condition fires unless the mean of the per-seed increase exceeds its standard deviation across seeds.
+
+**Current evidence.** `src/irrev_res.py`, 10 seeds for each k, `results/irrev_res.txt` and `.json`. No condition fired. (a) t₁ − t₀ was 53.9 for k = 1 and 55.9 for k = 3 against 52.5 (+2.7%, +6.5%). (b) β was 0.880 and 0.766 (across-seed sd 0.007), and the size in every window stayed within 3.2% (k = 1) and 7.7% (k = 3) of the hyperbolic curve; the largest deviation, in the first window for k = 3, probably reflects that society having settled only to 0.96 of its natural size by t₀. (c) The rate of major collapse rose from 0.045 to 0.139 per time unit for k = 1 and from 0.032 to 0.102 for k = 3, increases of 4 to 5 standard deviations. The decline law assumes β constant; agreement within 8% suggests it nearly is over three 1/d.
+
+**Reversal conditions.** Refuted if any condition fires.
+
+### C-027 How widely knowledge is duplicated, not how much there is, decides how soon it is lost
+**Status:** Proposed
+**Domain:** Simulation
+**Authors:** Shane Hartley (direction), Claude (drafted 2026-12-01)
+**Related:** RM-M4, C-025, D-019, AV-001
+
+**Origin.** An unpredicted pattern in the C-025 runs: with about 35 technologies held, a pool of 80 kinds was used up in 9 of 10 seeds and a pool of 20 in only 6. The claim is stated before any run designed to test it, and is tested on new seeds only.
+
+**Setting.** As C-025 (`src/irrev_tech.py`): k = 3, budget without technology 0.9 times natural size, 5% technologies, b = 5, ε = 0.5, 40,000 time units. K = 10, 20, 40, 80 and 160. Seeds 11 to 30, none of which was used for C-025.
+
+**Statement.**
+1. *Larger pools are lost more often.* The share of seeds whose pool is used up within 40,000 time units rises with K, because the same number of technologies spread over more kinds leaves fewer copies of each.
+2. *Copies are destroyed independently.* In a major collapse that destroys a fraction f of the technologies held, a kind with c living copies at its onset is lost with probability close to f^c.
+
+**Falsification conditions.** (a) The share of seeds that use up the pool is not higher at K = 160 than at K = 10, or falls between two successive values of K by more than 0.2. (b) Pooling all major collapses across seeds and K, for c = 1, 2 and 3 the observed share of kinds lost differs from the mean of f^c over those collapses by more than 0.1.
+
+**Current evidence.** None. `src/irrev_tech.py` does not yet record copies per kind at the onset of each collapse; that is needed before the run.
+
+**Reversal conditions.** Refuted if either condition fires.
+
+## Withdrawn / refuted claims
+
+Predictions made before a run and contradicted by it. Recorded in D-015 and D-019.
+
+### C-025 Knowledge that cannot be rebuilt is lost in a few collapses, and losing it is worse than never having had it
+**Status:** Refuted (2026-12-01)
+**Domain:** Simulation
+**Authors:** Shane Hartley (review), Claude (drafted and revised 2026-12-01)
+**Related:** RM-M4, C-017, C-027, F-005, D-008, D-019, AV-001
 
 **Setting.** Definition 17 as in `src/res3.py tech`: k = 3, harsh failure rule, budget without technology 0.9 times natural size, 5% of new institutions are technologies, b = 5, ε = 0.5, technologies retirable. Changed in one respect: there is a finite pool of K kinds of technology. Each new technology is of a kind drawn uniformly from the kinds not yet lost. A kind is lost for good when its last living instance is destroyed by failure; retirement never loses a kind. Once every kind is lost, arrivals that would have been technologies are ordinary institutions. K = 20, 40 and 80. Runs of 40,000 time units. The comparison society has no technology (b = 0), same seeds.
 
@@ -335,32 +378,9 @@ After the pool is used up the society is identical to the one without technology
 
 **Falsification conditions.** Across 10 or more seeds for each K: (a) the median number of major collapses to exhaustion lies outside 0.5 to 2 times K/L, or for K = 20 fewer than half the seeds use up the pool within 40,000 time units; (b) the mean loss in major collapses that lose at least one kind does not exceed the mean loss in major collapses of the society without technology by more than the spread between seeds; (c) the rate of major collapse between the first loss of a kind and exhaustion does not exceed that of the society without technology by more than the spread between seeds. The spread is the larger of the two across-seed standard deviations, since the two groups are different societies. Major collapses are counted after a burn-in of 500 time units, as in `src/res3.py`.
 
-**Current evidence.** None. Script: `src/irrev_tech.py`, not yet run. With an unlimited pool it reproduces `results/e3b.txt` exactly.
+**Current evidence.** Fired. `src/irrev_tech.py`, 10 seeds per K, `results/irrev_tech.txt` and `.json`. Condition (c) fired for every K: the rate of major collapse while kinds were being lost exceeded the baseline (0.86 per 1,000 time units) by +0.23, +0.54 and +0.21 for K = 20, 40 and 80, each less than the spread (0.48, 0.60, 0.33). Conditions (a) and (b) did not fire. (a) The pool was used up in 6, 8 and 9 of 10 seeds; the median ratio of major collapses to exhaustion over K/L was 0.62, 0.59 and 0.64, inside the bounds but consistently below 1, probably because kinds are also lost in minor crises, which L does not count. (b) Major collapses that lost a kind removed 0.84, 0.81 and 0.81 of the society against 0.725 without technology, exceeding the spread of 0.063, 0.082 and 0.047 (K = 40 only narrowly). Unpredicted: a larger pool was used up in more seeds, which led to C-027. Recorded in D-019.
 
-**Reversal conditions.** Refuted if any condition fires. If (a) fires only through the number of copies held per kind, record that and restate the exhaustion law before rerunning.
-
-### C-026 A resource that does not regrow gives a slow decline, not a cliff
-**Status:** Proposed
-**Domain:** Simulation
-**Authors:** Shane Hartley (review), Claude (drafted and revised 2026-12-01)
-**Related:** RM-M4, C-016, C-020, F-005, MODEL.md Definition 15
-
-**Setting.** Definition 15 as in `src/res.py`, with no regrowth (g = 0) and draw proportional to size: natural size N₀ = 600, pristine budget B = 1.3 times N₀, d = 0.005, k = 1 and k = 3, harsh failure rule. The stock is held at 1 for 1,000 time units so that the society settles at its natural size, and depletion starts at t₀ = 1,000.
-
-**Statement.**
-1. *First phase.* While the society is at its natural size the stock falls as e^(−d(t − t₀)), so the budget meets the natural size at t₁ ≈ t₀ + ln(B)/d ≈ t₀ + 52.
-2. *Decline.* From t₁ crises hold the society at a roughly constant share β of its budget, measured as the time average of size over budget after t₁. Then dρ/dt = −dβBρ², and the size declines hyperbolically as βN₀/(1 + dβ(t − t₁)), halving roughly every 1/(dβ). There is no single permanent collapse as in Proposition 7.
-3. *More frequent collapses.* As the budget falls further below the natural size, major collapses become more frequent.
-
-**Falsification conditions.** Across 10 or more seeds for each k: (a) the measured t₁ − t₀ differs from ln(B)/d by more than 15%; (b) the time-averaged size over any window of length 1/(2d) between t₁ and t₁ + 3/d differs from βN₀/(1 + dβ(t − t₁)) by more than 15%; (c) the rate of major collapse in the second interval of length 1/d after t₁ is not higher than in the first by more than the spread between seeds. Conditions (a) and (b) compare the mean over seeds (of t₁ − t₀, of β and of each window's size) with the prediction. For (c) the two intervals come from the same runs, so the comparison is paired: the condition fires unless the mean of the per-seed increase exceeds its standard deviation across seeds.
-
-**Current evidence.** None. Script: `src/irrev_res.py`, not yet run. The decline law is derived from Definition 15 on the assumption that β stays constant as the budget falls; that assumption is part of what is tested.
-
-**Reversal conditions.** Refuted if any condition fires.
-
-## Withdrawn / refuted claims
-
-Predictions made before a run and contradicted by it. Recorded in D-015.
+**Reversal conditions.** Part 3 could be reopened as a new claim with a test that has more power, such as more seeds or longer windows; the direction of the effect was as predicted for every K.
 
 ### C-019 A lag between shortfall and shedding produces overshoot and collapse
 **Status:** Refuted (2026-12-01)

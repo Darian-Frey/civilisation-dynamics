@@ -1,0 +1,21 @@
+C-025. k=3, B=0.9, tau=0.05, b=5, eps=0.5, T=40000, seeds [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+baseline (no technology): major rate 0.86 per 1000 (sd 0.17), mean major loss 0.725 (sd 0.020)
+
+K=20: pool used up in 6 of 10 seeds
+  (a) major collapses to exhaustion / (K/L): median 0.62 [per seed: 0.50, 0.45, 0.65, 0.90, 0.65, 0.60]  fires if outside 0.5-2; also fires if fewer than half the seeds exhaust
+  (b) mean loss in majors losing a kind 0.842 (sd 0.063, 10 seeds) vs baseline 0.725: difference +0.117, spread 0.063  fires unless difference > spread
+  (c) major rate from first loss to exhaustion 1.09 per 1000 (sd 0.48, 6 seeds) vs baseline 0.86: difference +0.23, spread 0.48  fires unless difference > spread
+
+K=40: pool used up in 8 of 10 seeds
+  (a) major collapses to exhaustion / (K/L): median 0.59 [per seed: 0.78, 0.60, 0.42, 0.68, 0.57, 0.67, 0.47, 0.47]  fires if outside 0.5-2
+  (b) mean loss in majors losing a kind 0.811 (sd 0.082, 10 seeds) vs baseline 0.725: difference +0.086, spread 0.082  fires unless difference > spread
+  (c) major rate from first loss to exhaustion 1.40 per 1000 (sd 0.60, 8 seeds) vs baseline 0.86: difference +0.54, spread 0.60  fires unless difference > spread
+
+K=80: pool used up in 9 of 10 seeds
+  (a) major collapses to exhaustion / (K/L): median 0.64 [per seed: 0.64, 0.50, 0.50, 0.36, 0.65, 0.62, 0.66, 0.80, 0.65]  fires if outside 0.5-2
+  (b) mean loss in majors losing a kind 0.810 (sd 0.047, 10 seeds) vs baseline 0.725: difference +0.085, spread 0.047  fires unless difference > spread
+  (c) major rate from first loss to exhaustion 1.07 per 1000 (sd 0.33, 9 seeds) vs baseline 0.86: difference +0.21, spread 0.33  fires unless difference > spread
+
+real	1m25.626s
+user	11m1.462s
+sys	0m0.321s

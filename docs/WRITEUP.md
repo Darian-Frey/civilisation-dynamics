@@ -807,6 +807,50 @@ The condition fails when the draw is heavy and the population responds slowly. T
 - *The growth response is still imposed.* Institutions and budget are tied to population by assumption, which amounts to full growth response in the sense of Definition 17.
 - *One run per cell*, and the population follows smooth equations with no chance variation of its own.
 
+## Irreversible losses
+
+A resource that never regrows produces a slow, predictable decline rather than a cliff, with collapses growing more frequent as the budget falls. Technology that cannot be re-created once destroyed makes the collapses that destroy it deeper, but in these runs it did not clearly make collapse more frequent than never having had it. Results are simulation over 10 seeds per case, each tested against a prediction recorded before the run.
+
+**A resource that does not regrow** (C-026). Definition 15 with no regrowth (g = 0), N₀ = 600, B = 1.3, d = 0.005. The stock is held at 1 until the society settles, then depletion starts at t₀. While the society is at its natural size the stock falls as e^(−d(t − t₀)), so the budget meets the natural size at t₁ ≈ t₀ + ln(B)/d. From then on crises hold the society at a share β of its budget, and
+
+```latex
+\frac{d\rho}{dt} = -d\beta B \rho^{2}, \qquad N(t) \approx \frac{\beta N_0}{1 + d\beta\,(t - t_1)}
+```
+
+| | k = 1 | k = 3 | Predicted |
+| --- | --- | --- | --- |
+| t₁ − t₀ | 53.9 | 55.9 | 52.5 |
+| β (size ÷ budget after t₁) | 0.880 | 0.766 | measured |
+| Largest deviation from the decline law, windows of 100 over 600 time units | 3.2% | 7.7% | under 15% |
+| Major collapses per time unit, first 1/d after t₁ | 0.045 | 0.032 | |
+| Major collapses per time unit, second 1/d after t₁ | 0.139 | 0.102 | higher |
+
+- *The decline is hyperbolic.* Size halves roughly every 1/(dβ) time units after t₁, as predicted. The share β is close to constant even as the budget falls to a quarter of the natural size.
+- *Collapses become more frequent.* The rate of major collapse roughly triples between the first and second 1/d after t₁, since the budget falls further below the natural size.
+- *There is no single permanent collapse.* Unlike Proposition 7, nothing here destroys the society at once. It shrinks without limit and collapses more and more often.
+
+**Knowledge that cannot be rebuilt** (C-025, refuted). Definition 17 at k = 3, budget without technology 0.9 times natural size, 5% technologies, b = 5, ε = 0.5. Technologies come in K kinds; a kind is lost for good when failure destroys its last living copy, though retirement never loses one. Runs of 40,000 time units; the comparison society has no technology.
+
+| | K = 20 | K = 40 | K = 80 | No technology |
+| --- | --- | --- | --- | --- |
+| Seeds in which every kind was lost | 6 of 10 | 8 of 10 | 9 of 10 | |
+| Major collapses to exhaustion ÷ (K/L) | 0.62 | 0.59 | 0.64 | |
+| Mean loss in major collapses that lost a kind | 0.84 | 0.81 | 0.81 | 0.73 |
+| Major collapses per 1,000 time units while kinds were being lost | 1.09 | 1.40 | 1.07 | 0.86 |
+
+L is the mean number of kinds lost per major collapse in the same run.
+
+- *Knowledge goes in a few collapses.* Every kind was lost within about 0.6 K/L major collapses, faster than predicted, probably because kinds are also lost in minor crises.
+- *Its loss deepens collapse.* A major collapse that destroys technology removes about 81% to 84% of the society, against 73% without technology, because losing technology lowers the budget in the middle of the crisis.
+- *The prediction that losing it is worse than never having had it failed.* Collapses were more frequent while knowledge was being lost for every K, but by less than the variation between seeds (C-025, condition (c)).
+- *Duplication may matter more than quantity.* Larger pools were lost in more seeds. With about 35 technologies held, 20 kinds leave nearly two copies of each and 80 kinds fewer than one, and a kind with copies spread through the society rarely loses them all in one crisis. This is stated as C-027 and has not been tested.
+
+**Limits.**
+
+- *One setting for each.* The results hold at the parameters above; neither was varied.
+- *Technology kinds are interchangeable.* Every kind adds the same benefit, and new ones are drawn uniformly. Real knowledge builds on earlier knowledge.
+- *Nothing replaces what is lost.* No new kinds are invented, and the resource has no substitute.
+
 ## Numerical checks
 
 Every proved formula agrees with Monte Carlo simulation to within sampling error. Costs are exponential with μ = 1 in the first two rows and equal to 1 in the next three.

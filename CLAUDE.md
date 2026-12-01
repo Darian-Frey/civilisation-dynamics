@@ -12,6 +12,7 @@ A mathematical model of the rise and fall of societies: a growing dependency gra
 
 **Works**
 - Theorems 1, 2, 3, 5, 6 and Propositions 1–5, 7, with proofs in `docs/WRITEUP.md`.
+- Irreversible losses (RM-M4): C-026 supported and C-025 refuted over 10 seeds each, the first claims run to the multi-seed standard.
 - Standalone simulators in `src/` for every section of the write-up (map in ARCHITECTURE.md). `checks.py` runs in seconds.
 - Fits to MOROS and Seshat lifespans in `src/rawfit.py`.
 
@@ -37,7 +38,7 @@ A mathematical model of the rise and fall of societies: a growing dependency gra
 3. F-012 / RM-H2 — rerun every simulated figure in CLAIMS.md over at least 10 seeds; revise claim statuses.
 4. F-014 / IMP-004 — tests with tolerances from the falsification conditions.
 
-In parallel, on the research side, **RM-M4 (irreversible losses)** is the avenue in progress. Its predictions are drafted in CLAIMS.md as C-025 (knowledge that cannot be rebuilt) and C-026 (a resource that does not regrow), Proposed, reviewed and revised by the author on 2026-12-01. They may not be amended after the first run.
+In parallel, on the research side, **RM-M4 (irreversible losses)** is in progress. C-026 is supported and C-025 refuted (D-019). Next is C-027 (duplication of knowledge): `src/irrev_tech.py` must first record copies per kind at the onset of each major collapse, and the run uses seeds 11 to 30 only.
 
 ## Architectural invariants
 

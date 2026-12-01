@@ -55,7 +55,7 @@ The author and AI development partners, running and extending the simulations be
 - Technologies are institutions that raise the budget; the arrival rate responds to the budget with exponent ε.
 - A lagged shedding rule can replace instant shedding.
 **Status:** Complete (Phase 0)
-**Notes:** `src/res.py` (depletion), `src/res2.py` (stores), `src/res3.py` (technology), `src/lag.py`. The technology rule in `res2.py` is superseded (BUG-002). The lag rule has a known defect (BUG-003).
+**Notes:** `src/res.py` (depletion), `src/res2.py` (stores), `src/res3.py` (technology), `src/lag.py`. The technology rule in `res2.py` is superseded (BUG-002). The lag rule has a known defect (BUG-003). Irreversible losses (RM-M4): `src/irrev_tech.py`, `src/irrev_res.py`.
 
 ### F-006 Cultural settings
 **Priority:** Should
