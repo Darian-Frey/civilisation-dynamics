@@ -31,6 +31,7 @@ Python 3.10 or later. `numpy` and `scipy` for the fitting scripts. No build step
 civilisation-dynamics/
 ├── src/        simulation and analysis scripts (see ARCHITECTURE.md for the map)
 ├── results/    text and JSON output of the reported runs
+├── tests/      test suite (TESTING.md)
 ├── docs/       WRITEUP.md, a snapshot of the research write-up (definitions, proofs, results)
 └── *.md        project documentation
 ```
@@ -48,7 +49,7 @@ civilisation-dynamics/
 - [Attack vectors](ATTACK_VECTORS.md) — how the results could be wrong
 - [Roadmap](ROADMAP.md)
 - [Bugs](BUGS.md) and [Improvements](IMPROVEMENTS.md)
-- [Build instructions](BUILD.md)
+- [Build instructions](BUILD.md) and [testing](TESTING.md)
 - [Changelog](CHANGELOG.md)
 - [CLAUDE.md](CLAUDE.md) — handoff for AI-assisted sessions
 

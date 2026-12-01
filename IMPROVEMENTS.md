@@ -43,7 +43,7 @@ Effort vocabulary: trivial | small | medium | large.
 **Notes.** Supports F-011 and F-012. As of 2026-12-01 the commands for all stored results except `ser*` and the world-model files are recovered and verified in the ARCHITECTURE.md results table, which can seed the manifest. Most reruns take 1 to 4 minutes; the culture factorial and the `j*` runs take longer.
 
 ### IMP-004: Turn the numerical checks into tests
-**Status:** suggested
+**Status:** applied (2026-12-01)
 **Found:** 2026-12-01
 **Location:** `src/checks.py`, `src/lockin.py`, `src/core.py`
 **Effort:** small

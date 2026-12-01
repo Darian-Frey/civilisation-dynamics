@@ -1,0 +1,53 @@
+# Testing
+
+How the project's code and claims are checked. There are two levels:
+
+| Level | What it checks | Command | Time |
+|---|---|---|---|
+| Test suite (`tests/`) | The proved results against simulation and exact formulas, and exact regeneration of stored results | `.venv/bin/python -m pytest` | about 15 seconds |
+| Multi-seed reruns (`src/multiseed.py`) | Every simulation claim against its own falsification conditions over 10 seeds (F-012) | `cd src && ../.venv/bin/python multiseed.py core structure shock cycles deplete tech culture harvest world c029` | about 12 minutes on 15 processes |
+
+Run the suite after any change to `src/`. Run the multi-seed reruns before changing the status of a simulation claim.
+
+## Setting up
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt
+```
+
+Tests that need the PNAS data files are skipped when `data/` is absent; BUILD.md says how to get them.
+
+## What the suite covers
+
+| File | Tests | Claim | Tolerance and its source |
+|---|---|---|---|
+| `test_theorems.py` | Theorem 1: mean collapse time, 10⁵ trials | C-001 | Within the two bounds to three standard errors: C-001 (b) |
+| | Corollary 1: ruin probability λμ/g | C-001 | Three standard errors |
+| | Theorem 2 part 5: simulated against exact lifetime, K = 15 | C-002 | Three standard errors |
+| | Theorem 2 part 3: collapse time for ρ = 2 at n̄ = 1000 | C-002 | 5%: C-002 (b) |
+| | Theorem 2 part 5: growth rate of the exact lifetime in n̄ against h(ρ), ρ = 0.5 and 0.7 | C-002 | 10%: C-002 (c) |
+| | Proposition 1: leaf fraction 1/(k + 1), k = 1, 2, 3 | | 0.006 absolute |
+| | Proposition 2: P(S ≥ s) = 1/s, s = 2, 10, 100 | | 10% relative |
+| `test_lockin.py` | Lemma 1: the root solves x = e^(ax), with tangency at a = 1/e | C-003 | Numerical |
+| | Lemma 1: simulated mean lifetimes, a = 0.10, 0.25, 0.34 | C-003 | Three standard errors: C-003 (b) |
+| | Theorem 5: no lock-in at a = 1/e in 6,000 trials | C-005 | Exact: C-005 (b) |
+| | Corollary 2: lock-in probability at least 1 − δ/a, a = 2 | C-005 | Three standard errors |
+| `test_reproduction.py` | `irrev_tech.py` with an unlimited pool reproduces `results/e3b.txt` | C-017, C-025 | Exact |
+| | Floor-free population peaks and stability verdicts | C-020 | Exact to two decimals |
+| | Chinese-era table and founding cohort (needs data) | C-013 | Exact |
+| | Subset sizes, soft-rule fit and refitted saturating curve on MOROS 321 (needs data) | C-012 | Exact to the reported digits |
+| | Proposition 5 fit on MOROS 321 (needs data) | C-014 | Exact to the reported digits |
+
+All random draws use fixed seeds, so a failure is reproducible.
+
+## What is not covered
+
+- **Architectural invariant 7** (`leaves` equals the living institutions with no living children after every event). The scripts do not expose their state between events, so it cannot be checked without changing them. A unified engine (F-013, IMP-001) should expose state and be tested against it.
+- **The simulation claims** are checked by `multiseed.py`, not by the suite: at the sizes their conditions require they take minutes.
+- **The world model, cycles, culture and resource scripts** have no fast regression test. Their stored outputs are tied to verified commands in the ARCHITECTURE.md results table and can be regenerated there.
+- **The proofs themselves** (AV-007). The tests check that the simulated model agrees with the stated results, not that the proofs are correct.
+
+## Adding a test
+
+Take the tolerance from the claim's falsification condition where there is one, and say so in the docstring. Use a fixed seed. Keep each test under about five seconds; anything longer belongs in `multiseed.py`.

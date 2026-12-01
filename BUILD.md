@@ -92,7 +92,12 @@ The arguments shown are examples of the form each script takes. The verified com
 
 ## Tests
 
-None yet (F-014). `checks.py` and `lockin.py` print values to compare by eye with the theorems.
+```bash
+.venv/bin/pip install -r requirements-dev.txt
+.venv/bin/python -m pytest          # about 15 seconds
+```
+
+See [TESTING.md](TESTING.md) for what is covered and the multi-seed reruns.
 
 ## Troubleshooting
 

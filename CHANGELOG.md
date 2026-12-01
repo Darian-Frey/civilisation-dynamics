@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No version has be
 ## [Unreleased]
 
 ### Added
+- 2026-12-01 — F-014: `tests/` (24 tests, about 15 seconds), `pytest.ini`, `requirements-dev.txt`, TESTING.md (IMP-004).
 - 2026-12-01 — F-012: `src/multiseed.py` and `results/multiseed_*`; C-028 (Supported) and C-029 (Proposed).
 - 2026-12-01 — IMP-002: `src/histdata.py`, `lifespans.py`, `eras.py`, `causes.py`, `prop5.py`, `subsets.py`, `lemma1.py`, `popfree.py`, with outputs in `results/hist_*.txt` and `results/lemma1.txt`; `requirements.txt` pinning numpy 2.5.5 and scipy 1.18.1; F-009 complete.
 - 2026-12-01 — `results/irrev_c027.*`; `irrev_tech.py` records copies per kind at the onset of each crisis (`--c027`).

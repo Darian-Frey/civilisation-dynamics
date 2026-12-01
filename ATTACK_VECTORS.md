@@ -77,7 +77,7 @@ Most detection here is not yet implemented. That is stated on each entry and is 
 ### AV-007 Unreviewed proofs
 **Severity:** Critical
 **Description.** Every proof was written by Claude in conversation and has been checked by nobody else. One check against the literature has been made (Theorem 5), and it agreed.
-**Detection.** Not implemented (would require independent review of each proof by a mathematician or a second tool). Partial: Monte Carlo checks in `src/checks.py` and `src/lockin.py`.
+**Detection.** Not implemented (would require independent review of each proof by a mathematician or a second tool). Partial: the test suite (`tests/`, TESTING.md) checks each proved result against simulation or exact formulas on every run.
 **Related claims.** C-001, C-002, C-003, C-005, C-006, C-011, C-020.
 
 ### AV-008 Claiming as new what is already known

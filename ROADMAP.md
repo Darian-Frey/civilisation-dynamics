@@ -4,7 +4,7 @@ Research-driven: phases are ordered by what must be true before the next piece o
 
 ## Current phase
 
-**Phase 1: Consolidation.** In progress: RM-H1, RM-H2 (F-012) and IMP-002 complete. Phase 0 closed on 2026-12-01.
+**Phase 1: Consolidation.** In progress: RM-H1, RM-H2 (F-012), IMP-002 and F-014 complete. Phase 0 closed on 2026-12-01.
 
 ## Phases
 
@@ -105,6 +105,7 @@ Priority is Next, Soon or Later. Status uses the standard's vocabulary.
 
 ## Recently completed
 
+- 2026-12-01 — F-014 Test suite (IMP-004)
 - 2026-12-01 — RM-H2 / F-012 Multi-seed reruns of every simulation claim (D-021)
 - 2026-12-01 — IMP-002 Inline analyses saved as scripts; F-009 complete
 - 2026-12-01 — RM-M4 follow-up: C-027 refuted (D-020)

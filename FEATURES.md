@@ -125,8 +125,8 @@ The author and AI development partners, running and extending the simulations be
 **Priority:** Should
 **Acceptance:**
 - The checks of Theorems 1 and 2, Lemma 1 and the lock-in threshold run as tests with pass or fail tolerances.
-**Status:** Not started
-**Notes:** `src/checks.py` and `src/lockin.py` are the starting point.
+**Status:** Complete (Phase 1)
+**Notes:** `tests/`, run with `pytest` (TESTING.md): Theorems 1, 2 and 5, Corollaries 1 and 2, Lemma 1, Propositions 1 and 2, and exact regeneration of stored results. Invariant 7 is not covered (needs F-013).
 
 ## Candidate features (uncommitted)
 
