@@ -62,6 +62,8 @@ add("worldfit.py", "", None, ["worldfit.json"], ["long", "multi"])
 for s in ("lifespans", "eras", "causes", "prop5", "subsets", "popfree"):
     add(f"{s}.py", "", f"hist_{s}.txt", flags=["data"] if s != "popfree" else [])
 add("lemma1.py", "", "lemma1.txt", flags=["multi"])
+add("engine_check.py", "", None, ["engine_check.txt"], ["multi"])
+add("engine_check.py", "--only lag --seeds 30 --out engine_check_lag30.txt", None, ["engine_check_lag30.txt"], ["multi"])
 add("irrev_res.py", "--procs 8 --out irrev_res.json", "irrev_res.txt", ["irrev_res.json"], ["multi"])
 add("irrev_tech.py", "--procs 8 --out irrev_tech.json", "irrev_tech.txt", ["irrev_tech.json"], ["multi"])
 add("irrev_tech.py", "--c027 --procs 12 --out irrev_c027.json", "irrev_c027.txt", ["irrev_c027.json"], ["multi"])
@@ -84,11 +86,11 @@ def outputs(e): return ([e["stdout"]] if e["stdout"] else []) + e["files"]
 
 def run_entry(e, keep):
     tmp = tempfile.mkdtemp(prefix="reproduce-")
-    env = dict(os.environ, MULTISEED_OUT=tmp)
+    env = dict(os.environ, RESULTS_OUT=tmp)
     cmd = [sys.executable, os.path.join(SRC, e["script"])] + e["args"].split()
     t0 = time.time()
-    with open(os.path.join(tmp, "__stdout__"), "w") as out:
-        p = subprocess.run(cmd, cwd=tmp, stdout=out, stderr=subprocess.STDOUT, env=env)
+    with open(os.path.join(tmp, "__stdout__"), "w") as out, open(os.path.join(tmp, "__stderr__"), "w") as err:
+        p = subprocess.run(cmd, cwd=tmp, stdout=out, stderr=err, env=env)
     res = []
     for name in outputs(e):
         got = os.path.join(tmp, "__stdout__" if name == e["stdout"] else name)

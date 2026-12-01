@@ -118,8 +118,8 @@ The author and AI development partners, running and extending the simulations be
 **Priority:** Should
 **Acceptance:**
 - One engine with options replaces the families `cycles*.py`, `res*.py`, `culture*.py` and `pop.py`, and reproduces their stored results.
-**Status:** Not started
-**Notes:** IMP-001.
+**Status:** Complete (Phase 1)
+**Notes:** IMP-001, D-022. `src/engine.py`; agreement with the old scripts over 10 seeds in `results/engine_check.txt`; invariant 7 tested in `tests/test_engine.py`. The acceptance criterion became statistical agreement rather than reproduction of the stored files (D-022).
 
 ### F-014 Automated tests
 **Priority:** Should

@@ -35,7 +35,7 @@ Entries BUG-001 to BUG-004 were found during the sessions of 2026-11-30 and 2026
 **Severity:** medium (limits what C-019 can say)
 **Description.** With lagged shedding, failures occur at a rate proportional to the excess over budget and nothing else constrains the society. At small sigma it sits far above its budget for the whole run, which no real society could do, and the collapses seen there are a product of the rule.
 **Reproduction.** `python3 src/lag.py`; compare size ÷ budget at sigma = 0.002 with sigma = 0.5.
-**Notes.** A fix would make the shortfall cost something while it lasts (drawing down stores or the resource faster). C-019 is recorded as refuted at plausible lags and could be reopened once this is fixed. See AV-011.
+**Notes.** A fix would make the shortfall cost something while it lasts (drawing down stores or the resource faster). C-019 is recorded as refuted at plausible lags and could be reopened once this is fixed. See AV-011. The engine (`src/engine.py`, option `lag`) keeps this behaviour so that it agrees with `lag.py` (D-022); a fix belongs there.
 
 ### BUG-004: Floors in the population integration pin the collapsed state
 **Status:** open
@@ -44,4 +44,4 @@ Entries BUG-001 to BUG-004 were found during the sessions of 2026-11-30 and 2026
 **Severity:** low (conclusion checked independently; numbers in the collapsed state are not meaningful)
 **Description.** The capacity floor is higher than the stock floor, so after a collapse the stock is held at its floor by the surviving population and cannot recover in the script even where the equations would allow it. The script therefore cannot by itself show whether the collapse is permanent.
 **Reproduction.** `python3 src/pop.py A`; in the boom-and-bust regimes the stock sits at 0.01 after the crash.
-**Notes.** Permanence was confirmed with a floor-free integration of the two equations run inline, which is not saved (IMP-002). The fix is to remove the floors and integrate with a proper ODE step. See AV-011, C-020.
+**Notes.** Permanence was confirmed with a floor-free integration of the two equations run inline, which is not saved (IMP-002). The fix is to remove the floors and integrate with a proper ODE step. See AV-011, C-020. The engine keeps the floors as the default (`population=dict(..., floors=True)`) so that it agrees with `pop.py`; `floors=False` gives the floor-free equations with an Euler step (D-022).

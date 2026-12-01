@@ -1,11 +1,12 @@
 # Testing
 
-How the project's code and claims are checked. There are three levels:
+How the project's code and claims are checked. There are four levels:
 
 | Level | What it checks | Command | Time |
 |---|---|---|---|
-| Test suite (`tests/`) | The proved results against simulation and exact formulas, and exact regeneration of stored results | `.venv/bin/python -m pytest` | about 15 seconds |
+| Test suite (`tests/`) | The proved results against simulation and exact formulas, the engine's invariants, and exact regeneration of stored results | `.venv/bin/python -m pytest` | about 25 seconds |
 | Reproduction (`reproduce.py`) | Every stored output regenerated and compared byte for byte (F-011) | `.venv/bin/python reproduce.py` | about 26 minutes |
+| Engine agreement (`src/engine_check.py`) | The engine against each old script family over 10 seeds (F-013) | `cd src && ../.venv/bin/python engine_check.py` | about 6 minutes |
 | Multi-seed reruns (`src/multiseed.py`) | Every simulation claim against its own falsification conditions over 10 seeds (F-012) | `cd src && ../.venv/bin/python multiseed.py core structure shock cycles deplete tech culture harvest world c029` | about 12 minutes on 15 processes |
 
 Run the suite after any change to `src/`. Run the multi-seed reruns before changing the status of a simulation claim.
@@ -34,6 +35,8 @@ Tests that need the PNAS data files are skipped when `data/` is absent; BUILD.md
 | | Lemma 1: simulated mean lifetimes, a = 0.10, 0.25, 0.34 | C-003 | Three standard errors: C-003 (b) |
 | | Theorem 5: no lock-in at a = 1/e in 6,000 trials | C-005 | Exact: C-005 (b) |
 | | Corollary 2: lock-in probability at least 1 − δ/a, a = 2 | C-005 | Three standard errors |
+| `test_engine.py` | Invariant 7 and the graph's bookkeeping after every event, in eight modes of the engine | | Exact |
+| | Determinism, cascade rules, natural size for k = 1 | C-004 | 5% on size |
 | `test_reproduction.py` | `irrev_tech.py` with an unlimited pool reproduces `results/e3b.txt` | C-017, C-025 | Exact |
 | | Floor-free population peaks and stability verdicts | C-020 | Exact to two decimals |
 | | Chinese-era table and founding cohort (needs data) | C-013 | Exact |
@@ -44,7 +47,7 @@ All random draws use fixed seeds, so a failure is reproducible.
 
 ## What is not covered
 
-- **Architectural invariant 7** (`leaves` equals the living institutions with no living children after every event). The scripts do not expose their state between events, so it cannot be checked without changing them. A unified engine (F-013, IMP-001) should expose state and be tested against it.
+- **Architectural invariant 7 in the old scripts.** They do not expose their state; it is tested in the engine instead (`test_engine.py`), which replaces them for new work.
 - **The simulation claims** are checked by `multiseed.py`, not by the suite: at the sizes their conditions require they take minutes.
 - **The world model, cycles, culture and resource scripts** have no fast regression test. Their stored outputs are tied to verified commands in the ARCHITECTURE.md results table and can be regenerated there.
 - **The proofs themselves** (AV-007). The tests check that the simulated model agrees with the stated results, not that the proofs are correct.

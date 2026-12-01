@@ -406,3 +406,27 @@ Entries D-001 to D-009 were made during the sessions of 2026-11-30 and 2026-12-0
 - C-015's held-out test is weaker than it looks: the half-data fit chose the same grid point.
 
 **Reversal conditions.** As in each claim.
+
+### D-022 A unified engine, judged by statistical agreement with the scripts it replaces
+**Decided:** 2026-12-01
+**Recorded:** 2026-12-01
+**Status:** Accepted
+**Authors:** Shane Hartley, Claude
+**Related:** F-013, IMP-001, AV-012, BUG-003, BUG-004, TESTING.md
+
+**Context.** The single-society model existed as about a dozen copied scripts (`cycles*.py`, `res*.py`, `lag.py`, `culture*.py`, `pop.py`) whose event loops differ in small ways (AV-012), and none exposed its state, so architectural invariant 7 could not be tested.
+
+**Options.**
+- **A. Statistical agreement:** one clean engine, judged equivalent when its results over 10 seeds agree with each old script's within the spread between seeds. Chosen by the author.
+- **B. Exact reproduction:** copy each script's order of random draws and data structures behind switches, to regenerate every stored file byte for byte.
+- **C. Both:** a clean core plus compatibility wrappers.
+
+**Decision.** Option A. `src/engine.py` holds the graph (`Society`, with a `check()` of invariant 7) and one event loop with options for every family. `src/engine_check.py` compares it with the old scripts on one setting per family. New single-society work uses the engine. The old scripts stay unchanged as the source of the stored results, which `reproduce.py` still checks.
+
+**Consequences.**
+- Invariant 7 is now tested after every event in every mode (`tests/test_engine.py`).
+- The engine keeps the two known defects as options so that it can agree with the old scripts: lagged shedding as `lag.py` has it (BUG-003), and the population floors as the default (BUG-004), with `floors=False` for the floor-free equations. Fixing either is a change of model, to be made in the engine with a claim first.
+- The comparison found one engine bug before acceptance (the population's stock wrongly scaled the budget), now fixed, and one narrow difference on lagged shedding at 10 seeds that disappeared at 30 (z = 1.4).
+- For the failure-rule settings the engine's draws coincide with `cycles4.py`, so it reproduces those runs exactly.
+
+**Reversal conditions.** Revisit if a comparison on a setting not yet checked disagrees beyond the spread.

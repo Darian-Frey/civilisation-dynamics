@@ -13,14 +13,14 @@ Status vocabulary: suggested | applied | declined | deferred.
 Effort vocabulary: trivial | small | medium | large.
 
 ### IMP-001: One simulation engine in place of the script families
-**Status:** suggested
+**Status:** applied (2026-12-01)
 **Found:** 2026-12-01, when packaging the scripts
 **Location:** `src/cycles*.py`, `src/res*.py`, `src/lag.py`, `src/culture*.py`, `src/pop.py`
 **Effort:** medium
 **Description.** The same Gillespie loop and graph bookkeeping are copied across about a dozen scripts with small differences. A fix in one does not reach the others, and it is hard to say which variant produced a number (AV-012).
 **Proposal.** A single module with the graph state, the event loop and pluggable options (failure rule, resource, stores, technology, culture, population). Thin scripts per experiment. Accept only when it reproduces the stored results.
 **Trade-offs.** Exact reproduction of old output will fail wherever the order of random draws changes, so "reproduces" has to mean statistical agreement, which needs F-012 first. The scratch scripts are easy to read one at a time; a general engine with many switches is harder to follow and easier to misconfigure. It is also time not spent on new results.
-**Notes.** F-013. Best done after IMP-004 so there are tests to refactor against.
+**Notes.** F-013, D-022. Applied 2026-12-01 as `src/engine.py`, judged by statistical agreement (`src/engine_check.py`, `results/engine_check.txt`). The old scripts are kept as the source of the stored results.
 
 ### IMP-002: Save the inline analyses as scripts
 **Status:** applied (2026-12-01)

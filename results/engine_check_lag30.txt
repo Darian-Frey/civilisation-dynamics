@@ -1,0 +1,8 @@
+engine.py against the old scripts, seeds 1-30: mean (sd); agreement if |difference| <= spread (larger sd)
+
+lag sigma=0.05
+   rate    old    9.3156 (0.7589)   engine    9.5644 (0.6174)   diff +0.2489  z +1.39  agrees
+   size    old    0.7434 (0.0022)   engine    0.7429 (0.0017)   diff -0.0005  z -1.03  agrees
+   rho     old    0.6629 (0.0019)   engine    0.6633 (0.0015)   diff +0.0004  z +0.93  agrees
+
+All metrics agree.

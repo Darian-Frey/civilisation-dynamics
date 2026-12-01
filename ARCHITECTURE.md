@@ -4,7 +4,7 @@ Describes the code as it is on 2026-12-01. Reasons are in [DECISIONS.md](DECISIO
 
 ## Overview
 
-There is no library and no shared engine. `src/` holds 37 Python scripts written during exploration. Each defines a `run(...)` function and a small `__main__` block that prints results. Scripts were copied and extended as the model grew, so the same event loop appears in several of them with small differences (IMP-001, AV-012).
+`src/engine.py` is the single-society engine for new work (F-013, D-022): one graph with an invariant check and one event loop with options for every script family below. `src/` also holds 39 standalone Python scripts, most written during exploration. Each defines a `run(...)` function and a small `__main__` block that prints results. Scripts were copied and extended as the model grew, so the same event loop appears in several of them with small differences (IMP-001, AV-012).
 
 ```
               write-up (docs/WRITEUP.md)
@@ -68,6 +68,8 @@ There is no library and no shared engine. `src/` holds 37 Python scripts written
 | `subsets.py` | Search for the study's 324 and 291 cases; refit of the study's curve | Comparison with historical data | No arguments |
 | `lemma1.py` | Lemma 1 with 150,000 founders per value | Lock-in: proofs | `lemma1.py [N]`; imports `lockin` |
 | `popfree.py` | Population equations integrated without floors | Population | `popfree.py [p0]` |
+| `engine.py` | The unified single-society engine (F-013): `Society`, `Config`, `simulate` | All single-society sections | Module; `check()` tests invariant 7 |
+| `engine_check.py` | The engine against each old script family over 10 seeds | | `engine_check.py [--seeds N] [--only NAME]`; prints a progress bar |
 | `multiseed.py` | F-012: every simulation claim over 10 seeds against its falsification conditions | | `multiseed.py SECTION ...` (core, structure, shock, cycles, deplete, tech, culture, harvest, world; c029 uses seeds 11 to 30); loads functions from the older scripts without running them |
 | `irrev_tech.py` | `res3.py` technology with a finite pool of kinds lost for good on failure | Not yet in the write-up (C-025) | `irrev_tech.py [--K ...] [--seeds ...] [--T ...] [--out FILE]`; `--check` reproduces `results/e3b.txt`; `--c027` runs C-027 |
 | `irrev_res.py` | `res.py` resource with no regrowth, depletion from a settled society | Not yet in the write-up (C-026) | `irrev_res.py [--k ...] [--seeds ...] [--out FILE]` |
@@ -102,6 +104,8 @@ On 2026-12-01 every file except the `ser*` and world-model files was regenerated
 | `irrev_tech.txt`, `irrev_tech.json` | C-025, 10 seeds, K = 20, 40, 80 and baseline | `irrev_tech.py --procs 8 --out ../results/irrev_tech.json` (text is stdout) |
 | `hist_lifespans.txt`, `hist_eras.txt`, `hist_causes.txt`, `hist_prop5.txt`, `hist_subsets.txt`, `hist_popfree.txt` | Historical analyses and the floor-free population integration (IMP-002) | `lifespans.py`, `eras.py`, `causes.py`, `prop5.py`, `subsets.py`, `popfree.py`, each with no arguments, stdout |
 | `lemma1.txt` | Lemma 1 large-sample check | `lemma1.py` |
+| `engine_check.txt` | Engine against the old scripts, 10 seeds per setting | `engine_check.py` (about 6 minutes) |
+| `engine_check_lag30.txt` | Lagged-shedding setting over 30 seeds (follow-up of a narrow difference at 10, D-022) | `engine_check.py --only lag --seeds 30 --out engine_check_lag30.txt` |
 | `multiseed_<section>.txt`, `.json` | F-012, one pair per section | `../.venv/bin/python multiseed.py cycles structure harvest tech deplete shock culture core world` (about 12 minutes on 15 processes) |
 | `irrev_c027.txt`, `irrev_c027.json` | C-027, 20 seeds (11 to 30), K = 10 to 160 | `irrev_tech.py --c027 --procs 12 --out ../results/irrev_c027.json` (text is stdout) |
 | `irrev_res.txt`, `irrev_res.json` | C-026, 10 seeds, k = 1 and 3 | `irrev_res.py --procs 8 --out ../results/irrev_res.json` (text is stdout) |

@@ -1,0 +1,59 @@
+engine.py against the old scripts, seeds 1-10: mean (sd); agreement if |difference| <= spread (larger sd)
+
+cycles k=2 (harsh, budget 0.85)
+   rate    old   12.8000 (1.1537)   engine   12.8545 (0.5753)   diff +0.0545  z +0.13  agrees
+   crises  old    0.2067 (0.0097)   engine    0.2146 (0.0103)   diff +0.0078  z +1.75  agrees
+
+cycles k=3 (harsh, budget 0.85)
+   rate    old    8.6000 (1.0775)   engine    8.9091 (1.1814)   diff +0.3091  z +0.61  agrees
+   crises  old    0.0720 (0.0056)   engine    0.0694 (0.0054)   diff -0.0026  z -1.07  agrees
+
+cycles4 k=3 m=2 (standalone founders)
+   rate    old    5.1200 (0.6052)   engine    5.1200 (0.6052)   diff +0.0000  z +0.00  agrees
+   crises  old    1.0708 (0.1112)   engine    1.0708 (0.1111)   diff +0.0000  z +0.00  agrees
+
+cycles4 k=3 m=3 (soft rule)
+   rate    old    1.0300 (0.1829)   engine    1.0300 (0.1829)   diff +0.0000  z +0.00  agrees
+   crises  old    3.6939 (0.1203)   engine    3.6939 (0.1202)   diff +0.0000  z +0.00  agrees
+
+res depletion k=3 d/g=0.5
+   rate    old   12.5455 (0.8485)   engine   12.0727 (0.7026)   diff -0.4727  z -1.36  agrees
+   crises  old    0.0672 (0.0034)   engine    0.0654 (0.0036)   diff -0.0017  z -1.10  agrees
+   size    old    0.7096 (0.0050)   engine    0.7093 (0.0015)   diff -0.0003  z -0.20  agrees
+   rho     old    0.6465 (0.0015)   engine    0.6464 (0.0009)   diff -0.0001  z -0.10  agrees
+
+res3 stores 5, unsustainable
+   rate    old    6.8933 (0.3613)   engine    7.0667 (0.3079)   diff +0.1733  z +1.15  agrees
+   crises  old    0.0171 (0.0006)   engine    0.0170 (0.0010)   diff -0.0000  z -0.11  agrees
+   size    old    0.7860 (0.0054)   engine    0.7874 (0.0007)   diff +0.0015  z +0.85  agrees
+   rho     old    0.6147 (0.0006)   engine    0.6147 (0.0005)   diff +0.0000  z +0.06  agrees
+
+res3 technology eps=0.5 b=5
+   rate    old    1.0533 (0.3044)   engine    0.9333 (0.4169)   diff -0.1200  z -0.74  agrees
+   crises  old    0.0050 (0.0016)   engine    0.0048 (0.0019)   diff -0.0002  z -0.22  agrees
+   size    old    1.0520 (0.0248)   engine    1.0510 (0.0305)   diff -0.0010  z -0.08  agrees
+   tech    old   34.1741 (3.3162)   engine   33.7056 (4.0618)   diff -0.4686  z -0.28  agrees
+
+lag sigma=0.05
+   rate    old    9.0000 (0.6689)   engine    9.7467 (0.7422)   diff +0.7467  z +2.36  DIFFERS
+   size    old    0.7439 (0.0019)   engine    0.7429 (0.0017)   diff -0.0009  z -1.17  agrees
+   rho     old    0.6623 (0.0016)   engine    0.6633 (0.0015)   diff +0.0009  z +1.32  agrees
+
+culture two-of-three, baseline
+   rate    old    4.9467 (0.5707)   engine    5.0400 (0.6152)   diff +0.0933  z +0.35  agrees
+   crises  old    0.3614 (0.0380)   engine    0.3567 (0.0234)   diff -0.0047  z -0.33  agrees
+   size    old    0.8404 (0.0061)   engine    0.8429 (0.0039)   diff +0.0025  z +1.09  agrees
+   weak    old    0.2973 (0.0215)   engine    0.3007 (0.0156)   diff +0.0034  z +0.41  agrees
+
+culture_soft repair 0.2
+   rate    old    1.8237 (0.1472)   engine    1.8203 (0.1228)   diff -0.0034  z -0.06  agrees
+   crises  old    0.7700 (0.0195)   engine    0.7635 (0.0218)   diff -0.0065  z -0.70  agrees
+   size    old    0.8686 (0.0033)   engine    0.8702 (0.0034)   diff +0.0016  z +1.07  agrees
+   weak    old    0.0540 (0.0009)   engine    0.0536 (0.0010)   diff -0.0004  z -0.84  agrees
+
+pop harvest 50%
+   rate    old    0.8875 (0.2531)   engine    1.1000 (0.3270)   diff +0.2125  z +1.62  agrees
+   crises  old    0.0035 (0.0006)   engine    0.0035 (0.0008)   diff -0.0000  z -0.08  agrees
+   size    old    0.8642 (0.0119)   engine    0.8609 (0.0062)   diff -0.0033  z -0.79  agrees
+
+Some metrics differ.
