@@ -40,7 +40,7 @@ Most detection here is not yet implemented. That is stated on each entry and is 
 ### AV-006 Causes of collapse assigned by keyword
 **Severity:** Major
 **Description.** The internal and external split rests on keyword matches in short free-text notes; 118 of 321 states are unclassified, and the record tends to name the final blow.
-**Detection.** Partly implemented: a broader keyword list was tried and gave shapes of 1.56 and 0.98 against 1.57 and 0.91. Real detection is hand-coding (RM-D3).
+**Detection.** Partly implemented: a broader keyword list was tried and gave shapes of 1.56 and 0.98 against 1.57 and 0.91. The original lists were lost; `src/causes.py` reconstructs two (shapes 1.53 and 0.95; broad 1.51 and 0.99), which agree in conclusion. Real detection is hand-coding (RM-D3).
 **Related claims.** C-014.
 
 ## Modelling artefacts
@@ -103,6 +103,7 @@ Most detection here is not yet implemented. That is stated on each entry and is 
 
 ### AV-014 Numbers with no saved script or output
 **Severity:** Major
-**Description.** Several analyses were run inline and exist only as numbers in the write-up: the Chinese states by era, risk by cause, the Proposition 5 fit, the floor-free population integration, the subset search. The output of the core, lock-in, lag, soft-culture and population runs was not saved either.
-**Detection.** Not implemented (would require F-011). Manual: CLAIMS.md marks each affected claim.
-**Related claims.** C-007, C-008, C-013, C-014, C-018, C-020.
+**Description.** Several analyses were run inline and existed only as numbers in the write-up. The historical analyses, the Lemma 1 check and the floor-free population integration are now saved scripts (IMP-002, applied 2026-12-01). Still without saved output: the core, lock-in, lag, soft-culture and population simulation runs, and the cycle and world charts.
+**Detection.** Partial: the results table in ARCHITECTURE.md ties each stored file to a verified command. Full detection needs F-011. Manual: CLAIMS.md marks each affected claim.
+**Related claims.** C-007, C-008, C-018.
+**History.** Fired once, found 2026-12-01: C-012 cited `src/rawfit.py`, which does not produce the MOROS 321 numbers it was cited for.

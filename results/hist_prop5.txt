@@ -1,0 +1,4 @@
+Dataset                   k  q per 1,000 years  r per year   dAIC   best of the standard set
+MOROS, 321 states         2               0.71      0.0053    0.0   Gamma
+MOROS, all 468 states     3               2.33      0.0033    1.0   Weibull
+Seshat, 287 polities      3               0.17      0.0104    1.6   Soft rule, k = 3

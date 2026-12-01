@@ -4,7 +4,7 @@ Research-driven: phases are ordered by what must be true before the next piece o
 
 ## Current phase
 
-**Phase 1: Consolidation.** In progress: RM-H1 complete. Phase 0 closed on 2026-12-01.
+**Phase 1: Consolidation.** In progress: RM-H1 and IMP-002 complete. Phase 0 closed on 2026-12-01.
 
 ## Phases
 
@@ -105,6 +105,7 @@ Priority is Next, Soon or Later. Status uses the standard's vocabulary.
 
 ## Recently completed
 
+- 2026-12-01 — IMP-002 Inline analyses saved as scripts; F-009 complete
 - 2026-12-01 — RM-M4 follow-up: C-027 refuted (D-020)
 - 2026-12-01 — RM-M4 first predictions tested: C-026 supported, C-025 refuted (D-019)
 - 2026-12-01 — RM-H1 Repository under version control, licence chosen (D-017)

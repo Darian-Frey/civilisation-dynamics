@@ -4,7 +4,7 @@ Describes the code as it is on 2026-12-01. Reasons are in [DECISIONS.md](DECISIO
 
 ## Overview
 
-There is no library and no shared engine. `src/` holds 28 standalone Python scripts written during exploration. Each defines a `run(...)` function and a small `__main__` block that prints results. Scripts were copied and extended as the model grew, so the same event loop appears in several of them with small differences (IMP-001, AV-012).
+There is no library and no shared engine. `src/` holds 36 Python scripts written during exploration. Each defines a `run(...)` function and a small `__main__` block that prints results. Scripts were copied and extended as the model grew, so the same event loop appears in several of them with small differences (IMP-001, AV-012).
 
 ```
               write-up (docs/WRITEUP.md)
@@ -60,6 +60,14 @@ There is no library and no shared engine. `src/` holds 28 standalone Python scri
 | `culture.py` | Cultural settings, two-of-three rule (Definition 18) | Cultural settings | `culture.py MODE BUDGET` |
 | `culture_soft.py` | Cultural settings under failure rule m, with renewal | Cultural settings | `culture_soft.py M BUDGET T` |
 | `pop.py` | Population and resource (Definition 19) | Population | `pop.py A`, `B` or `C`; floors (BUG-004) |
+| `histdata.py` | Data loading, subsets, lifespan models and fitting for the historical analyses | | Module; numpy, scipy |
+| `lifespans.py` | Model comparison, risk by age and KS against simulation on MOROS 321 and Seshat 287 | Comparison with historical data | No arguments |
+| `eras.py` | Chinese states by era and the Western Zhou cohort | Two kinds of ending | No arguments |
+| `causes.py` | Risk and Weibull shape by recorded cause, reconstructed keyword lists | Two kinds of ending | No arguments |
+| `prop5.py` | Proposition 5 fit on three datasets | Two kinds of ending | No arguments |
+| `subsets.py` | Search for the study's 324 and 291 cases; refit of the study's curve | Comparison with historical data | No arguments |
+| `lemma1.py` | Lemma 1 with 150,000 founders per value | Lock-in: proofs | `lemma1.py [N]`; imports `lockin` |
+| `popfree.py` | Population equations integrated without floors | Population | `popfree.py [p0]` |
 | `irrev_tech.py` | `res3.py` technology with a finite pool of kinds lost for good on failure | Not yet in the write-up (C-025) | `irrev_tech.py [--K ...] [--seeds ...] [--T ...] [--out FILE]`; `--check` reproduces `results/e3b.txt`; `--c027` runs C-027 |
 | `irrev_res.py` | `res.py` resource with no regrowth, depletion from a settled society | Not yet in the write-up (C-026) | `irrev_res.py [--k ...] [--seeds ...] [--out FILE]` |
 
@@ -91,6 +99,8 @@ On 2026-12-01 every file except the `ser*` and world-model files was regenerated
 | `cu1.txt` | Cultural settings, one at a time | `culture.py one 0.8` |
 | `cu2.txt` | Cultural settings, factorial | `culture.py fact 0.8` (any argument other than `one`) |
 | `irrev_tech.txt`, `irrev_tech.json` | C-025, 10 seeds, K = 20, 40, 80 and baseline | `irrev_tech.py --procs 8 --out ../results/irrev_tech.json` (text is stdout) |
+| `hist_lifespans.txt`, `hist_eras.txt`, `hist_causes.txt`, `hist_prop5.txt`, `hist_subsets.txt`, `hist_popfree.txt` | Historical analyses and the floor-free population integration (IMP-002) | `lifespans.py`, `eras.py`, `causes.py`, `prop5.py`, `subsets.py`, `popfree.py`, each with no arguments, stdout |
+| `lemma1.txt` | Lemma 1 large-sample check | `lemma1.py` |
 | `irrev_c027.txt`, `irrev_c027.json` | C-027, 20 seeds (11 to 30), K = 10 to 160 | `irrev_tech.py --c027 --procs 12 --out ../results/irrev_c027.json` (text is stdout) |
 | `irrev_res.txt`, `irrev_res.json` | C-026, 10 seeds, k = 1 and 3 | `irrev_res.py --procs 8 --out ../results/irrev_res.json` (text is stdout) |
 
@@ -113,4 +123,4 @@ The g files were earlier attributed to `cycles4.py`/`cycles5.py`; the rerun show
 ## Not in the repository
 
 - The MOROS and Seshat data files (BUILD.md).
-- Analyses run inline during the sessions: Chinese states by era, risk by recorded cause, the Proposition 5 fit, the subset search, the large-sample check of Lemma 1, and the floor-free integration of the population equations (IMP-002).
+- The keyword lists behind the original cause split; `src/causes.py` uses reconstructed lists (IMP-002).

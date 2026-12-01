@@ -14,12 +14,11 @@ A mathematical model of the rise and fall of societies: a growing dependency gra
 - Theorems 1, 2, 3, 5, 6 and Propositions 1–5, 7, with proofs in `docs/WRITEUP.md`.
 - Irreversible losses (RM-M4): C-026 supported, C-025 and C-027 refuted, over 10 to 20 seeds each, the first claims run to the multi-seed standard.
 - Standalone simulators in `src/` for every section of the write-up (map in ARCHITECTURE.md). `checks.py` runs in seconds.
-- Fits to MOROS and Seshat lifespans in `src/rawfit.py`.
+- Historical analyses (fits, eras, causes, Proposition 5, subsets) in `src/lifespans.py` and siblings, sharing `src/histdata.py`; data in `data/` (BUILD.md), Python env in `.venv/`.
 
 **Partial**
 - `results/` holds output for only some runs (AV-014). The command for each stored file except `ser*` and the world-model files is verified in the ARCHITECTURE.md results table.
-- Six analyses were run inline and are not in the repository (IMP-002).
-- F-009 and F-011 are in progress for that reason.
+- F-011 is in progress: simulation outputs for the core, lock-in, lag, soft-culture and population runs are still unsaved.
 
 **Broken or superseded**
 - `src/lag.py`: lag rule lets the society sit over budget (BUG-003, open).
@@ -34,7 +33,7 @@ A mathematical model of the rise and fall of societies: a growing dependency gra
 **Phase 1: Consolidation** (ROADMAP.md). In order:
 
 1. RM-H1 — done 2026-12-01: committed and pushed to the public GitHub repository, MIT for code and CC BY 4.0 for documents (D-017). D-010 is settled: the repository is the master copy (D-018).
-2. IMP-002 — save the inline analyses as scripts. Accept when the Chinese-era table, the cause-specific shapes (1.57 and 0.91) and the Proposition 5 fit (q = 0.71 per 1,000 years, r = 0.0053 for MOROS-321) are regenerated, or each difference is explained.
+2. IMP-002 — done 2026-12-01: era table and Proposition 5 fit reproduced; cause shapes reconstructed (1.53 and 0.95 against 1.57 and 0.91, keyword lists lost). See IMPROVEMENTS.md.
 3. F-012 / RM-H2 — rerun every simulated figure in CLAIMS.md over at least 10 seeds; revise claim statuses.
 4. F-014 / IMP-004 — tests with tolerances from the falsification conditions.
 

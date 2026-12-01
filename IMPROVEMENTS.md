@@ -23,7 +23,7 @@ Effort vocabulary: trivial | small | medium | large.
 **Notes.** F-013. Best done after IMP-004 so there are tests to refactor against.
 
 ### IMP-002: Save the inline analyses as scripts
-**Status:** suggested
+**Status:** applied (2026-12-01)
 **Found:** 2026-12-01
 **Location:** cross-cutting; new files in `src/`
 **Effort:** small

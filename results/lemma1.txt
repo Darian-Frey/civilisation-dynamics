@@ -1,0 +1,5 @@
+Lemma 1, delta = 1, 150000 founders per value; seeds 1000*i + 11
+   a = 0.10: predicted 1.118, simulated 1.115 (se 0.003), 1.1 standard errors
+   a = 0.25: predicted 1.430, simulated 1.430 (se 0.006), 0.1 standard errors
+   a = 0.30: predicted 1.631, simulated 1.632 (se 0.008), 0.1 standard errors
+   a = 0.34: predicted 1.923, simulated 1.927 (se 0.012), 0.4 standard errors

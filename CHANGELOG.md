@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No version has be
 ## [Unreleased]
 
 ### Added
+- 2026-12-01 — IMP-002: `src/histdata.py`, `lifespans.py`, `eras.py`, `causes.py`, `prop5.py`, `subsets.py`, `lemma1.py`, `popfree.py`, with outputs in `results/hist_*.txt` and `results/lemma1.txt`; `requirements.txt` pinning numpy 2.5.5 and scipy 1.18.1; F-009 complete.
 - 2026-12-01 — `results/irrev_c027.*`; `irrev_tech.py` records copies per kind at the onset of each crisis (`--c027`).
 - 2026-12-01 — RM-M4 results: `results/irrev_tech.*` and `results/irrev_res.*` (10 seeds each); write-up section "Irreversible losses"; C-027 proposed (D-019).
 - 2026-12-01 — `src/irrev_tech.py` (C-025) and `src/irrev_res.py` (C-026) for RM-M4, not yet run; how seeds are compared is written into both claims.
@@ -36,6 +37,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No version has be
 - 2026-11-30 — Constrained-retirement multiple corrected from about 2.5 to e after equilibrated runs (AV-005).
 
 ### Fixed
+- 2026-12-01 — C-012 evidence: `rawfit.py` never selected the 321 MOROS states it was cited for; `lifespans.py` now regenerates those numbers (AV-014).
 - 2026-12-01 — Results index in ARCHITECTURE.md: the command behind each stored file was verified by rerunning and matching byte for byte (all except `ser*` and the world-model files). `g22.txt` and `g33.txt` turned out to come from the superseded `cycles3.py`, not `cycles4.py`; removed from the evidence for C-011 and recorded under AV-012.
 - 2026-12-01 — Stray "k" in the Seshat 300–500 cell of the risk-by-age table, fixed in the Claude document and re-exported to `docs/WRITEUP.md` (the export differed from the old snapshot in that cell only).
 - 2026-12-01 — RM-H1 description in ROADMAP.md brought up to date: the files are on disk in a git repository with no commits.

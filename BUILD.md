@@ -10,15 +10,16 @@ Any system with Python 3.10 or later. The runs reported were made on Linux with 
 
 | Package | Needed by | Version used |
 |---|---|---|
-| Python standard library only | every script not listed below | 3.13 |
-| numpy | `world.py`, `worldfit.py`, `worldrun.py`, `rawfit.py`, `fitref.py` | not recorded |
-| scipy | `rawfit.py`, `worldrun.py`, `fitref.py` | not recorded |
+| Python standard library only | every script not listed below | 3.12 (original runs 3.13) |
+| numpy | `world.py`, `worldfit.py`, `worldrun.py`, `rawfit.py`, `fitref.py`, `culture.py fact`, `histdata.py` and the scripts that import it | 2.5.5 |
+| scipy | `rawfit.py`, `worldrun.py`, `fitref.py`, `histdata.py` and the scripts that import it, `popfree.py` | 1.18.1 |
 
 ```bash
-python3 -m pip install numpy scipy
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
 ```
 
-Exact versions of numpy and scipy were not recorded at the time of the runs. Pin them in a `requirements.txt` at the first rerun (IMP-003).
+Versions are pinned in `requirements.txt` from the 2026-12-01 reruns. The versions behind the original runs were not recorded. `.venv/` is ignored by git.
 
 ## Data
 
@@ -27,7 +28,14 @@ The historical data are the supplementary files of Scheffer, van Nes, Kemp, Kohl
 - `pnas.2218834120.sd01.csv` — Seshat polities (428 rows)
 - `pnas.2218834120.sd02.csv` — MOROS states (731 rows)
 
-They are **not included** in this repository because their redistribution terms have not been checked. Download them from the article's supporting information and put them in a `data/` directory, which should stay out of version control until that is settled.
+They are **not included** in this repository because their redistribution terms have not been checked. Put them in a `data/` directory, which is ignored by git. The PNAS site blocks scripted downloads; Europe PMC serves the same files:
+
+```bash
+curl -L -o supp.zip https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10691336/supplementaryFiles
+unzip -j supp.zip pnas.2218834120.sd01.csv pnas.2218834120.sd02.csv -d data
+```
+
+The scripts built on `histdata.py` find `data/` themselves; `rawfit.py` and `worldrun.py` take the paths as arguments.
 
 ## Run commands
 
@@ -69,6 +77,15 @@ python3 culture_soft.py 3 0.8 8000
 
 # Population:  pop.py A | B | C
 python3 pop.py A
+
+# Historical analyses and checks (IMP-002), with the venv's Python
+../.venv/bin/python lifespans.py
+../.venv/bin/python eras.py
+../.venv/bin/python causes.py
+../.venv/bin/python prop5.py
+../.venv/bin/python subsets.py
+../.venv/bin/python popfree.py
+python3 lemma1.py
 ```
 
 The arguments shown are examples of the form each script takes. The verified command for each file in `results/` is in the results table of ARCHITECTURE.md.

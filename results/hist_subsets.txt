@@ -1,0 +1,16 @@
+MOROS: 731 rows; study reports 324
+   formed 2000 BCE to 1800 CE (all sources)           468
+     the same, leaving out source Xu (used: 321)      321
+     the same, by the low formation date              320
+     the same, by the high formation date             111
+     the same, also ended by 1800 CE                  267
+Seshat: 428 rows; study reports 291
+   formed 2000 BCE to 1800 CE (all)                   361
+     the same, not quasi-polities (used: 287)         287
+     the same, window open at both ends               286
+     the same, by collapse date                       274
+     the same, also ended by 1800 CE                  270
+
+Study's saturating-risk curve refitted on the subsets used:
+   MOROS 321: c = 0.0064, h = 62.3   (published c = 0.0065, h = 67.3)
+   Seshat 287: c = 0.0151, h = 147.8   (published c = 0.0165, h = 161.4)

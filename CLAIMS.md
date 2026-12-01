@@ -58,7 +58,7 @@ Authors, unless an entry says otherwise: Shane Hartley (direction and adjudicati
 
 **Falsification conditions.** (a) An error in the proof. (b) `src/lockin.py` mean lifetimes differing from the root of the equation by more than three standard errors for a < δ/e.
 
-**Current evidence.** Proof in the write-up. Simulated mean lifetimes agree. The lifetime equation and its threshold appear earlier in Fayolle, Krikun and Lasgouttes (arXiv:1207.3664); this is a rediscovery, not a new result.
+**Current evidence.** Proof in the write-up. Simulated mean lifetimes agree: `src/lemma1.py`, 150,000 founders per value (`results/lemma1.txt`), all within 1.1 standard errors of the root. The lifetime equation and its threshold appear earlier in Fayolle, Krikun and Lasgouttes (arXiv:1207.3664); this is a rediscovery, not a new result.
 
 **Reversal conditions.** Refuted if either condition fires.
 
@@ -190,7 +190,7 @@ Data: Scheffer et al. (2023), *PNAS* 120(48), supplementary files sd01 (Seshat) 
 
 **Falsification conditions.** (a) On the study's exact subsets (324 and 291) the law is worse than the study's saturating-hazard curve by more than 4 AIC units. (b) A hand-coded or enlarged dataset of comparable quality on which it is worse than constant risk. (c) The difference in k between the datasets is shown not to arise from how they record short-lived polities, and no other account is found: the law then has no consistent parameter and the claim is withdrawn.
 
-**Current evidence.** `src/rawfit.py`. Our subsets differ from the study's by three and four states (AV-003). The study's own curve was refitted and matches its published parameters. With equal rates and k = 2 the law is identical to the recording-bias model of Wand (2024), so a good fit does not single out our mechanism (AV-002). The datasets disagree on k.
+**Current evidence.** `src/lifespans.py` (`results/hist_lifespans.txt`) regenerates the MOROS 321 and Seshat 287 tables of the write-up: model comparison, fitted values, risk by age and the comparison with simulated lifespans. Until 2026-12-01 this entry cited `src/rawfit.py`, which fits all 468 MOROS states and Seshat but never selects the 321; the MOROS 321 analysis had been run inline (IMP-002). Our subsets differ from the study's by three and four states (AV-003). The study's own curve was refitted and matches its published parameters. With equal rates and k = 2 the law is identical to the recording-bias model of Wand (2024), so a good fit does not single out our mechanism (AV-002). The datasets disagree on k.
 
 **Reversal conditions.** Refuted or withdrawn as stated above.
 
@@ -204,7 +204,7 @@ Data: Scheffer et al. (2023), *PNAS* 120(48), supplementary files sd01 (Seshat) 
 
 **Falsification conditions.** A recount from the MOROS file giving risks in the two eras within a factor of three of one another.
 
-**Current evidence.** Era table in the write-up. The analysis was run inline and is not yet a saved script (IMP-002). This is a failure of the soft-rule law on these states and is recorded as one.
+**Current evidence.** `src/eras.py` (`results/hist_eras.txt`) reproduces the era table and the founding cohort (82 states formed 1100 to 1000 BCE; 76, 17 and 2 left at 771, 476 and 221 BCE) exactly. The write-up's table omits Qin-Han (221 BCE to 220 CE: 3 states alive at the start, 3 endings, 6.4 per 1,000 state-years). This is a failure of the soft-rule law on these states and is recorded as one.
 
 **Reversal conditions.** Refuted if the condition fires.
 
@@ -218,7 +218,7 @@ Data: Scheffer et al. (2023), *PNAS* 120(48), supplementary files sd01 (Seshat) 
 
 **Falsification conditions.** After hand-coding of causes (RM-D3), (a) the interval for the external shape includes 1, or (b) the interval for the internal shape excludes 1.
 
-**Current evidence.** Keyword classification of free-text causes; 118 of 321 states unclassified. The record names the final blow, which may bias the split. Held at Proposed until the causes are hand-coded.
+**Current evidence.** Keyword classification of free-text causes; 118 of 321 states unclassified in the original analysis. The keyword lists were not saved. `src/causes.py` (`results/hist_causes.txt`) uses lists reconstructed from the write-up's description: 123 external and 68 internal endings (against 134 and 69), with shapes 1.53 (1.34–1.74) and 0.95 (0.77–1.15). The conclusion is the same: the external interval excludes 1 and the internal one includes it. `src/prop5.py` (`results/hist_prop5.txt`) reproduces the Proposition 5 fit (MOROS 321: q = 0.71 per 1,000 years, r = 0.0053, ΔAIC 0.0; MOROS 468: 2.33, 0.0033, ΔAIC 1.0 against 0.9 reported; Seshat: 0.17, 0.0104 against 0.0105, ΔAIC 1.6). The record names the final blow, which may bias the split. Held at Proposed until the causes are hand-coded.
 
 **Reversal conditions.** Refuted if either condition fires.
 
@@ -294,7 +294,7 @@ Data: Scheffer et al. (2023), *PNAS* 120(48), supplementary files sd01 (Seshat) 
 
 **Falsification conditions.** (a) An error in the linear stability calculation. (b) Numerical integration without floors showing recovery of the resource beyond the line.
 
-**Current evidence.** Proof in the write-up. `src/pop.py` agrees but uses floors that distort the collapsed state (BUG-004); permanence was confirmed with a separate floor-free integration run inline (IMP-002).
+**Current evidence.** Proof in the write-up. `src/pop.py` agrees but uses floors that distort the collapsed state (BUG-004); permanence is confirmed by `src/popfree.py` (`results/hist_popfree.txt`), which integrates the equations with no floors: the three cases beyond the line exhaust the resource in finite time, and the peaks match the write-up (1.03, 1.39, 1.36, 2.10, 3.53) for any starting population tried.
 
 **Reversal conditions.** Refuted if either condition fires.
 

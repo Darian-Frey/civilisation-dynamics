@@ -1,0 +1,13 @@
+Chinese states in MOROS (source Xu): 147
+Era                      Years                  Alive at start  Endings  Per 1,000 state-years
+Western Zhou             1046 BCE to 771 BCE                63        6                   0.25
+Spring and Autumn        771 BCE to 476 BCE                 93       80                   4.38
+Warring States           476 BCE to 221 BCE                 25       31                   6.70
+Qin-Han                  221 BCE to 220 CE                   3        3                   6.42
+Disunion                 220 CE to 589 CE                    1       17                  22.70
+Sui to Five Dynasties    589 CE to 960 CE                    0        4                  12.23
+
+Founding cohort (formed 1100 to 1000 BCE): 82 states
+   alive after 771 BCE: 76
+   alive after 476 BCE: 17
+   alive after 221 BCE: 2

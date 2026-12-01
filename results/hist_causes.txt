@@ -1,0 +1,11 @@
+MOROS 321: 321 states, 53 with no cause recorded, 4 still in existence
+
+Keyword list 'core': external 123, internal 68, unclassified 130
+   Cause      0-100  100-200  200-300  over 300   Weibull shape (95% interval)
+   External     0.72    1.75    2.73    2.04     1.53 (1.34-1.74)
+   Internal     0.86    0.88    1.12    0.70     0.95 (0.77-1.15)
+
+Keyword list 'broad': external 119, internal 73, unclassified 129
+   Cause      0-100  100-200  200-300  over 300   Weibull shape (95% interval)
+   External     0.72    1.75    2.57    1.91     1.51 (1.31-1.72)
+   Internal     0.86    0.97    1.20    0.83     0.99 (0.81-1.19)
