@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No version has be
 ## [Unreleased]
 
 ### Added
+- 2026-12-06 — Roadmap avenue RM-M15, compounding technology.
 - 2026-12-01 — Engine option `deficit`; `src/lagfix.py` and `results/lagfix.*` for C-030 (BUG-003 fix attempt).
 - 2026-12-01 — F-013: `src/engine.py`, `src/engine_check.py`, `tests/test_engine.py` (invariant 7 now tested), `results/engine_check.txt` and `engine_check_lag30.txt` (D-022, IMP-001).
 - 2026-12-01 — F-011: `reproduce.py`, rerunning and comparing all 84 stored outputs; saved output for the write-up's core, lock-in, depletion, lag, soft-culture, population, numerical-check and world-model runs (`results/checks.txt`, `core*.txt`, `lockin.txt`, `res.txt`, `lag.txt`, `culture_soft.txt`, `pop_*.txt`, `worldrun.txt`).

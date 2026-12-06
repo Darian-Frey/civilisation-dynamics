@@ -45,7 +45,7 @@ Research-driven: phases are ordered by what must be true before the next piece o
 **Goal:** Add the mechanisms the model lacks, one at a time, each with a stated prediction before it is run.
 **Status:** In progress (RM-M4 only)
 
-**Scope:** RM-M4 to RM-M14; RM-W1 to RM-W8.
+**Scope:** RM-M4 to RM-M15; RM-W1 to RM-W8.
 
 **Done when:** each avenue taken up has a claim in CLAIMS.md with its prediction recorded before the run, and a result, whichever way it went. Avenues may be parked; that is recorded here.
 
@@ -87,6 +87,7 @@ Priority is Next, Soon or Later. Status uses the standard's vocabulary.
 | RM-M12 | Model | Reflexivity: a society that knows the model | Whether a society that sees its own load and its last foundations, and acts on it, escapes the cycle or only delays it | 3 | Later | Not started |
 | RM-M13 | Model | Inequality and elites | The most common ingredient in other collapse models (structural-demographic theory, HANDY) and absent here | 3 | Soon | Not started |
 | RM-M14 | Model | Innovation driven by pressure | Boserup's feedback: crowding spurs technology. Ours arrives at a fixed rate whatever the need | 3 | Later | Not started |
+| RM-M15 | Model | Compounding technology | Whether transformative technologies (farming, the internal combustion engine, the internet) can emerge from incremental steps: a technology's benefit grows with the technologies it builds on, and the arrival rate of technology rises with the number held. Now every technology adds the same benefit and arrives at a fixed rate. Expected trade-off: long chains of technology bring large gains and new fragility, since losing a link near the base brings down what rests on it. Related: RM-M6, RM-M8, RM-M14, C-017, C-025 | 3 | Later | Not started |
 | RM-W1 | World | Join the dependency-graph model to the world model | The two are linked only by analogy | 3 | Soon | Not started |
 | RM-W2 | World | Overarching orders that protect member states | Explains the long Western Zhou peace, now imposed by hand | 3 | Soon | Not started |
 | RM-W3 | World | Partial conquest and faster empire formation | Empires take about a thousand years to form in the model | 3 | Later | Not started |
