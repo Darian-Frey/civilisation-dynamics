@@ -56,3 +56,16 @@ def test_bug003_no_deficit_once_unpayable():
                  pay_floor=0.05, T=500, burn=0, sample=1.0)
     r = simulate(cfg, seed=11, debug=True)            # debug asserts the condition after every event
     assert min(x[3] for x in r.series) < 0.06         # the stock did reach the threshold
+
+
+def test_bug004_floor_free_population():
+    """BUG-004 fix (C-033, D-026): without floors, a society past the stability line ends with stock, population and
+    institutions all at exactly zero; inside the line the population settles at its equilibrium."""
+    bust = simulate(Config(k=1, natural=120, budget=1.2, population=dict(r=0.02, g=0.1, d=0.08, floors=False),
+                           T=800, burn=0, sample=5.0), seed=4, debug=True)
+    end = bust.series[-1]
+    assert end[3] == 0.0 and end[4] == 0.0 and end[1] == 0
+    steady = simulate(Config(k=1, natural=120, budget=1.2, population=dict(r=0.05, g=0.1, d=0.03, floors=False),
+                             T=800, burn=0, sample=5.0), seed=4)
+    late = [x[4] for x in steady.series if x[0] > 400]
+    assert all(abs(p/0.7 - 1) < 0.01 for p in late)

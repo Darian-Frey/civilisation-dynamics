@@ -164,7 +164,8 @@ class Config:
                                 # rate per institution (BUG-003 fix, C-030); 0 keeps lag.py's free deficit
     pay_floor: float = None     # with lag: once the stock is below this, the deficit cannot be paid and the society
                                 # sheds to its budget at once (BUG-003 fix, C-031); None keeps lag.py's rule
-    population: dict = None     # dict(r=, g=, d=, gamma=0.0, floors=True): Definition 19 (pop.py; floors are BUG-004)
+    population: dict = None     # dict(r=, g=, d=, gamma=0.0, floors=True): Definition 19. floors=True is pop.py with its
+                                # floors (BUG-004); floors=False integrates the equations as they stand (C-033)
     harvest: tuple = None       # (mean interval, share of stock lost) for random harvest failures
     T: float = 6000.0
     burn: float = 500.0
@@ -221,8 +222,11 @@ def simulate(cfg, seed, debug=False):
             if fl:
                 cap = max(0.02, cap); gr = max(-5*r_, r_*(1 - p/cap))
                 p = max(1e-4, p + gr*p*dt); rho = min(1.0, max(0.01, rho + (g_*rho*(1 - rho) - d_*p)*dt))
-            else:
-                p = max(0.0, p + r_*p*(1 - p/max(cap, 1e-12))*dt); rho = min(1.0, max(0.0, rho + (g_*rho*(1 - rho) - d_*p)*dt))
+            else:                                    # BUG-004 fix (C-033): no floors and no cap on decline
+                # population: the exact logistic step over dt with the capacity held fixed, stable at any dt
+                p = cap*p/(p + (cap - p)*math.exp(-r_*dt)) if cap > 0.0 and p > 0.0 else 0.0
+                # stock: Euler step, stopped at zero (it cannot be negative, and logistic regrowth from zero gives zero)
+                rho = min(1.0, max(0.0, rho + (g_*rho*(1 - rho) - d_*p)*dt))
         elif res and res.get("static") is None:
             draw = rho if res.get("draw", "prop") == "prop" else 1.0
             unfunded = max(0.0, len(S) - bud) if cfg.deficit else 0.0

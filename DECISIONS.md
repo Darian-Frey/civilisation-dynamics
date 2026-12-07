@@ -492,3 +492,22 @@ Entries D-001 to D-009 were made during the sessions of 2026-11-30 and 2026-12-0
 - Scripts using numpy or scipy stay on CPython.
 
 **Reversal conditions.** Revisit (option B) if exact agreement across interpreters becomes necessary, or when a compiled engine is built (IMP-005).
+
+### D-026 BUG-004 fixed in the engine by integrating the population equations without floors; C-033 supported
+**Decided:** 2026-12-07
+**Recorded:** 2026-12-07
+**Status:** Accepted
+**Authors:** Shane Hartley, Claude
+**Related:** BUG-004, C-020, C-021, C-033, D-022, AV-011
+
+**Context.** BUG-004: `pop.py` holds population, stock and capacity above floors and caps the rate of decline, so a collapsed society survives at 10% to 20% of its size. The engine's floor-free mode now uses an exact logistic step for the population and stops the stock only at zero. C-033 recorded what that should do, approved before the run on seeds 1 to 10 (`results/popfix.txt`).
+
+**Decision.**
+- C-033 is Supported: no condition fired.
+- BUG-004 is fixed in the engine (`population=dict(..., floors=False)`), checked by `tests/test_engine.py::test_bug004_floor_free_population`, which fails with the floors on. `pop.py` and its stored results are unchanged (invariant 5). The engine keeps the floors on by default so that it agrees with `pop.py` (D-022); new population runs should set `floors=False`.
+
+**Consequences.**
+- Past the stability line the society disappears for good, with institutions included, as Proposition 7 and the floor-free integration of the bare equations said (C-020).
+- Inside the line the floors made no difference; for harvest failures with k = 3 they may have inflated the collapse rate slightly (within the tolerance).
+
+**Reversal conditions.** Reopen BUG-004 if a floor-free run leaves anything alive past the line, or departs from the equilibrium inside it.

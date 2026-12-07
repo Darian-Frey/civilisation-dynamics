@@ -21,11 +21,11 @@ A mathematical model of the rise and fall of societies: a growing dependency gra
 
 **Broken or superseded**
 - `src/lag.py`: lag rule lets the society sit over budget (BUG-003, fixed in the engine with `deficit` and `pay_floor`, D-024; `lag.py` kept as it was).
-- `src/pop.py`: floors pin the collapsed state (BUG-004, open).
+- `src/pop.py`: floors pin the collapsed state (BUG-004, fixed in the engine with `floors=False`, D-026; `pop.py` kept as it was).
 - `src/cycles2.py`, `src/cycles3.py`, technology part of `src/res2.py`: superseded, kept on purpose (BUG-001, BUG-002).
 
 **Does not exist**
-- A fix for BUG-004 (the engine keeps the floors as an option, D-022); the study's exact subsets (RM-D1).
+- The study's exact subsets (RM-D1).
 
 ## Active task / next milestone
 
@@ -35,7 +35,7 @@ A mathematical model of the rise and fall of societies: a growing dependency gra
 2. IMP-002 — done 2026-12-01: era table and Proposition 5 fit reproduced; cause shapes reconstructed (1.53 and 0.95 against 1.57 and 0.91, keyword lists lost). See IMPROVEMENTS.md.
 3. F-012 / RM-H2 — done 2026-12-01 (D-021): C-016 and C-018 refuted, C-007, C-008, C-015, C-021 supported, C-029 supported on seeds 11 to 30.
 4. F-014 / IMP-004 — done 2026-12-01: `tests/`, 24 tests, tolerances from the falsification conditions (TESTING.md). Invariant 7 is not yet tested (needs F-013).
-5. F-013 / IMP-001 — done 2026-12-01 (D-022): `src/engine.py`; use it for new single-society work. BUG-003 fixed 2026-12-07 (D-024): use `deficit` and `pay_floor` in any lagged run. Remaining in Phase 1: BUG-004, RM-D1. C-032 (k = 1 poverty trap, k = 3 resists) supported on seeds 21 to 30.
+5. F-013 / IMP-001 — done 2026-12-01 (D-022): `src/engine.py`; use it for new single-society work. BUG-003 fixed 2026-12-07 (D-024): use `deficit` and `pay_floor` in any lagged run. BUG-004 fixed 2026-12-07 (D-026): use `floors=False` in new population runs. Remaining in Phase 1: RM-D1. C-032 (k = 1 poverty trap, k = 3 resists) supported on seeds 21 to 30.
 
 In parallel, on the research side, **RM-M4 (irreversible losses)** is in progress with no prediction pending: C-026 supported, C-025 and C-027 refuted (D-019, D-020). Any further RM-M4 claim needs a prediction recorded first; patterns seen in a few seeds need fresh seeds to test them (D-020).
 

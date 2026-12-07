@@ -40,10 +40,12 @@ Entries BUG-001 to BUG-004 were found during the sessions of 2026-11-30 and 2026
 **Fix (2026-12-07, D-024).** In `src/engine.py`, set `deficit` (the deficit draws the resource down) and `pay_floor` (below that stock the deficit cannot be paid and the society sheds at once). Verified after every event in debug mode and by `tests/test_engine.py::test_bug003_no_deficit_once_unpayable`, which fails without the fix. `pay_floor` is off by default so that the engine still agrees with `lag.py`; set it, with `deficit`, in any new lagged run. Tested in C-031 (refuted on its own predictions, not on the fix).
 
 ### BUG-004: Floors in the population integration pin the collapsed state
-**Status:** open
+**Status:** fixed (2026-12-07, in the engine; `pop.py` kept unchanged)
 **Found:** 2026-12-01, population session
 **Location:** [src/pop.py](src/pop.py) lines 28–31: capacity floor 0.02, stock floor 0.01, population floor 1e-4, decline capped at 5r
 **Severity:** low (conclusion checked independently; numbers in the collapsed state are not meaningful)
 **Description.** The capacity floor is higher than the stock floor, so after a collapse the stock is held at its floor by the surviving population and cannot recover in the script even where the equations would allow it. The script therefore cannot by itself show whether the collapse is permanent.
 **Reproduction.** `python3 src/pop.py A`; in the boom-and-bust regimes the stock sits at 0.01 after the crash.
 **Notes.** Permanence was confirmed with a floor-free integration of the two equations run inline, which is not saved (IMP-002). The fix is to remove the floors and integrate with a proper ODE step. See AV-011, C-020. The engine keeps the floors as the default (`population=dict(..., floors=True)`) so that it agrees with `pop.py`; `floors=False` gives the floor-free equations with an Euler step (D-022).
+
+**Fix (2026-12-07, D-026).** In `src/engine.py`, `population=dict(..., floors=False)` integrates the equations as they stand: an exact logistic step for the population over each waiting time, the stock stopped only at zero. Checked by `tests/test_engine.py::test_bug004_floor_free_population`, which fails with the floors on. Tested in C-033 (supported). The floors stay the default so that the engine agrees with `pop.py`; set `floors=False` in new population runs.

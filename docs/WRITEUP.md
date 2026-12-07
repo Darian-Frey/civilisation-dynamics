@@ -787,7 +787,7 @@ The condition fails when the draw is heavy and the population responds slowly. T
 | 0.01 | 0.09 | No | 3.53 | Resource destroyed |
 
 - *Overshoot is real and can be survived.* In the second row the population rises 39% above what the land can sustain, falls back and settles.
-- *Past the stability line it is fatal.* In the last three rows the stock is driven to zero and never recovers, and the population follows it down. With institutions added, the society survived only at 10% to 20% of its potential size, held there by floors built into the simulation.
+- *Past the stability line it is fatal.* In the last three rows the stock is driven to zero and never recovers, and the population follows it down. With institutions added, the original simulation kept the society at 10% to 20% of its potential size, but only because of floors built into it (BUG-004). Integrated without floors, the stock, the population and every institution reach zero and stay there, in every one of 10 seeds for both k (C-033).
 - *This is the nearest thing to a great filter in the model.* The collapse is permanent because logistic regrowth starts from what is left, and from nothing it gives nothing. A resource with a refuge that could reseed it would recover.
 
 **Harvest failures.** In the first, steady regime, the stock loses a fixed share at random, on average every 200 time units, for 9,000 time units. Entries are major collapses, with the mean loss per crisis in brackets.

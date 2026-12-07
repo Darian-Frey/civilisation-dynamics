@@ -4,7 +4,7 @@ Describes the code as it is on 2026-12-01. Reasons are in [DECISIONS.md](DECISIO
 
 ## Overview
 
-`src/engine.py` is the single-society engine for new work (F-013, D-022): one graph with an invariant check and one event loop with options for every script family below. `src/` also holds 41 standalone Python scripts, most written during exploration. Each defines a `run(...)` function and a small `__main__` block that prints results. Scripts were copied and extended as the model grew, so the same event loop appears in several of them with small differences (IMP-001, AV-012).
+`src/engine.py` is the single-society engine for new work (F-013, D-022): one graph with an invariant check and one event loop with options for every script family below. `src/` also holds 42 standalone Python scripts, most written during exploration. Each defines a `run(...)` function and a small `__main__` block that prints results. Scripts were copied and extended as the model grew, so the same event loop appears in several of them with small differences (IMP-001, AV-012).
 
 ```
               write-up (docs/WRITEUP.md)
@@ -72,6 +72,7 @@ Describes the code as it is on 2026-12-01. Reasons are in [DECISIONS.md](DECISIO
 | `engine_check.py` | The engine against each old script family over 10 seeds | | `engine_check.py [--seeds N] [--only NAME]`; prints a progress bar |
 | `lagfix.py` | C-030: lagged shedding with the deficit drawn from the resource, using the engine | | `lagfix.py [--out FILE]`; progress on stderr |
 | `lagfix2.py` | C-031: lag with the deficit paid from the resource and instant shedding below a stock of 0.05 | | `lagfix2.py [--out FILE]`; progress on stderr |
+| `popfix.py` | C-033: the population equations without floors, using the engine | | `popfix.py [--out FILE]`; progress on stderr |
 | `multiseed.py` | F-012: every simulation claim over 10 seeds against its falsification conditions | | `multiseed.py SECTION ...` (core, structure, shock, cycles, deplete, tech, culture, harvest, world; c029 uses seeds 11 to 30); loads functions from the older scripts without running them |
 | `irrev_tech.py` | `res3.py` technology with a finite pool of kinds lost for good on failure | Not yet in the write-up (C-025) | `irrev_tech.py [--K ...] [--seeds ...] [--T ...] [--out FILE]`; `--check` reproduces `results/e3b.txt`; `--c027` runs C-027 |
 | `irrev_res.py` | `res.py` resource with no regrowth, depletion from a settled society | Not yet in the write-up (C-026) | `irrev_res.py [--k ...] [--seeds ...] [--out FILE]` |
@@ -109,6 +110,7 @@ On 2026-12-01 every file except the `ser*` and world-model files was regenerated
 | `engine_check.txt` | Engine against the old scripts, 10 seeds per setting | `engine_check.py` (about 6 minutes) |
 | `lagfix.txt`, `lagfix.json` | C-030 over 10 seeds, with the deficit sensitivity check | `lagfix.py --out ../results/lagfix.txt` (about 10 minutes) |
 | `lagfix2.txt`, `lagfix2.json` | C-031 over seeds 11 to 20 | `lagfix2.py --out ../results/lagfix2.txt` (about 6 minutes) |
+| `popfix.txt`, `popfix.json` | C-033 over seeds 1 to 10 | `popfix.py --out ../results/popfix.txt` (about 3 minutes) |
 | `c032.txt`, `c032.json` | C-032 over seeds 21 to 30 | `lagfix2.py --c032 --out ../results/c032.txt` (about 2 minutes) |
 | `engine_check_lag30.txt` | Lagged-shedding setting over 30 seeds (follow-up of a narrow difference at 10, D-022) | `engine_check.py --only lag --seeds 30 --out engine_check_lag30.txt` |
 | `multiseed_<section>.txt`, `.json` | F-012, one pair per section | `../.venv/bin/python multiseed.py cycles structure harvest tech deplete shock culture core world` (about 12 minutes on 15 processes) |

@@ -309,6 +309,32 @@ Data: Scheffer et al. (2023), *PNAS* 120(48), supplementary files sd01 (Seshat) 
 
 **Reversal conditions.** Refuted if any condition fires. The trap depends on arrivals continuing at a fixed rate whatever the budget; tying arrivals to the budget or population (RM-M14, Definition 19) could remove it, and would need its own claim.
 
+### C-033 Without the floors of pop.py, a society past the stability line disappears for good; inside it, nothing changes
+**Status:** Supported
+**Domain:** Simulation
+**Authors:** Shane Hartley (reviewed and approved 2026-12-07), Claude (drafted)
+**Related:** C-020, C-021, BUG-004, D-022, D-026, F-007, F-013, AV-011
+
+**Origin.** BUG-004: `pop.py` holds the population, stock and capacity above floors and caps the rate of decline, so after a collapse the stock sits at 0.01 and the society survives at 10% to 20% of its natural size, which the equations do not allow. The engine's floor-free mode (`population=dict(..., floors=False)`) now integrates the equations as they stand: an exact logistic step for the population, the stock stopped only at zero. This claim states what the fix should change and what it should not. One smoke run on seed 99, not used below, showed the expected behaviour in a steady and a boom-and-bust regime.
+
+**Setting.** `src/engine.py`, Definition 19 with institutions: natural size 600, budget 1.2 times natural size at equilibrium, g = 0.10, γ = 0, harsh rule, 9,000 time units, burn-in 1,000. The four regimes of `pop.py A`: steady (r = 0.05, d = 0.03), damped (0.05, 0.06), boom and bust (0.02, 0.08) and strong boom and bust (0.01, 0.09); k = 1 and 3. Harvest failures as C-021: steady regime, a loss of 50% of the stock on average every 200 time units, k = 1 and 3, with and without floors. Seeds 1 to 10.
+
+**Statement.**
+1. *Inside the stability line nothing changes.* In the steady and damped regimes the population settles at its equilibrium, and there are no major collapses, as with the floors.
+2. *Past the line the collapse is total and permanent.* In both boom-and-bust regimes the stock reaches zero and stays there, and the population and the society fall to zero and stay there. With the floors the society survives at 10% to 20%.
+3. *The floors barely affect harvest failures.* In the steady regime with harvest failures, the rate of major collapse is the same with and without floors, for each k.
+
+**Falsification conditions.** Over seeds 1 to 10:
+(a) Steady or damped regime, either k: any seed in which the mean of p / p_eq over t > 1,000 differs from 1 by more than 0.02, or any major collapse after the burn-in.
+(b) Either boom-and-bust regime, either k: any seed that ends (t = 9,000) with the stock above zero, the population above zero, or any institution alive.
+(c) Harvest failures: for k = 1 or k = 3, the mean rate of major collapse without floors differs from that with floors by more than the spread between seeds (the larger of the two standard deviations).
+
+**Measures.** From the series sampled every 2 time units: p / p_eq averaged over t > 1,000; the final sample (t close to 9,000) for (b); major collapses after the burn-in, per 1,000 time units. Script: `src/popfix.py`.
+
+**Current evidence.** `src/popfix.py`, seeds 1 to 10, CPython (`results/popfix.txt` and `.json`). No condition fired. (a) In the steady and damped regimes p / p_eq averaged 1.0000 in every seed for both k, with no major collapse. (b) In both boom-and-bust regimes every seed, for both k, ended with stock, population and institutions at exactly zero; the collapse came before the burn-in. (c) With harvest failures, k = 1 had 0.150 major collapses per 1,000 time units with and without floors; k = 3 had 1.100 with floors and 0.838 without, a difference of 0.263 within the spread of 0.327 (about two standard errors, so the floors may inflate collapses there slightly). Without floors k = 3 still collapses about 5.6 times as often as k = 1 (C-021).
+
+**Reversal conditions.** Refuted if any condition fires. If (a) and (c) hold and (b) fires only because a remnant survives, record how; BUG-004 is fixed if the floor-free mode follows the equations, which (b) tests.
+
 ### Population
 
 ### C-020 Past a stability line the population destroys its resource for good (Proposition 7)
@@ -321,7 +347,7 @@ Data: Scheffer et al. (2023), *PNAS* 120(48), supplementary files sd01 (Seshat) 
 
 **Falsification conditions.** (a) An error in the linear stability calculation. (b) Numerical integration without floors showing recovery of the resource beyond the line.
 
-**Current evidence.** Proof in the write-up. `src/pop.py` agrees but uses floors that distort the collapsed state (BUG-004); permanence is confirmed by `src/popfree.py` (`results/hist_popfree.txt`), which integrates the equations with no floors: the three cases beyond the line exhaust the resource in finite time, and the peaks match the write-up (1.03, 1.39, 1.36, 2.10, 3.53) for any starting population tried.
+**Current evidence.** Proof in the write-up. `src/pop.py` agrees but uses floors that distort the collapsed state (BUG-004); with institutions included and no floors, the society past the line ends at exactly zero in every seed (C-033); permanence of the bare equations is confirmed by `src/popfree.py` (`results/hist_popfree.txt`), which integrates the equations with no floors: the three cases beyond the line exhaust the resource in finite time, and the peaks match the write-up (1.03, 1.39, 1.36, 2.10, 3.53) for any starting population tried.
 
 **Reversal conditions.** Refuted if either condition fires.
 

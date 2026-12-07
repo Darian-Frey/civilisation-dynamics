@@ -1,0 +1,16 @@
+C-033. Population without floors (engine.py, CPython 3.12.3). Seeds 1-10.
+steady                 k=1: p/p_eq over t>1000 mean 1.0000 (range 1.0000-1.0000); majors per seed [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; end: stock max 0.7, population max 0.7, institutions max 634
+steady                 k=3: p/p_eq over t>1000 mean 1.0000 (range 1.0000-1.0000); majors per seed [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; end: stock max 0.7, population max 0.7, institutions max 648
+damped                 k=1: p/p_eq over t>1000 mean 1.0000 (range 1.0000-1.0000); majors per seed [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; end: stock max 0.4, population max 0.4, institutions max 649
+damped                 k=3: p/p_eq over t>1000 mean 1.0000 (range 1.0000-1.0000); majors per seed [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; end: stock max 0.4, population max 0.4, institutions max 614
+boom and bust          k=1: p/p_eq over t>1000 mean 0.0000 (range 0.0000-0.0000); majors per seed [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; end: stock max 0, population max 0, institutions max 0
+boom and bust          k=3: p/p_eq over t>1000 mean 0.0000 (range 0.0000-0.0000); majors per seed [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; end: stock max 0, population max 0, institutions max 0
+strong boom and bust   k=1: p/p_eq over t>1000 mean 0.0000 (range 0.0000-0.0000); majors per seed [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; end: stock max 0, population max 0, institutions max 0
+strong boom and bust   k=3: p/p_eq over t>1000 mean 0.0000 (range 0.0000-0.0000); majors per seed [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; end: stock max 0, population max 0, institutions max 0
+
+Harvest failures (steady regime, 50% of the stock lost every 200 time units on average), majors per 1,000 time units:
+   k=1: with floors 0.150 (sd 0.129), without 0.150 (sd 0.099); difference +0.000, spread 0.129
+   k=3: with floors 1.100 (sd 0.327), without 0.838 (sd 0.270); difference -0.263, spread 0.327
+
+Conditions: (a) steady/damped: |p/p_eq - 1| > 0.02 or any major collapse; (b) boom and bust: anything left at the end; (c) harvest: |difference| > spread
+No condition fired.
