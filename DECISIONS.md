@@ -469,3 +469,26 @@ Entries D-001 to D-009 were made during the sessions of 2026-11-30 and 2026-12-0
 - The trap rests on the fixed arrival rate, which is a modelling choice (RM-M14).
 
 **Reversal conditions.** Reopen BUG-003 if a debug run or the test finds a society over budget with the stock below pay_floor.
+
+### D-025 PyPy for new pure-Python runs; CPython stays the reference for stored results
+**Decided:** 2026-12-07
+**Recorded:** 2026-12-07
+**Status:** Accepted
+**Authors:** Shane Hartley, Claude
+**Related:** F-011, IMP-005, TESTING.md, BUILD.md
+
+**Context.** Full reproduction takes about 26 minutes and the multi-seed reruns about 12. Profiling showed no single hot spot: the time is interpreter overhead. A trial on 2026-12-07 ran `cycles.py 1 300 6000` in 9.4 seconds under PyPy 7.3.15 against 63 under CPython 3.12 (about 6.7 times faster), and the engine about twice as fast. The random-number functions give identical sequences in both, but CPython and PyPy iterate sets in different orders; the scripts and the engine remove failed institutions by iterating a set, so the same seed follows a different path. The PyPy output of `cycles.py` differs from `results/c1.txt`.
+
+**Options.**
+- **A. PyPy for new runs; CPython remains the reference for every stored result.** Chosen by the author.
+- **B. Also make the engine independent of the interpreter** (iterate removed institutions in sorted order), which changes the engine's path and requires regenerating the engine-based stored results and rechecking C-030 to C-032.
+- **C. No PyPy.**
+
+**Decision.** Option A. `reproduce.py`, `multiseed.py` and every stored output stay on CPython (`.venv`). New pure-Python runs (the engine and the stdlib-only scripts) may use PyPy from the `pypy` conda environment, and a new results file records its interpreter (`engine.interpreter()`). New code must also run on Python 3.9, PyPy's version. The test suite runs in parallel (`pytest-xdist`, about 8 seconds instead of 23).
+
+**Consequences.**
+- New large runs are several times faster; stored results keep their exact reproducibility.
+- A result produced under PyPy is reproducible exactly only under PyPy; under CPython it agrees statistically.
+- Scripts using numpy or scipy stay on CPython.
+
+**Reversal conditions.** Revisit (option B) if exact agreement across interpreters becomes necessary, or when a compiled engine is built (IMP-005).

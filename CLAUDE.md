@@ -58,7 +58,7 @@ python3 lockin.py            # lock-in threshold
 python3 core.py 2000 1000    # N/nu -> k*e, leaf fraction -> 1/(k*e)
 ```
 
-Tests: `.venv/bin/python -m pytest` from the repository root (about 15 seconds; TESTING.md). Claim-level reruns: `src/multiseed.py`. Data files and all other commands: BUILD.md.
+Tests: `.venv/bin/python -m pytest` from the repository root (about 8 seconds on all cores; TESTING.md). Claim-level reruns: `src/multiseed.py`. Data files and all other commands: BUILD.md.
 
 ## Conventions
 
@@ -68,6 +68,7 @@ Tests: `.venv/bin/python -m pytest` from the repository root (about 15 seconds; 
 - New work on the model: add or update the claim first, then the script, then the write-up, then ROADMAP.md and CHANGELOG.md.
 - `docs/WRITEUP.md` is the write-up of record and is edited directly; `ROADMAP.md` is the only roadmap (D-018). The Claude document is an archive: do not edit it or sync to it.
 - Python: standard library where possible; fixed seeds; one `run(...)` function per script.
+- New pure-Python runs may use PyPy (`~/miniconda3/envs/pypy/bin/pypy3`), several times faster; stored results and `reproduce.py` stay on CPython, and new results record their interpreter with `engine.interpreter()`. New code must run on Python 3.9 too (D-025).
 - Commit messages: imperative summary line, with the IDs touched (for example `Add era analysis script (IMP-002, C-013)`).
 
 ## Known pitfalls

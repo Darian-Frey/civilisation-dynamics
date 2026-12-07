@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No version has be
 ## [Unreleased]
 
 ### Added
+- 2026-12-07 — `pytest-xdist` (suite in about 8 seconds instead of 23); PyPy for new pure-Python runs, with `engine.interpreter()` to record which interpreter produced a result (D-025).
 - 2026-12-07 — Engine option `pay_floor`; `src/lagfix2.py` and `results/lagfix2.*` for C-031; a test of the BUG-003 fix; C-032 proposed.
 - 2026-12-06 — Roadmap avenue RM-M15, compounding technology.
 - 2026-12-01 — Engine option `deficit`; `src/lagfix.py` and `results/lagfix.*` for C-030 (BUG-003 fix attempt).

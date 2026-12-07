@@ -96,11 +96,25 @@ To rerun every stored result and compare it with the file in `results/` (about 2
 .venv/bin/python reproduce.py          # --list for the manifest, --only TEXT for a subset
 ```
 
+## Faster runs with PyPy
+
+New runs of pure-Python code (the engine and the scripts that use only the standard library) may use PyPy, which is several times faster (D-025):
+
+```bash
+~/miniconda3/bin/conda create -n pypy -c conda-forge pypy      # once
+~/miniconda3/envs/pypy/bin/pypy3 src/lagfix2.py --c032         # for example
+```
+
+- Stored results and `reproduce.py` stay on the project's CPython (`.venv`): PyPy iterates sets in a different order, so the same seed follows a different, statistically equivalent, path.
+- A new results file records its interpreter (`engine.interpreter()`).
+- New code must run on Python 3.9 (PyPy 7.3.15) as well as 3.12.
+- Scripts using numpy or scipy stay on CPython.
+
 ## Tests
 
 ```bash
 .venv/bin/pip install -r requirements-dev.txt
-.venv/bin/python -m pytest          # about 15 seconds
+.venv/bin/python -m pytest          # about 8 seconds, on all cores (pytest-xdist)
 ```
 
 See [TESTING.md](TESTING.md) for what is covered and the multi-seed reruns.

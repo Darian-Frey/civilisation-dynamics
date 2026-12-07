@@ -60,7 +60,7 @@ Effort vocabulary: trivial | small | medium | large.
 **Description.** Pure Python limits runs to a few thousand institutions and makes multi-seed runs slow. The interactive map (RM-T1) will need many societies at once.
 **Proposal.** Port the engine to C++ or Rust with Python bindings, or vectorise with numpy where the structure allows.
 **Trade-offs.** A second implementation to keep in agreement with the first. Dynamic graph updates do not vectorise well, so the numpy route may gain little. Premature while the model is still changing every session.
-**Notes.** Depends on IMP-001.
+**Notes.** Depends on IMP-001. Partly met on 2026-12-07 by running new pure-Python work under PyPy, about 2 to 7 times faster (D-025).
 
 ### IMP-006: Rebuild the two charts lost in the export of the write-up
 **Status:** suggested

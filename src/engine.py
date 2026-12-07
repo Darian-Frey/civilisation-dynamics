@@ -31,6 +31,16 @@ from dataclasses import dataclass, field
 INF = 10**9
 
 
+def interpreter():
+    """The Python running this process, e.g. 'CPython 3.12.3' or 'PyPy 3.9.18 (PyPy 7.3.15)'. New results files record
+    it (D-025): CPython and PyPy iterate sets in different orders, so the same seed gives a different, statistically
+    equivalent, run."""
+    import platform, sys
+    s = f"{platform.python_implementation()} {platform.python_version()}"
+    if hasattr(sys, "pypy_version_info"): s += f" (PyPy {'.'.join(map(str, sys.pypy_version_info[:3]))})"
+    return s
+
+
 class Society:
     """Dependency graph under constrained retirement and failure rule m (Definitions 4, 8, 10, 13)."""
 

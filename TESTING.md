@@ -4,7 +4,7 @@ How the project's code and claims are checked. There are four levels:
 
 | Level | What it checks | Command | Time |
 |---|---|---|---|
-| Test suite (`tests/`) | The proved results against simulation and exact formulas, the engine's invariants, and exact regeneration of stored results | `.venv/bin/python -m pytest` | about 25 seconds |
+| Test suite (`tests/`) | The proved results against simulation and exact formulas, the engine's invariants, and exact regeneration of stored results | `.venv/bin/python -m pytest` | about 8 seconds on all cores (`pytest-xdist`, set in `pytest.ini`) |
 | Reproduction (`reproduce.py`) | Every stored output regenerated and compared byte for byte (F-011) | `.venv/bin/python reproduce.py` | about 26 minutes |
 | Engine agreement (`src/engine_check.py`) | The engine against each old script family over 10 seeds (F-013) | `cd src && ../.venv/bin/python engine_check.py` | about 6 minutes |
 | Multi-seed reruns (`src/multiseed.py`) | Every simulation claim against its own falsification conditions over 10 seeds (F-012) | `cd src && ../.venv/bin/python multiseed.py core structure shock cycles deplete tech culture harvest world c029` | about 12 minutes on 15 processes |
@@ -54,4 +54,4 @@ All random draws use fixed seeds, so a failure is reproducible.
 
 ## Adding a test
 
-Take the tolerance from the claim's falsification condition where there is one, and say so in the docstring. Use a fixed seed. Keep each test under about five seconds; anything longer belongs in `multiseed.py`.
+Take the tolerance from the claim's falsification condition where there is one, and say so in the docstring. Use a fixed seed. Keep each test under about five seconds; anything longer belongs in `multiseed.py`. Tests run in parallel, so they must not depend on one another or write shared files. The suite and every stored result run on CPython (D-025).
