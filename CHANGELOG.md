@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No version has be
 ## [Unreleased]
 
 ### Added
+- 2026-12-07 — `src/subsets_fp.py` and `results/subsets_fp.txt`: the study's subsets cannot be rebuilt from the published files (RM-D1 parked, D-027).
 - 2026-12-07 — `src/popfix.py` and `results/popfix.*` for C-033; a test of the BUG-004 fix.
 - 2026-12-07 — `pytest-xdist` (suite in about 8 seconds instead of 23); PyPy for new pure-Python runs, with `engine.interpreter()` to record which interpreter produced a result (D-025).
 - 2026-12-07 — Engine option `pay_floor`; `src/lagfix2.py` and `results/lagfix2.*` for C-031; a test of the BUG-003 fix; C-032 proposed.

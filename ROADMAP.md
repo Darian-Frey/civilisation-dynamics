@@ -4,7 +4,7 @@ Research-driven: phases are ordered by what must be true before the next piece o
 
 ## Current phase
 
-**Phase 1: Consolidation.** In progress: RM-H1, RM-H2 (F-012), IMP-002, F-011, F-013 and F-014 complete, BUG-003 and BUG-004 fixed; RM-D1 remains. Phase 0 closed on 2026-12-01.
+**Phase 1: Consolidation.** Complete (2026-12-07) apart from RM-D1, parked until the study's authors supply their subsets (D-027). RM-H1, RM-H2 (F-012), IMP-002, F-011, F-013 and F-014 done; BUG-003 and BUG-004 fixed. Phase 0 closed on 2026-12-01.
 
 ## Phases
 
@@ -96,7 +96,7 @@ Priority is Next, Soon or Later. Status uses the standard's vocabulary.
 | RM-W6 | World | The costs of war | Conquest is free in the model. War should drain the budget, destroy institutions and kill people on both sides | 3 | Soon | Not started |
 | RM-W7 | World | Forced migration | People displaced by collapse or conquest move to neighbours instead of vanishing, relieving pressure in one place and adding it in another | 3 | Later | Not started |
 | RM-W8 | World | Gradual settlement and institutional replacement | Settlers arrive over generations, bring their own institutions and dismantle the host's, shifting population, culture and direction with no battle. Tests whether the host society is transformed or collapses, by whether new foundations bear load before old ones go | 3 | Later | Not started |
-| RM-D1 | Data | Reproduce the study's exact subsets of 324 and 291 | Current subsets are 321 and 287 | 1 | Later | Not started |
+| RM-D1 | Data | Reproduce the study's exact subsets of 324 and 291 | Current subsets are 321 and 287. Shown on 2026-12-07 not to be rebuildable from the published files (D-027); waiting for the authors' lists | 1 | Later | Parked |
 | RM-D2 | Data | Why MOROS needs two founders and Seshat three | Tests the excuse that Seshat under-records short-lived polities | 2 | Soon | Not started |
 | RM-D3 | Data | Hand-code the causes of collapse | Replaces the keyword match behind the internal and external split | 2 | Soon | Not started |
 | RM-D4 | Data | Estimate the model's rates for real polities | Tests whether lifetimes sort by load factor | 2 | Later | Not started |
@@ -106,6 +106,7 @@ Priority is Next, Soon or Later. Status uses the standard's vocabulary.
 
 ## Recently completed
 
+- 2026-12-07 — RM-D1 investigated and parked: the published files cannot rebuild the study's subsets (D-027)
 - 2026-12-07 — BUG-004 fixed in the engine (D-026)
 - 2026-12-07 — BUG-003 fixed in the engine (D-024)
 - 2026-12-01 — F-013 Unified engine (D-022)

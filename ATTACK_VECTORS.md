@@ -34,7 +34,7 @@ Most detection here is not yet implemented. That is stated on each entry and is 
 ### AV-003 Subsets that differ from the published study
 **Severity:** Major
 **Description.** Our MOROS and Seshat subsets hold 321 and 287 cases; the study reports 324 and 291. Conclusions could rest on the missing or extra cases.
-**Detection.** Partly implemented: `src/rawfit.py` refits the study's own curve on our subsets and recovers c = 0.0064, h = 62 against the published 0.0065 and 67.3. Full detection is RM-D1.
+**Detection.** Partly implemented: `src/subsets.py` and `src/lifespans.py` refit the study's own curve on our subsets and recover c = 0.0064, h = 62 against the published 0.0065 and 67.3. `src/subsets_fp.py` shows the exact subsets cannot be rebuilt from the published files (D-027); full detection needs the authors' lists (RM-D1, parked).
 **Related decisions.** D-006.
 **Related claims.** C-012.
 

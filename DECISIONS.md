@@ -511,3 +511,26 @@ Entries D-001 to D-009 were made during the sessions of 2026-11-30 and 2026-12-0
 - Inside the line the floors made no difference; for harvest failures with k = 3 they may have inflated the collapse rate slightly (within the tolerance).
 
 **Reversal conditions.** Reopen BUG-004 if a floor-free run leaves anything alive past the line, or departs from the equilibrium inside it.
+
+### D-027 The study's exact subsets cannot be rebuilt from the published files; RM-D1 parked
+**Decided:** 2026-12-07
+**Recorded:** 2026-12-07
+**Status:** Accepted
+**Authors:** Shane Hartley, Claude
+**Related:** RM-D1, D-006, AV-003, C-012, F-009
+
+**Context.** Scheffer et al. (2023) analyse 324 MOROS states and 291 Seshat polities "originating in the period between 2000 BCE and 1800 CE"; the supplementary appendix calls the published spreadsheets "the selection of data used in this study". That rule gives 321 and 287 (D-006). The appendix also gives fingerprints of the study's subsets: the mean, standard deviation and skewness of log10 lifespan, and the exponential mean.
+
+**Finding** (`src/subsets_fp.py`, `results/subsets_fp.txt`).
+- No choice of formation column (best estimate, low, high, adulthood), lifespan column, exclusion or window convention matches the fingerprints; the stated rule with the Xu entries left out is the closest.
+- No way of adding 3 states to our 321 MOROS states matches, from the 256 other non-Xu rows (2.76 million combinations) or from the 154 Xu rows (0.60 million). No way of adding 4 polities to our 287 Seshat polities matches, from 93 quasi-polities and near-window rows (2.92 million).
+- All 154 entries from source "Xu" have political type "unknown" and are a separate batch of Zhou-era states, while the major Chinese dynasties come from other sources: most likely added after the study.
+- Our subsets are close: log10 mean 2.246 against 2.253 (MOROS) and 2.144 against 2.137 (Seshat); refitted saturating curves c = 0.0064, h = 62 against 0.0065, 67.3, and c = 0.0151, h = 148 against 0.0165, 161.4.
+
+**Decision.** The published files cannot reproduce the study's subsets, most likely because they were revised after the analysis (rows added and probably some values changed). RM-D1 is parked until the authors' own lists are available. D-006 stands: the nearest reproducible subsets remain in use, with the difference disclosed.
+
+**Consequences.**
+- C-012 condition (a), which needs the study's exact subsets, cannot be checked from the published files.
+- A request to the corresponding authors for their lists, or the file versions they analysed, was drafted for the author to send.
+
+**Reversal conditions.** Unpark RM-D1 if the authors provide their lists or earlier file versions.

@@ -4,7 +4,7 @@ Describes the code as it is on 2026-12-01. Reasons are in [DECISIONS.md](DECISIO
 
 ## Overview
 
-`src/engine.py` is the single-society engine for new work (F-013, D-022): one graph with an invariant check and one event loop with options for every script family below. `src/` also holds 42 standalone Python scripts, most written during exploration. Each defines a `run(...)` function and a small `__main__` block that prints results. Scripts were copied and extended as the model grew, so the same event loop appears in several of them with small differences (IMP-001, AV-012).
+`src/engine.py` is the single-society engine for new work (F-013, D-022): one graph with an invariant check and one event loop with options for every script family below. `src/` also holds 43 standalone Python scripts, most written during exploration. Each defines a `run(...)` function and a small `__main__` block that prints results. Scripts were copied and extended as the model grew, so the same event loop appears in several of them with small differences (IMP-001, AV-012).
 
 ```
               write-up (docs/WRITEUP.md)
@@ -65,6 +65,7 @@ Describes the code as it is on 2026-12-01. Reasons are in [DECISIONS.md](DECISIO
 | `eras.py` | Chinese states by era and the Western Zhou cohort | Two kinds of ending | No arguments |
 | `causes.py` | Risk and Weibull shape by recorded cause, reconstructed keyword lists | Two kinds of ending | No arguments |
 | `prop5.py` | Proposition 5 fit on three datasets | Two kinds of ending | No arguments |
+| `subsets_fp.py` | RM-D1: fingerprints of the study's subsets against every selection rule and every way of adding the missing cases | Comparison with historical data | No arguments; needs the data |
 | `subsets.py` | Search for the study's 324 and 291 cases; refit of the study's curve | Comparison with historical data | No arguments |
 | `lemma1.py` | Lemma 1 with 150,000 founders per value | Lock-in: proofs | `lemma1.py [N]`; imports `lockin` |
 | `popfree.py` | Population equations integrated without floors | Population | `popfree.py [p0]` |
@@ -107,6 +108,7 @@ On 2026-12-01 every file except the `ser*` and world-model files was regenerated
 | `irrev_tech.txt`, `irrev_tech.json` | C-025, 10 seeds, K = 20, 40, 80 and baseline | `irrev_tech.py --procs 8 --out ../results/irrev_tech.json` (text is stdout) |
 | `hist_lifespans.txt`, `hist_eras.txt`, `hist_causes.txt`, `hist_prop5.txt`, `hist_subsets.txt`, `hist_popfree.txt` | Historical analyses and the floor-free population integration (IMP-002) | `lifespans.py`, `eras.py`, `causes.py`, `prop5.py`, `subsets.py`, `popfree.py`, each with no arguments, stdout |
 | `lemma1.txt` | Lemma 1 large-sample check | `lemma1.py` |
+| `subsets_fp.txt` | RM-D1 fingerprint search (D-027) | `subsets_fp.py` (needs the data) |
 | `engine_check.txt` | Engine against the old scripts, 10 seeds per setting | `engine_check.py` (about 6 minutes) |
 | `lagfix.txt`, `lagfix.json` | C-030 over 10 seeds, with the deficit sensitivity check | `lagfix.py --out ../results/lagfix.txt` (about 10 minutes) |
 | `lagfix2.txt`, `lagfix2.json` | C-031 over seeds 11 to 20 | `lagfix2.py --out ../results/lagfix2.txt` (about 6 minutes) |

@@ -59,6 +59,7 @@ for w in "ABC":
     add("pop.py", w, f"pop_{w}.txt")
 add("worldrun.py", MOROS, "worldrun.txt", ["worldseries.json"], ["data"])
 add("worldfit.py", "", None, ["worldfit.json"], ["long", "multi"])
+add("subsets_fp.py", "", "subsets_fp.txt", flags=["data"])
 for s in ("lifespans", "eras", "causes", "prop5", "subsets", "popfree"):
     add(f"{s}.py", "", f"hist_{s}.txt", flags=["data"] if s != "popfree" else [])
 add("lemma1.py", "", "lemma1.txt", flags=["multi"])

@@ -1,0 +1,19 @@
+MOROS target (study)                         n  324  log mean 2.2530  sd 0.3930  skew -0.9846  exp mean 247.3
+MOROS ours (window, source Xu left out)      n  321  log mean 2.2457  sd 0.3912  skew -0.9598  exp mean 245.3
+Seshat target (study)                        n  291  log mean 2.1370  sd 0.2940  skew -0.6770  exp mean 168.4
+Seshat ours (window, quasi-polities left out) n  287  log mean 2.1441  sd 0.2964  skew -0.6569  exp mean 172.1
+
+MOROS entries from source Xu: 154, political types ['unknown']
+
+MOROS, every choice of formation column, lifespan column, exclusion and window bounds (closest 5 by n and mean):
+   formation / age / excl Xu / closed           n  321  log mean 2.2457  sd 0.3912  skew -0.9598  exp mean 245.3
+   formation / collapse-formation / excl Xu / closed n  321  log mean 2.2457  sd 0.3912  skew -0.9598  exp mean 245.3
+   State_Formation_low / age / excl Xu / closed n  320  log mean 2.2448  sd 0.3915  skew -0.9550  exp mean 245.0
+   State_Formation_low / collapse-formation / excl Xu / closed n  320  log mean 2.2448  sd 0.3915  skew -0.9550  exp mean 245.0
+   formation / age / excl Xu / open             n  319  log mean 2.2480  sd 0.3913  skew -0.9765  exp mean 246.3
+
+MOROS: adding 3 of the 256 other non-Xu rows to our 321: 2763520 combinations, 0 match
+MOROS: adding 3 of the 154 Xu rows to our 321: 596904 combinations, 0 match
+Seshat: adding 4 of 93 quasi-polities and near-window rows to our 287: 2919735 combinations, 0 match
+
+Conclusion: no rule or addition tried rebuilds either subset from the published files (D-027).
