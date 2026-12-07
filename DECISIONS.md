@@ -448,3 +448,23 @@ Entries D-001 to D-009 were made during the sessions of 2026-11-30 and 2026-12-0
 - C-019 stays refuted.
 
 **Reversal conditions.** None for this rule.
+
+### D-024 BUG-003 fixed by shedding at once when the deficit cannot be paid; C-031 refuted; C-032 proposed
+**Decided:** 2026-12-07
+**Recorded:** 2026-12-07
+**Status:** Accepted
+**Authors:** Shane Hartley, Claude
+**Related:** BUG-003, C-019, C-030, C-031, C-032, D-022, D-023
+
+**Context.** After D-023, the author chose to keep lagged shedding while the deficit can be paid from the resource and to shed at once when the stock is below 0.05 (engine option `pay_floor`). C-031 recorded what that should do and was approved before the run on seeds 11 to 20 (`results/lagfix2.txt`).
+
+**Decision.**
+- C-031 is Refuted: (a) and (c) fired. (a) fired on samples taken before a step's shedding; a diagnostic after each event found no over-budget step in about 220,000 with the stock below 0.05. (c) fired because the k = 1 society overshoots once and is then trapped, rather than cycling.
+- BUG-003 is fixed in the engine (`deficit` with `pay_floor`). The fix is checked after every event in debug mode and by `tests/test_engine.py::test_bug003_no_deficit_once_unpayable`, which fails without the fix. `lag.py` and its stored results are unchanged (invariant 5). The engine keeps `pay_floor` off by default so it still agrees with `lag.py` (D-022); lagged runs should set it from now on.
+- C-032 is proposed: overshoot and a lasting poverty trap for k = 1, resistance for k = 3, on seeds 21 to 30.
+
+**Consequences.**
+- Under this rule, a loosely connected society with a slow response to shortfall destroys its resource and stays poor, because problems keep arriving at the same rate however poor it is. An interdependent one sheds large blocks quickly and does not overshoot at moderate lags. This is the overshoot C-019 looked for, but only for k = 1, and it is not yet a result until C-032 is run.
+- The trap rests on the fixed arrival rate, which is a modelling choice (RM-M14).
+
+**Reversal conditions.** Reopen BUG-003 if a debug run or the test finds a society over budget with the stock below pay_floor.

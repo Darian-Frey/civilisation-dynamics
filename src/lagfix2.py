@@ -1,0 +1,84 @@
+"""C-031: lagged shedding while the deficit can be paid from the resource, instant shedding once it cannot (BUG-003).
+
+Runs the engine with lag = 1/sigma, deficit = 1 and pay_floor = 0.05 over seeds 11-20 (fresh: C-030 used 1-10) and
+tests the falsification conditions of C-031 as written before the run. Progress goes to stderr; the report to
+stdout and, with --out, to a file.
+
+Usage (from src/):  ../.venv/bin/python lagfix2.py [--procs P] [--out ../results/lagfix2.txt]
+"""
+import argparse, json, os, statistics, sys, time
+from multiprocessing import Pool
+from engine import Config, simulate
+
+SEEDS = list(range(11, 21)); LAGS = [None, 2, 20, 100, 500]; BURN = 500.0; N0 = 600.0
+
+
+def config(k, dg, lag):
+    return Config(k=k, natural=N0, budget=1.3, resource=dict(g=0.05, d=dg*0.05, draw="const"),
+                  lag=(1.0/lag if lag else None), deficit=1.0, pay_floor=0.05, T=8000.0, burn=BURN, sample=2.0)
+
+
+def job(a):
+    k, dg, lag, seed = a
+    r = simulate(config(k, dg, lag), seed)
+    s = r.series                                         # (t, N, budget, stock, population, technologies, store)
+    post = [x for x in s if x[0] > BURN]
+    bad = [x for x in s if x[3] < 0.05 and x[1] > 0.1*N0]
+    breach = sum(1 for p, q in zip(s[:-1], s[1:]) if p[3] < 0.05 and q[3] < 0.05 and p[1] > 0.1*N0 and q[1] > 0.1*N0)
+    cycles, armed = 0, True                              # a cycle: the stock falls below 0.05 after being above 0.5
+    for x in s:
+        if armed and x[3] < 0.05: cycles += 1; armed = False
+        elif not armed and x[3] > 0.5: armed = True
+    return a, dict(rho_min=min(x[3] for x in post), breach=breach, single=len(bad), cycles=cycles,
+                   below005=any(x[3] < 0.05 for x in s), below03=any(x[3] < 0.3 for x in post),
+                   size=statistics.mean(x[1]/N0 for x in post), majors=r.summary()["majors"])
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--procs", type=int, default=15); ap.add_argument("--out")
+    a = ap.parse_args()
+    jobs = [(k, dg, lag, s) for k in (1, 3) for dg in (0.2, 0.3) for lag in LAGS for s in SEEDS]
+    res = {}; start = time.time(); n = len(jobs)
+    with Pool(a.procs) as pool:
+        for i, (key, v) in enumerate(pool.imap_unordered(job, jobs), 1):
+            res[key] = v; el = time.time() - start
+            if i % 20 == 0 or i == n:
+                bar = "#"*int(30*i/n) + "-"*(30 - int(30*i/n))
+                print(f"[{bar}] {i}/{n}  {el/60:.1f} min elapsed, about {el/i*(n - i)/60:.1f} min left", file=sys.stderr, flush=True)
+    get = lambda k, dg, lag: [res[(k, dg, lag, s)] for s in SEEDS]
+    mean = lambda v: statistics.mean(v)
+    L = []; out = L.append; fired = {}
+    out("C-031. Lag with the deficit paid from the resource; instant shedding once the stock is below 0.05. Seeds 11-20.")
+    out("Columns: mean lowest stock; seeds with stock < 0.05; cycles per seed; seeds with stock < 0.3; breaches of (a); mean size; major collapses")
+    for k in (1, 3):
+        for dg in (0.2, 0.3):
+            out(f"\nk={k}, d/g={dg}")
+            base = mean([x["rho_min"] for x in get(k, dg, None)])
+            for lag in LAGS:
+                r = get(k, dg, lag)
+                n05 = sum(x["below005"] for x in r); n3 = sum(x["below03"] for x in r)
+                cyc = [x["cycles"] for x in r]; br = sum(x["breach"] for x in r)
+                out(f"   lag {str(lag):>4}: stock min {mean([x['rho_min'] for x in r]):.3f}; below 0.05 in {n05}/10; cycles {cyc}; "
+                    f"below 0.3 in {n3}/10; breaches {br}; size {mean([x['size'] for x in r]):.2f}; majors {mean([x['majors'] for x in r]):.1f}")
+                if br: fired.setdefault("a", []).append(f"k={k} d/g={dg} lag={lag}")
+                if lag == 2 and abs(mean([x["rho_min"] for x in r]) - base) > 0.05: fired.setdefault("b", []).append(f"k={k} d/g={dg}")
+                if k == 1 and dg == 0.3 and lag in (20, 100, 500):
+                    if n05 < 5 or sum(1 for x in r if x["below005"] and x["cycles"] >= 3) < n05/2:
+                        fired.setdefault("c", []).append(f"lag={lag}")
+                if k == 3 and dg == 0.3 and lag in (20, 100) and n3 > 2: fired.setdefault("d", []).append(f"lag={lag}")
+                if dg == 0.2 and any(x["rho_min"] < 0.5 for x in r): fired.setdefault("e", []).append(f"k={k} lag={lag}")
+    out("\nConditions (fire if):")
+    for c, txt in (("a", "two consecutive samples with stock < 0.05 and size > 0.1"), ("b", "lag 2 lowest stock differs from no lag by > 0.05"),
+                   ("c", "k=1, d/g 0.3, lag >= 20: < half the seeds below 0.05, or < half of those with 3+ cycles"),
+                   ("d", "k=3, d/g 0.3, lag 20 or 100: more than 2 seeds with stock < 0.3"), ("e", "d/g 0.2: any seed with stock < 0.5")):
+        out(f"   ({c}) {txt}: {'FIRES: ' + '; '.join(fired[c]) if c in fired else 'holds'}")
+    out(f"\n{'No condition fired.' if not fired else 'Fired: ' + ', '.join(sorted(fired))}")
+    print("\n".join(L)); print(f"({(time.time() - start)/60:.1f} minutes)", file=sys.stderr)
+    if a.out:
+        open(a.out, "w").write("\n".join(L) + "\n")
+        json.dump({"|".join(map(str, k)): v for k, v in res.items()}, open(os.path.splitext(a.out)[0] + ".json", "w"), indent=1)
+
+
+if __name__ == "__main__":
+    main()

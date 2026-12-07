@@ -47,3 +47,12 @@ def test_natural_size_k1():
     """Constrained retirement with k = 1 settles near N = e nu (C-004), here at a small size and a loose tolerance."""
     r = simulate(Config(k=1, natural=math.e*400, budget=10.0, T=400, burn=150), 2).summary()
     assert abs(r["size"] - 1) < 0.05
+
+
+def test_bug003_no_deficit_once_unpayable():
+    """BUG-003 fix (C-031, D-024): with lagged shedding, a deficit drawn from the resource and pay_floor, the society is
+    never over budget after any event while the stock is below pay_floor. The run must reach that state."""
+    cfg = Config(k=1, natural=120, budget=1.3, resource=dict(g=0.05, d=0.015, draw="const"), lag=0.05, deficit=1.0,
+                 pay_floor=0.05, T=500, burn=0, sample=1.0)
+    r = simulate(cfg, seed=11, debug=True)            # debug asserts the condition after every event
+    assert min(x[3] for x in r.series) < 0.06         # the stock did reach the threshold

@@ -17,7 +17,8 @@ Event rates in the loop:
   tick      1 when a population is modelled, so its equations advance even when little else happens (pop.py)
 Continuous variables (resource stock, stores, population) are advanced by an Euler step over each waiting time.
 Unless lag is set, after every event institutions fail at random, with their cascades, until N <= budget
-(Definition 12), and only once the store is empty (Definition 16).
+(Definition 12), and only once the store is empty (Definition 16). With lag and pay_floor, the same instant shedding
+applies whenever the stock is below pay_floor, since the deficit can no longer be paid (C-031).
 
 Usage:
   from engine import Config, simulate
@@ -151,6 +152,8 @@ class Config:
     lag: float = None           # shedding rate per institution over budget, instead of instant shedding
     deficit: float = 0.0        # over budget, each unfunded institution draws the resource at deficit x the normal
                                 # rate per institution (BUG-003 fix, C-030); 0 keeps lag.py's free deficit
+    pay_floor: float = None     # with lag: once the stock is below this, the deficit cannot be paid and the society
+                                # sheds to its budget at once (BUG-003 fix, C-031); None keeps lag.py's rule
     population: dict = None     # dict(r=, g=, d=, gamma=0.0, floors=True): Definition 19 (pop.py; floors are BUG-004)
     harvest: tuple = None       # (mean interval, share of stock lost) for random harvest failures
     T: float = 6000.0
@@ -237,12 +240,16 @@ def simulate(cfg, seed, debug=False):
             n0, t0 = len(S), len(S.tech); S.fail_random(rng)
             out.crises.append((t, 1 - len(S)/n0, t0 - len(S.tech)))
         # instant shedding (Definition 12), once the store is empty
-        if not cfg.lag and S.alive and len(S) > budget() and W <= 0.0:
+        unpayable = cfg.lag and cfg.pay_floor is not None and rho < cfg.pay_floor
+        if (not cfg.lag or unpayable) and S.alive and len(S) > budget() and W <= 0.0:
             n0, t0 = len(S), len(S.tech)
             while S.alive and len(S) > budget():
                 S.fail_random(rng)
             out.crises.append((t, 1 - len(S)/n0, t0 - len(S.tech)))
-        if debug: S.check()
+        if debug:
+            S.check()
+            if cfg.lag and cfg.pay_floor is not None and rho < cfg.pay_floor:     # BUG-003: no deficit once it cannot be paid
+                assert len(S) <= budget() or not S.alive, "over budget with the stock below pay_floor"
     T = acc["T"] or 1.0
     out.avg = dict(size=acc["N"]/T/N0, weak=acc["weak"]/max(acc["N"], 1e-9), tech=acc["tech"]/T, rho=acc["rho"]/T,
                    budget=acc["budget"]/T/N0)

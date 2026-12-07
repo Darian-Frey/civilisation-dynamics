@@ -286,6 +286,27 @@ Data: Scheffer et al. (2023), *PNAS* 120(48), supplementary files sd01 (Seshat) 
 
 **Reversal conditions.** Refuted if the condition fires.
 
+### C-032 Under a lag with an unpayable deficit shed at once, a loosely connected society overshoots once and is held in a poverty trap; an interdependent one resists
+**Status:** Proposed
+**Domain:** Simulation
+**Authors:** Claude (drafted 2026-12-07; awaiting review by Shane Hartley)
+**Related:** C-019, C-030, C-031, BUG-003, D-024
+
+**Origin.** Restates what C-030 (seeds 1 to 10) and C-031 (seeds 11 to 20) showed under the deficit rules, including the trap that C-031 did not predict, for a test on seeds not yet used. If it holds, it reopens C-019 for k = 1.
+
+**Setting.** As C-031 (`src/engine.py`, `deficit = 1`, `pay_floor = 0.05`, d/g = 0.3, constant draw, natural size 600, pristine budget 1.3, g = 0.05, harsh rule, 8,000 time units), with k = 1 and 3 and lags of 20, 100 and 500. Seeds 21 to 30.
+
+**Statement.**
+1. *Overshoot.* For k = 1 at every lag tested, the society runs its stock below 0.05.
+2. *Trap.* Having done so, it does not recover: the stock does not return above 0.5 for the rest of the run, and the society averages under 0.2 of its natural size over the last 2,000 time units.
+3. *Resistance.* For k = 3 at lags of 20 and 100, the stock does not fall below 0.3.
+
+**Falsification conditions.** Over seeds 21 to 30: (a) for k = 1 at any lag, fewer than 9 of 10 seeds bring the stock below 0.05; (b) any k = 1 seed that does so later has the stock above 0.5, or averages 0.2 or more of its natural size over the last 2,000 time units; (c) for k = 3 at lag 20 or 100, more than 1 of 10 seeds brings the stock below 0.3.
+
+**Current evidence.** None on seeds 21 to 30. On seeds 1 to 20: overshoot in 20 of 20 k = 1 seeds at each lag; the trap in all 10 seeds of C-031 (not measured in C-030, where there was no instant shedding); k = 3 never below 0.58 at lags 20 and 100.
+
+**Reversal conditions.** Refuted if any condition fires. The trap depends on arrivals continuing at a fixed rate whatever the budget; tying arrivals to the budget or population (RM-M14, Definition 19) could remove it, and would need its own claim.
+
 ### Population
 
 ### C-020 Past a stability line the population destroys its resource for good (Proposition 7)
@@ -341,7 +362,38 @@ Predictions for roadmap avenue RM-M4, each recorded before the run that tests it
 
 ## Withdrawn / refuted claims
 
-Predictions made before a run and contradicted by it. Recorded in D-015, D-019, D-020, D-021 and D-023.
+Predictions made before a run and contradicted by it. Recorded in D-015, D-019, D-020, D-021, D-023 and D-024.
+
+### C-031 If a lagged deficit is paid from the resource and shed at once when it cannot be paid, unsustainable use under long lags gives repeated overshoot and collapse
+**Status:** Refuted (2026-12-07)
+**Domain:** Simulation
+**Authors:** Shane Hartley (rule and threshold chosen; reviewed and approved 2026-12-07), Claude (drafted)
+**Related:** C-019, C-030, C-032, BUG-003, D-023, D-024, F-013
+
+**Origin.** C-030 showed that charging a lagged deficit to the resource does not remove BUG-003: once the stock is gone the cost stops (D-023). The author chose the next fix: the lag holds only while the deficit can be paid; once the stock is below 0.05 it cannot, and the society sheds to its budget at once. This claim states what that rule should do, and also tests on fresh seeds the unpredicted finding of C-030 that the society with k = 1 overshoots at a lag of 20.
+
+**Setting.** As C-030 (`src/engine.py`, natural size 600, pristine budget 1.3 natural size, g = 0.05, constant draw, harsh rule, 8,000 time units, burn-in 500, series sampled every 2 time units), with `deficit = 1` and `pay_floor = 0.05`. Draw d/g = 0.2 and 0.3; k = 1 and 3; lag none, 2, 20, 100 and 500. Seeds 11 to 20, none of which was used for C-030.
+
+**Statement.**
+1. *The defect is gone.* No society sits over budget once its stock is below 0.05.
+2. *Very short lags change nothing.* At a lag of 2 the lowest stock is as without a lag.
+3. *The loosely connected society overshoots, repeatedly.* For k = 1 with unsustainable draw and lags of 20 or more, the society runs its stock below 0.05, collapses to its budget, regrows as the stock recovers, and does so again: repeated cycles of overshoot and collapse.
+4. *The interdependent society resists at moderate lags.* For k = 3 with unsustainable draw and lags of 20 and 100, cascades keep the society near its budget, and the stock does not fall far.
+5. *Sustainable draw is safe at any lag.*
+
+**Falsification conditions.** Over seeds 11 to 20:
+(a) In any setting, two consecutive samples both have the stock below 0.05 and a size above 0.1 of the natural size. (Two, because the engine records a sample before that step's shedding, so a single sample can catch the moment between the stock falling below 0.05 and the shedding it triggers.)
+(b) At a lag of 2, the mean lowest stock differs from the no-lag value by more than 0.05, in any setting.
+(c) For k = 1, d/g = 0.3 and each of the lags 20, 100 and 500: fewer than half the seeds bring the stock below 0.05, or fewer than half of the seeds that do show at least 3 cycles. A cycle is the stock falling below 0.05 after having been above 0.5 (the first fall counts, since the stock starts at 1).
+(d) For k = 3, d/g = 0.3 and lags of 20 and 100: more than 2 of the 10 seeds bring the stock below 0.3.
+(e) For d/g = 0.2: any seed at any lag brings the stock below 0.5.
+
+**Current evidence.** Fired on (a) and (c). `src/lagfix2.py`, seeds 11 to 20 (`results/lagfix2.txt` and `.json`).
+(a) fired as written: 8 to 13 pairs of consecutive samples per long-lag k = 1 setting, and 1 for k = 3 at lag 500, show the stock below 0.05 and the society above 0.1 of its natural size. A diagnostic run after the event (not part of the test) found the society over budget after shedding in none of about 220,000 steps with the stock below 0.05, in 9 runs (k = 1 at lags 20 and 500, k = 3 at lag 500, seeds 11 to 13). The breaches are samples taken before a step's shedding, made frequent by the behaviour below; the defect is gone.
+(b), (d) and (e) held: at a lag of 2 the lowest stock is within 0.03 of the no-lag value; for k = 3 at lags of 20 and 100 the stock never fell below 0.58; with sustainable draw it never fell below 0.64.
+(c) fired: for k = 1 with unsustainable draw and lags of 20 or more, all 10 seeds ran the stock below 0.05, as C-030 found on seeds 1 to 10, but each did so once. The society did not regrow: it stayed at about 0.11 of its natural size with the stock pinned at 0.05, crossing the threshold constantly (about 16,500 major collapses per run). Arrivals continue at the full rate however small the budget, so any growth puts it over budget again, the deficit pushes the stock back below 0.05, and it sheds at once. This poverty trap was not predicted. Recorded in D-024.
+
+**Reversal conditions.** None. BUG-003 is recorded as fixed on the diagnostic and a direct test (D-024). The overshoot and trap for k = 1 and the resistance of k = 3 are restated as C-032 for a test on fresh seeds.
 
 ### C-030 When a lagged deficit draws down the resource, long lags give overshoot and collapse; short lags change nothing
 **Status:** Refuted (2026-12-01)
@@ -461,7 +513,7 @@ After the pool is used up the society is identical to the one without technology
 
 **Current evidence.** Fired. Plausible lags gave no overshoot. Very long lags gave collapses that trace to a defect in the lag rule (BUG-003), not to the mechanism. Overshoot was later obtained through population dynamics (C-020).
 
-**Reversal conditions.** Could be reopened with a corrected lag rule. Tried on 2026-12-01 with the deficit drawn from the resource (C-030), which did not remove the defect; C-019 stays refuted.
+**Reversal conditions.** Could be reopened with a corrected lag rule. Tried on 2026-12-01 with the deficit drawn from the resource (C-030), which did not remove the defect; C-019 stays refuted. With the fixed rule (C-031) the k = 1 society overshoots at lags of 20 or more on 20 of 20 seeds; C-032 restates this for a fresh test, which would reopen C-019 for k = 1.
 
 ### C-022 Steady depletion harms the interdependent society more
 **Status:** Refuted (2026-12-01)

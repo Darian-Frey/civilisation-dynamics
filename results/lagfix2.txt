@@ -1,0 +1,39 @@
+C-031. Lag with the deficit paid from the resource; instant shedding once the stock is below 0.05. Seeds 11-20.
+Columns: mean lowest stock; seeds with stock < 0.05; cycles per seed; seeds with stock < 0.3; breaches of (a); mean size; major collapses
+
+k=1, d/g=0.2
+   lag None: stock min 0.750; below 0.05 in 0/10; cycles [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; below 0.3 in 0/10; breaches 0; size 0.91; majors 33.6
+   lag    2: stock min 0.743; below 0.05 in 0/10; cycles [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; below 0.3 in 0/10; breaches 0; size 0.93; majors 26.8
+   lag   20: stock min 0.723; below 0.05 in 0/10; cycles [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; below 0.3 in 0/10; breaches 0; size 0.94; majors 20.4
+   lag  100: stock min 0.690; below 0.05 in 0/10; cycles [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; below 0.3 in 0/10; breaches 0; size 0.96; majors 13.2
+   lag  500: stock min 0.641; below 0.05 in 0/10; cycles [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; below 0.3 in 0/10; breaches 0; size 0.98; majors 7.7
+
+k=1, d/g=0.3
+   lag None: stock min 0.625; below 0.05 in 0/10; cycles [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; below 0.3 in 0/10; breaches 0; size 0.77; majors 143.5
+   lag    2: stock min 0.599; below 0.05 in 0/10; cycles [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; below 0.3 in 0/10; breaches 0; size 0.77; majors 131.1
+   lag   20: stock min 0.050; below 0.05 in 10/10; cycles [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]; below 0.3 in 10/10; breaches 11; size 0.11; majors 16519.6
+   lag  100: stock min 0.050; below 0.05 in 10/10; cycles [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]; below 0.3 in 10/10; breaches 8; size 0.11; majors 16822.0
+   lag  500: stock min 0.050; below 0.05 in 10/10; cycles [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]; below 0.3 in 10/10; breaches 13; size 0.11; majors 16855.8
+
+k=3, d/g=0.2
+   lag None: stock min 0.752; below 0.05 in 0/10; cycles [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; below 0.3 in 0/10; breaches 0; size 0.87; majors 17.7
+   lag    2: stock min 0.749; below 0.05 in 0/10; cycles [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; below 0.3 in 0/10; breaches 0; size 0.88; majors 15.8
+   lag   20: stock min 0.744; below 0.05 in 0/10; cycles [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; below 0.3 in 0/10; breaches 0; size 0.89; majors 13.7
+   lag  100: stock min 0.734; below 0.05 in 0/10; cycles [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; below 0.3 in 0/10; breaches 0; size 0.90; majors 11.3
+   lag  500: stock min 0.708; below 0.05 in 0/10; cycles [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; below 0.3 in 0/10; breaches 0; size 0.91; majors 7.2
+
+k=3, d/g=0.3
+   lag None: stock min 0.636; below 0.05 in 0/10; cycles [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; below 0.3 in 0/10; breaches 0; size 0.73; majors 82.5
+   lag    2: stock min 0.631; below 0.05 in 0/10; cycles [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; below 0.3 in 0/10; breaches 0; size 0.73; majors 76.2
+   lag   20: stock min 0.616; below 0.05 in 0/10; cycles [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; below 0.3 in 0/10; breaches 0; size 0.74; majors 68.4
+   lag  100: stock min 0.579; below 0.05 in 0/10; cycles [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; below 0.3 in 0/10; breaches 0; size 0.75; majors 64.4
+   lag  500: stock min 0.342; below 0.05 in 2/10; cycles [1, 0, 0, 0, 0, 0, 0, 1, 0, 0]; below 0.3 in 2/10; breaches 1; size 0.71; majors 381.9
+
+Conditions (fire if):
+   (a) two consecutive samples with stock < 0.05 and size > 0.1: FIRES: k=1 d/g=0.3 lag=20; k=1 d/g=0.3 lag=100; k=1 d/g=0.3 lag=500; k=3 d/g=0.3 lag=500
+   (b) lag 2 lowest stock differs from no lag by > 0.05: holds
+   (c) k=1, d/g 0.3, lag >= 20: < half the seeds below 0.05, or < half of those with 3+ cycles: FIRES: lag=20; lag=100; lag=500
+   (d) k=3, d/g 0.3, lag 20 or 100: more than 2 seeds with stock < 0.3: holds
+   (e) d/g 0.2: any seed with stock < 0.5: holds
+
+Fired: a, c

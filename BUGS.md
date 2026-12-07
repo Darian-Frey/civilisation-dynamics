@@ -29,13 +29,15 @@ Entries BUG-001 to BUG-004 were found during the sessions of 2026-11-30 and 2026
 **Notes.** Replaced in `src/res3.py` by retirable technology with a growth response (D-008). `results/e3.txt` comes from the old rule; `results/e3b.txt` from the new. See AV-011.
 
 ### BUG-003: Lag rule lets a society stay over budget indefinitely
-**Status:** open
+**Status:** fixed (2026-12-07, in the engine; `lag.py` kept unchanged)
 **Found:** 2026-12-01, lag session
 **Location:** [src/lag.py](src/lag.py) lines 29–60, shedding at rate `sigma × (size − budget)`
 **Severity:** medium (limits what C-019 can say)
 **Description.** With lagged shedding, failures occur at a rate proportional to the excess over budget and nothing else constrains the society. At small sigma it sits far above its budget for the whole run, which no real society could do, and the collapses seen there are a product of the rule.
 **Reproduction.** `python3 src/lag.py`; compare size ÷ budget at sigma = 0.002 with sigma = 0.5.
 **Notes.** A fix would make the shortfall cost something while it lasts (drawing down stores or the resource faster). C-019 is recorded as refuted at plausible lags and could be reopened once this is fixed. See AV-011. The engine (`src/engine.py`, option `lag`) keeps this behaviour so that it agrees with `lag.py` (D-022); a fix belongs there. A first fix, drawing the deficit from the resource (engine option `deficit`, C-030), did not remove the defect: once the stock is gone the cost stops, and the lagged shedding rate alone cannot bring the society within budget (D-023). The next candidate is to shed at once whenever the deficit can no longer be paid.
+
+**Fix (2026-12-07, D-024).** In `src/engine.py`, set `deficit` (the deficit draws the resource down) and `pay_floor` (below that stock the deficit cannot be paid and the society sheds at once). Verified after every event in debug mode and by `tests/test_engine.py::test_bug003_no_deficit_once_unpayable`, which fails without the fix. `pay_floor` is off by default so that the engine still agrees with `lag.py`; set it, with `deficit`, in any new lagged run. Tested in C-031 (refuted on its own predictions, not on the fix).
 
 ### BUG-004: Floors in the population integration pin the collapsed state
 **Status:** open

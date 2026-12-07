@@ -2,7 +2,7 @@
 
 Handoff for AI-assisted sessions. Current state, not history. Refresh at the end of every significant session.
 
-Last refreshed: 2026-12-01.
+Last refreshed: 2026-12-07.
 
 ## Project summary
 
@@ -20,12 +20,12 @@ A mathematical model of the rise and fall of societies: a growing dependency gra
 - `reproduce.py` reruns every stored result and compares it with `results/` (84 outputs, all matching, about 26 minutes). Only the cycle-chart series (`ser*`) has no known command.
 
 **Broken or superseded**
-- `src/lag.py`: lag rule lets the society sit over budget (BUG-003, open).
+- `src/lag.py`: lag rule lets the society sit over budget (BUG-003, fixed in the engine with `deficit` and `pay_floor`, D-024; `lag.py` kept as it was).
 - `src/pop.py`: floors pin the collapsed state (BUG-004, open).
 - `src/cycles2.py`, `src/cycles3.py`, technology part of `src/res2.py`: superseded, kept on purpose (BUG-001, BUG-002).
 
 **Does not exist**
-- A fix for BUG-003 or BUG-004 (the engine keeps both as options, D-022); the study's exact subsets (RM-D1).
+- A fix for BUG-004 (the engine keeps the floors as an option, D-022); the study's exact subsets (RM-D1).
 
 ## Active task / next milestone
 
@@ -35,7 +35,7 @@ A mathematical model of the rise and fall of societies: a growing dependency gra
 2. IMP-002 — done 2026-12-01: era table and Proposition 5 fit reproduced; cause shapes reconstructed (1.53 and 0.95 against 1.57 and 0.91, keyword lists lost). See IMPROVEMENTS.md.
 3. F-012 / RM-H2 — done 2026-12-01 (D-021): C-016 and C-018 refuted, C-007, C-008, C-015, C-021 supported, C-029 supported on seeds 11 to 30.
 4. F-014 / IMP-004 — done 2026-12-01: `tests/`, 24 tests, tolerances from the falsification conditions (TESTING.md). Invariant 7 is not yet tested (needs F-013).
-5. F-013 / IMP-001 — done 2026-12-01 (D-022): `src/engine.py`; use it for new single-society work. Remaining in Phase 1: BUG-003 (a resource-cost fix failed, D-023; next try shedding at once when the deficit cannot be paid), BUG-004, RM-D1.
+5. F-013 / IMP-001 — done 2026-12-01 (D-022): `src/engine.py`; use it for new single-society work. BUG-003 fixed 2026-12-07 (D-024): use `deficit` and `pay_floor` in any lagged run. Remaining in Phase 1: BUG-004, RM-D1. C-032 (k = 1 poverty trap) is drafted, awaiting the author's review before its run on seeds 21 to 30.
 
 In parallel, on the research side, **RM-M4 (irreversible losses)** is in progress with no prediction pending: C-026 supported, C-025 and C-027 refuted (D-019, D-020). Any further RM-M4 claim needs a prediction recorded first; patterns seen in a few seeds need fresh seeds to test them (D-020).
 

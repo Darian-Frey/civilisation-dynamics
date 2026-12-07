@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No version has be
 ## [Unreleased]
 
 ### Added
+- 2026-12-07 — Engine option `pay_floor`; `src/lagfix2.py` and `results/lagfix2.*` for C-031; a test of the BUG-003 fix; C-032 proposed.
 - 2026-12-06 — Roadmap avenue RM-M15, compounding technology.
 - 2026-12-01 — Engine option `deficit`; `src/lagfix.py` and `results/lagfix.*` for C-030 (BUG-003 fix attempt).
 - 2026-12-01 — F-013: `src/engine.py`, `src/engine_check.py`, `tests/test_engine.py` (invariant 7 now tested), `results/engine_check.txt` and `engine_check_lag30.txt` (D-022, IMP-001).
@@ -47,6 +48,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No version has be
 - 2026-11-30 — Constrained-retirement multiple corrected from about 2.5 to e after equilibrated runs (AV-005).
 
 ### Fixed
+- 2026-12-07 — BUG-003, in the engine: with `deficit` and `pay_floor` a society sheds at once when its deficit can no longer be paid (D-024). C-031 refuted on its predictions; the k = 1 poverty trap restated as C-032.
 - 2026-12-01 — C-012 evidence: `rawfit.py` never selected the 321 MOROS states it was cited for; `lifespans.py` now regenerates those numbers (AV-014).
 - 2026-12-01 — Results index in ARCHITECTURE.md: the command behind each stored file was verified by rerunning and matching byte for byte (all except `ser*` and the world-model files). `g22.txt` and `g33.txt` turned out to come from the superseded `cycles3.py`, not `cycles4.py`; removed from the evidence for C-011 and recorded under AV-012.
 - 2026-12-01 — Stray "k" in the Seshat 300–500 cell of the risk-by-age table, fixed in the Claude document and re-exported to `docs/WRITEUP.md` (the export differed from the old snapshot in that cell only).
