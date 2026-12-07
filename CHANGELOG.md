@@ -38,6 +38,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No version has be
 - 2026-11-30 — Theorems 1 and 2 and their checks (`src/checks.py`); C-001, C-002.
 
 ### Changed
+- 2026-12-07 — C-036 Supported: in the population model a lagged deficit lowers the equilibrium and can tip a near-limit society into total collapse, with no trap; write-up lag section gains the overall picture.
 - 2026-12-07 — C-032's poverty trap attributed to the fixed arrival rate (C-034, C-035); write-up lag paragraph updated.
 - 2026-12-07 — C-032 Supported on seeds 21 to 30: under the fixed lag rule a k = 1 society overshoots into a lasting poverty trap and a k = 3 society resists; C-019 reopened for k = 1 through it (D-024).
 - 2026-12-01 — C-030 Refuted: drawing a lagged deficit from the resource does not fix BUG-003, which stays open (D-023); write-up lag section updated.

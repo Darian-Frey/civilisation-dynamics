@@ -1,0 +1,34 @@
+C-036. Population model, lagged deficit, h = 0.85, pay_floor 0.05 (CPython 3.12.3). Seeds 51-60.
+
+steady (r = 0.05, d = 0.03; d' = 0.0353, 1 - d'/g = 0.647; no-lag equilibrium 0.700)
+   k=1 lag None: stock over t > 6000 0.700 (range 0.700-0.700); population 0.700; ended at zero 0/10; trapped 0/10
+   k=1 lag   20: stock over t > 6000 0.685 (range 0.684-0.685); population 0.685; ended at zero 0/10; trapped 0/10
+   k=1 lag  100: stock over t > 6000 0.670 (range 0.668-0.672); population 0.670; ended at zero 0/10; trapped 0/10
+   k=1 lag  500: stock over t > 6000 0.658 (range 0.657-0.658); population 0.658; ended at zero 0/10; trapped 0/10
+   k=3 lag None: stock over t > 6000 0.700 (range 0.700-0.700); population 0.700; ended at zero 0/10; trapped 0/10
+   k=3 lag   20: stock over t > 6000 0.699 (range 0.699-0.700); population 0.699; ended at zero 0/10; trapped 0/10
+   k=3 lag  100: stock over t > 6000 0.698 (range 0.698-0.698); population 0.698; ended at zero 0/10; trapped 0/10
+   k=3 lag  500: stock over t > 6000 0.693 (range 0.692-0.694); population 0.693; ended at zero 0/10; trapped 0/10
+
+damped (r = 0.05, d = 0.06; d' = 0.0706, 1 - d'/g = 0.294; no-lag equilibrium 0.400)
+   k=1 lag None: stock over t > 6000 0.400 (range 0.400-0.400); population 0.400; ended at zero 0/10; trapped 0/10
+   k=1 lag   20: stock over t > 6000 0.370 (range 0.368-0.372); population 0.370; ended at zero 0/10; trapped 0/10
+   k=1 lag  100: stock over t > 6000 0.338 (range 0.336-0.343); population 0.337; ended at zero 0/10; trapped 0/10
+   k=1 lag  500: stock over t > 6000 0.317 (range 0.305-0.326); population 0.244; ended at zero 0/10; trapped 0/10
+   k=3 lag None: stock over t > 6000 0.400 (range 0.400-0.400); population 0.400; ended at zero 0/10; trapped 0/10
+   k=3 lag   20: stock over t > 6000 0.399 (range 0.399-0.399); population 0.399; ended at zero 0/10; trapped 0/10
+   k=3 lag  100: stock over t > 6000 0.396 (range 0.395-0.396); population 0.396; ended at zero 0/10; trapped 0/10
+   k=3 lag  500: stock over t > 6000 0.386 (range 0.382-0.388); population 0.385; ended at zero 0/10; trapped 0/10
+
+tipping (r = 0.05, d = 0.065; d' = 0.0765, 1 - d'/g = 0.235; no-lag equilibrium 0.350)
+   k=1 lag None: stock over t > 6000 0.350 (range 0.350-0.350); population 0.350; ended at zero 0/10; trapped 0/10
+   k=1 lag   20: stock over t > 6000 0.317 (range 0.315-0.319); population 0.317; ended at zero 0/10; trapped 0/10
+   k=1 lag  100: stock over t > 6000 0.269 (range 0.000-0.306); population 0.169; ended at zero 1/10; trapped 0/10
+   k=1 lag  500: stock over t > 6000 0.000 (range 0.000-0.000); population 0.000; ended at zero 10/10; trapped 0/10
+   k=3 lag None: stock over t > 6000 0.350 (range 0.350-0.350); population 0.350; ended at zero 0/10; trapped 0/10
+   k=3 lag   20: stock over t > 6000 0.349 (range 0.349-0.349); population 0.349; ended at zero 0/10; trapped 0/10
+   k=3 lag  100: stock over t > 6000 0.345 (range 0.344-0.346); population 0.345; ended at zero 0/10; trapped 0/10
+   k=3 lag  500: stock over t > 6000 0.329 (range 0.318-0.336); population 0.316; ended at zero 0/10; trapped 0/10
+
+Conditions (k = 1): (a) any seed trapped (stock over t > 6000 in (0, 0.1) with population > 0); (b) steady/damped lag 500: not below no lag, or > 0.05 from 1 - d'/g; (c) tipping: any no-lag seed ends at zero, or < 8/10 at lag 500 end at zero
+No condition fired.

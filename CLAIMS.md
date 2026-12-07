@@ -390,9 +390,9 @@ Data: Scheffer et al. (2023), *PNAS* 120(48), supplementary files sd01 (Seshat) 
 **Reversal conditions.** Refuted if any condition fires. Holding, it attributes the trap of C-032 to the fixed arrival rate; arm B (the full population model) is C-036.
 
 ### C-036 In the population model a lagged deficit raises the effective draw: it lowers a stable equilibrium, and near the stability line tips the society into total collapse, not a trap
-**Status:** Proposed
+**Status:** Supported
 **Domain:** Simulation
-**Authors:** Shane Hartley (arm B of the arrivals test), Claude (drafted 2026-12-07; awaiting review)
+**Authors:** Shane Hartley (arm B of the arrivals test; reviewed and approved 2026-12-07), Claude (drafted)
 **Related:** C-020, C-032, C-033, C-035, BUG-003, BUG-004, D-024, D-026
 
 **Origin.** Arm B of the author's design: the trap of C-032 needs arrivals fixed whatever the society can afford (C-034, C-035). Here arrivals and budget follow a population with its own momentum (Definition 19, no floors: C-033), with the lag, the deficit and instant shedding below a stock of 0.05. The question is whether the population's momentum brings a trap back.
@@ -413,7 +413,9 @@ Data: Scheffer et al. (2023), *PNAS* 120(48), supplementary files sd01 (Seshat) 
 (b) Steady or damped regime, lag 500: the mean stock over t > 6,000 is not below the no-lag mean, or differs from 1 − d′/g by more than 0.05.
 (c) Tipping regime: with no lag any seed ends (t = 9,000) with the stock at zero; or at lag 500 fewer than 8 of 10 seeds end with stock, population and institutions all at zero.
 
-**Current evidence.** None. Not yet run.
+**Measures.** Stock and population averaged over samples with t > 6,000; the final sample for (c). Script: `src/popdeficit.py`.
+
+**Current evidence.** `src/popdeficit.py`, seeds 51 to 60, CPython (`results/popdeficit.txt` and `.json`). No condition fired. (a) No seed was trapped in any regime at any lag. (b) For k = 1 the stock over t > 6,000 fell with the lag: steady 0.700 (no lag), 0.685, 0.670, 0.658 against 0.647 predicted; damped 0.400, 0.370, 0.338, 0.317 against 0.294. (c) Tipping regime: 0.350 with no lag and no seed at zero; at lag 100 one seed of 10 collapsed totally; at lag 500 all 10 ended with stock, population and institutions at zero. For k = 3 the lag barely mattered: the stock fell by at most 0.021 and no seed collapsed, because its cascades keep it near its budget.
 
 **Reversal conditions.** Refuted if any condition fires. If (a) holds the trap does not come back with population momentum; (b) and (c) test the effective-draw reasoning.
 
