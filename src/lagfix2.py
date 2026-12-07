@@ -14,9 +14,9 @@ from engine import Config, simulate
 SEEDS = list(range(11, 21)); LAGS = [None, 2, 20, 100, 500]; BURN = 500.0; N0 = 600.0
 
 
-def config(k, dg, lag):
-    return Config(k=k, natural=N0, budget=1.3, resource=dict(g=0.05, d=dg*0.05, draw="const"),
-                  lag=(1.0/lag if lag else None), deficit=1.0, pay_floor=0.05, T=8000.0, burn=BURN, sample=2.0)
+def config(k, dg, lag, eps=0.0, budget=1.3):
+    return Config(k=k, natural=N0, budget=budget, resource=dict(g=0.05, d=dg*0.05, draw="const"),
+                  lag=(1.0/lag if lag else None), deficit=1.0, pay_floor=0.05, eps=eps, T=8000.0, burn=BURN, sample=2.0)
 
 
 def job(a):
@@ -75,12 +75,93 @@ def c032(a):
         json.dump({"|".join(map(str, k)): v for k, v in res.items()}, open(os.path.splitext(a.out)[0] + ".json", "w"), indent=1)
 
 
+def job34(a):
+    k, lag, seed = a
+    s = simulate(config(k, 0.3, lag, eps=1.0), seed).series
+    return a, dict(below005=any(x[3] < 0.05 for x in s), rho_min=min(x[3] for x in s if x[0] > BURN),
+                   late_size=statistics.mean(x[1]/N0 for x in s if x[0] > 6000))
+
+
+def c034(a):
+    """C-034 on seeds 31-40: C-032's setting with arrivals proportional to the budget (eps = 1)."""
+    seeds = list(range(31, 41)); lags = [None, 20, 100, 500]
+    jobs = [(k, lag, s) for k in (1, 3) for lag in lags for s in seeds]
+    res = {}; start = time.time(); n = len(jobs)
+    with Pool(a.procs) as pool:
+        for i, (key, v) in enumerate(pool.imap_unordered(job34, jobs), 1):
+            res[key] = v; el = time.time() - start
+            if i % 20 == 0 or i == n:
+                bar = "#"*int(30*i/n) + "-"*(30 - int(30*i/n))
+                print(f"[{bar}] {i}/{n}  {el/60:.1f} min elapsed, about {el/i*(n - i)/60:.1f} min left", file=sys.stderr, flush=True)
+    L = []; out = L.append; fired = []
+    out("C-034. C-032's setting with arrivals proportional to the budget (eps = 1). Seeds 31-40.")
+    for k in (1, 3):
+        base = statistics.mean(res[(k, None, s)]["late_size"] for s in seeds)
+        for lag in lags:
+            r = [res[(k, lag, s)] for s in seeds]
+            n05 = sum(x["below005"] for x in r); mins = [x["rho_min"] for x in r]; late = statistics.mean(x["late_size"] for x in r)
+            out(f"k={k} lag {str(lag):>4}: stock below 0.05 in {n05}/10; lowest stock mean {statistics.mean(mins):.3f} (min {min(mins):.3f}); "
+                f"size over t > 6000 {late:.3f} (no lag {base:.3f})")
+            if k == 1 and lag and n05: fired.append(f"(a) lag {lag}")
+            if min(mins) < 0.5: fired.append(f"(b) k={k} lag {lag}")
+            if abs(late - base) > 0.05: fired.append(f"(c) k={k} lag {lag}")
+    out("\nConditions: (a) k=1 with a lag: any seed below 0.05; (b) any seed with stock below 0.5 after burn-in; (c) size over t > 6000 differs from no lag by > 0.05")
+    out("Fired: " + "; ".join(fired) if fired else "No condition fired.")
+    print("\n".join(L)); print(f"({(time.time() - start)/60:.1f} minutes)", file=sys.stderr)
+    if a.out:
+        open(a.out, "w").write("\n".join(L) + "\n")
+        json.dump({"|".join(map(str, k)): v for k, v in res.items()}, open(os.path.splitext(a.out)[0] + ".json", "w"), indent=1)
+
+
+def job35(a):
+    k, lag, seed = a
+    r = simulate(config(k, 0.3, lag, eps=1.0, budget=0.85), seed); s = r.series; post = [x for x in s if x[0] > BURN]
+    return a, dict(below005=any(x[3] < 0.05 for x in s), rho_min=min(x[3] for x in post),
+                   late_stock=statistics.mean(x[3] for x in s if x[0] > 6000), over=statistics.mean(1.0 if x[1] > x[2] else 0.0 for x in post),
+                   crises=len(r.crises))
+
+
+def c035(a):
+    """C-035 on seeds 41-50: arrivals tied to the budget (eps = 1), pristine budget 0.85 of the natural size."""
+    seeds = list(range(41, 51)); lags = [None, 20, 100, 500]
+    jobs = [(k, lag, s) for k in (1, 3) for lag in lags for s in seeds]
+    res = {}; start = time.time(); n = len(jobs)
+    with Pool(a.procs) as pool:
+        for i, (key, v) in enumerate(pool.imap_unordered(job35, jobs), 1):
+            res[key] = v; el = time.time() - start
+            if i % 20 == 0 or i == n:
+                bar = "#"*int(30*i/n) + "-"*(30 - int(30*i/n))
+                print(f"[{bar}] {i}/{n}  {el/60:.1f} min elapsed, about {el/i*(n - i)/60:.1f} min left", file=sys.stderr, flush=True)
+    L = []; out = L.append; fired = []
+    out("C-035. Arrivals tied to the budget (eps = 1), pristine budget 0.85 natural size. Seeds 41-50.")
+    for k in (1, 3):
+        base = statistics.mean(res[(k, None, s)]["late_stock"] for s in seeds)
+        for lag in lags:
+            r = [res[(k, lag, s)] for s in seeds]
+            n05 = sum(x["below005"] for x in r); mins = [x["rho_min"] for x in r]; late = statistics.mean(x["late_stock"] for x in r)
+            out(f"k={k} lag {str(lag):>4}: stock below 0.05 in {n05}/10; lowest stock mean {statistics.mean(mins):.3f} (min {min(mins):.3f}); "
+                f"stock over t > 6000 {late:.3f} (no lag {base:.3f}); over budget {statistics.mean(x['over'] for x in r):.2f}; crises {statistics.mean(x['crises'] for x in r):.0f}")
+            if n05: fired.append(f"(a) k={k} lag {lag}")
+            if min(mins) < 0.5: fired.append(f"(b) k={k} lag {lag}")
+            if k == 1 and lag == 500 and not (base - late > 0.03): fired.append("(c)")
+    out("\nConditions: (a) any seed below 0.05; (b) any seed below 0.5 after burn-in; (c) k=1 lag 500: late stock not lower than no lag by > 0.03")
+    out("Fired: " + "; ".join(fired) if fired else "No condition fired.")
+    print("\n".join(L)); print(f"({(time.time() - start)/60:.1f} minutes)", file=sys.stderr)
+    if a.out:
+        open(a.out, "w").write("\n".join(L) + "\n")
+        json.dump({"|".join(map(str, k)): v for k, v in res.items()}, open(os.path.splitext(a.out)[0] + ".json", "w"), indent=1)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--procs", type=int, default=15); ap.add_argument("--out"); ap.add_argument("--c032", action="store_true")
+    ap.add_argument("--procs", type=int, default=15); ap.add_argument("--out"); ap.add_argument("--c032", action="store_true"); ap.add_argument("--c034", action="store_true"); ap.add_argument("--c035", action="store_true")
     a = ap.parse_args()
     if a.c032:
         c032(a); return
+    if a.c034:
+        c034(a); return
+    if a.c035:
+        c035(a); return
     jobs = [(k, dg, lag, s) for k in (1, 3) for dg in (0.2, 0.3) for lag in LAGS for s in SEEDS]
     res = {}; start = time.time(); n = len(jobs)
     with Pool(a.procs) as pool:

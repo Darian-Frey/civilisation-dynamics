@@ -307,7 +307,7 @@ Data: Scheffer et al. (2023), *PNAS* 120(48), supplementary files sd01 (Seshat) 
 
 **Current evidence.** `src/lagfix2.py --c032`, seeds 21 to 30 (`results/c032.txt` and `.json`). No condition fired. For k = 1, all 10 seeds at each of the lags 20, 100 and 500 ran the stock below 0.05; none recovered above 0.5; the society averaged 0.109 to 0.111 of its natural size over the last 2,000 time units (largest 0.114). For k = 3 no seed fell below 0.3 at any lag; the lowest stock averaged 0.62, 0.57 and 0.40 at lags 20, 100 and 500, and the society averaged 0.74 to 0.76 of its natural size. Earlier, on seeds 1 to 20: overshoot in 20 of 20 k = 1 seeds at each lag; the trap in all 10 seeds of C-031 (not measured in C-030, where there was no instant shedding); k = 3 never below 0.58 at lags 20 and 100.
 
-**Reversal conditions.** Refuted if any condition fires. The trap depends on arrivals continuing at a fixed rate whatever the budget; tying arrivals to the budget or population (RM-M14, Definition 19) could remove it, and would need its own claim.
+**Reversal conditions.** Refuted if any condition fires. The trap depends on arrivals continuing at a fixed rate whatever the budget: with arrivals tied to the budget the same society never falls into it, even when in deficit nearly all the time (C-034, C-035). It is a consequence of the assumption that problems keep coming whatever a society can afford (RM-M14), not of interdependence.
 
 ### C-033 Without the floors of pop.py, a society past the stability line disappears for good; inside it, nothing changes
 **Status:** Supported
@@ -334,6 +334,88 @@ Data: Scheffer et al. (2023), *PNAS* 120(48), supplementary files sd01 (Seshat) 
 **Current evidence.** `src/popfix.py`, seeds 1 to 10, CPython (`results/popfix.txt` and `.json`). No condition fired. (a) In the steady and damped regimes p / p_eq averaged 1.0000 in every seed for both k, with no major collapse. (b) In both boom-and-bust regimes every seed, for both k, ended with stock, population and institutions at exactly zero; the collapse came before the burn-in. (c) With harvest failures, k = 1 had 0.150 major collapses per 1,000 time units with and without floors; k = 3 had 1.100 with floors and 0.838 without, a difference of 0.263 within the spread of 0.327 (about two standard errors, so the floors may inflate collapses there slightly). Without floors k = 3 still collapses about 5.6 times as often as k = 1 (C-021).
 
 **Reversal conditions.** Refuted if any condition fires. If (a) and (c) hold and (b) fires only because a remnant survives, record how; BUG-004 is fixed if the floor-free mode follows the equations, which (b) tests.
+
+### C-034 With new problems arriving in proportion to the budget, the lag no longer gives overshoot or a poverty trap
+**Status:** Supported
+**Domain:** Simulation
+**Authors:** Shane Hartley (design chosen: arm A of the arrivals test; reviewed and approved 2026-12-07), Claude (drafted)
+**Related:** C-032, C-031, C-035, BUG-003, D-024, RM-M14
+
+**Origin.** C-032 found that under a lag with an unpayable deficit shed at once, a society with k = 1 overshoots its resource and is then held in a poverty trap, because new problems keep arriving at the full rate however poor it is. This claim tests whether the trap comes from that fixed arrival rate, by changing only the arrival rule: arm A of the author's design; arm B (the full population model) follows if this holds.
+
+**Setting.** As C-032 (`src/engine.py`, `deficit = 1`, `pay_floor = 0.05`, d/g = 0.3, constant draw, natural size 600, pristine budget 1.3, g = 0.05, harsh rule, 8,000 time units, burn-in 500, sampled every 2), with growth response `eps = 1`: the arrival rate is multiplied by the budget over the pristine budget, here the stock. k = 1 and 3; lag none, 20, 100 and 500. Seeds 31 to 40, none used before.
+
+**Statement.**
+1. *No overshoot.* With arrivals falling as the stock falls, the society's natural size moves with its budget and stays about 30% below it, so deficits are rare and the stock is not run down, for either k at any lag.
+2. *No trap.* No society is held at a small size.
+3. *The lag stops mattering.* The society's size is much the same at every lag as with no lag.
+
+**Falsification conditions.** Over seeds 31 to 40:
+(a) For k = 1 at a lag of 20, 100 or 500, any seed brings the stock below 0.05.
+(b) For either k at any lag, any seed brings the stock below 0.5 after the burn-in.
+(c) For either k, the mean size over t > 6,000 at any lag differs from the no-lag value by more than 0.05 of the natural size.
+
+**Measures.** Stock below 0.05 checked over the whole run; lowest stock after the burn-in; size averaged over samples with t > 6,000. Script: `src/lagfix2.py --c034`.
+
+**Current evidence.** `src/lagfix2.py --c034`, seeds 31 to 40 (`results/c034.txt` and `.json`). No condition fired: no seed brought the stock below 0.05 or 0.5 (lowest 0.672); size over t > 6,000 was 0.698 (k = 1) and 0.679 (k = 3) of the natural size at every lag. **Caveat: the claim holds vacuously.** The results are identical at every lag because the society was never over budget: a diagnostic on seed 31 at lag 100 found no crisis and no sample over budget for either k (largest size 0.92 of the budget for k = 1, 0.88 for k = 3). With arrivals tied to the budget, the 30% headroom moves with the stock, so the lag, deficit and instant-shedding rules are never exercised. This shows the society cannot get into the trap here, not that it escapes it once in deficit; C-035 tests that.
+
+**Reversal conditions.** Refuted if any condition fires. If it holds, the trap of C-032 is attributed to the fixed arrival rate, and arm B tests it with the full population model.
+
+### C-035 With arrivals tied to the budget, a society in chronic deficit settles at a lower stock instead of falling into a poverty trap
+**Status:** Supported
+**Domain:** Simulation
+**Authors:** Shane Hartley (reviewed and approved 2026-12-07), Claude (drafted)
+**Related:** C-032, C-034, BUG-003, D-024, RM-M14
+
+**Origin.** C-034 held only because its society never fell into deficit (30% headroom that moved with the stock). This claim puts the pristine budget below the natural size, so that a society whose arrivals follow its means is in deficit all the time, and asks whether it is pulled into the trap of C-032 or settles.
+
+**Reasoning.** With arrivals proportional to the stock ρ, the natural size is about ρN₀ and the budget 0.85ρN₀. Under a long lag the society runs about 15% over budget, the deficit adds about 0.15dρ to the draw, and the stock settles where g(1 − ρ) = 1.15d, ρ ≈ 0.66, against about 0.76 with no lag (where the society is held at its budget). Every term scales with ρ, so at a low stock regrowth (gρ) exceeds the draw (1.15dρ): the stock cannot be held near zero.
+
+**Setting.** As C-034 (`src/engine.py`, `eps = 1`, `deficit = 1`, `pay_floor = 0.05`, d/g = 0.3, constant draw, natural size 600, g = 0.05, harsh rule, 8,000 time units, burn-in 500, sampled every 2), with pristine budget 0.85 of the natural size. k = 1 and 3; lag none, 20, 100 and 500. Seeds 41 to 50.
+
+**Statement.**
+1. *No trap.* No society runs its stock down to the threshold at which it can no longer pay.
+2. *A lower stable stock.* The stock stays well above zero throughout.
+3. *The deficit costs something.* With a long lag the stock settles lower than with no lag.
+
+**Falsification conditions.** Over seeds 41 to 50:
+(a) Any seed, either k, any lag, brings the stock below 0.05.
+(b) Any seed brings the stock below 0.5 after the burn-in.
+(c) For k = 1 at a lag of 500, the mean stock over t > 6,000 is not lower than the no-lag mean by more than 0.03.
+
+**Measures.** Stock below 0.05 checked over the whole run; lowest stock after the burn-in; stock averaged over samples with t > 6,000. Also reported, not tested: share of samples over budget and number of crises. Script: `src/lagfix2.py --c035`.
+
+**Current evidence.** `src/lagfix2.py --c035`, seeds 41 to 50 (`results/c035.txt` and `.json`). No condition fired, and the deficit was exercised: for k = 1 the society was over budget 75%, 91% and 97% of the time at lags 20, 100 and 500. No seed brought the stock below 0.05 or 0.5 (lowest 0.626). The stock over t > 6,000 fell with the lag: k = 1, 0.767 with no lag, 0.726, 0.696 and 0.672; k = 3, 0.787 to 0.745. The reasoning above predicted about 0.76 and 0.66 for k = 1.
+
+**Reversal conditions.** Refuted if any condition fires. Holding, it attributes the trap of C-032 to the fixed arrival rate; arm B (the full population model) is C-036.
+
+### C-036 In the population model a lagged deficit raises the effective draw: it lowers a stable equilibrium, and near the stability line tips the society into total collapse, not a trap
+**Status:** Proposed
+**Domain:** Simulation
+**Authors:** Shane Hartley (arm B of the arrivals test), Claude (drafted 2026-12-07; awaiting review)
+**Related:** C-020, C-032, C-033, C-035, BUG-003, BUG-004, D-024, D-026
+
+**Origin.** Arm B of the author's design: the trap of C-032 needs arrivals fixed whatever the society can afford (C-034, C-035). Here arrivals and budget follow a population with its own momentum (Definition 19, no floors: C-033), with the lag, the deficit and instant shedding below a stock of 0.05. The question is whether the population's momentum brings a trap back.
+
+**Rule.** In the population model institutions do not draw on the stock, so the deficit is costed as the people needed to fund it: each institution over budget adds κ·d·p_eq/(hN₀) to the draw (engine option `deficit` with `population`).
+
+**Reasoning.** Arrivals and budget are both proportional to p, so under a long lag the society runs about (1 − h)/h over budget, and the deficit raises the effective draw per person from d to d′ = d(1 + κ(1 − h)/h); with h = 0.85 and κ = 1, d′ = 1.176d. The equilibrium becomes p = ρ = 1 − d′/g, and Proposition 7's stability line applies to d′. The deficit stops when the stock falls below 0.05, but by then a population with momentum is well above what the stock supports, so the stock goes to zero as in C-033.
+
+**Setting.** `src/engine.py`, population model without floors, budget h = 0.85 of the natural size at equilibrium, g = 0.10, γ = 0, `deficit = 1`, `pay_floor = 0.05`, harsh rule, 9,000 time units, burn-in 1,000, sampled every 2. Regimes: steady (r = 0.05, d = 0.03), damped (0.05, 0.06), and tipping (0.05, 0.065), which is stable with d (2d = 0.13 < r + g = 0.15) but not with d′ (2d′ = 0.153). k = 1 and 3; lag none, 20, 100 and 500. Seeds 51 to 60.
+
+**Statement.**
+1. *No trap.* No society is held at a small size with its stock near the threshold.
+2. *A lower equilibrium.* In the steady and damped regimes with a long lag, the stock settles near 1 − d′/g (0.647 and 0.294), below its no-lag level (0.70 and 0.40).
+3. *Tipping.* In the tipping regime the society settles with no lag, but with a long lag it overshoots and collapses totally: stock, population and institutions all reach zero.
+
+**Falsification conditions.** Over seeds 51 to 60, for k = 1 (k = 3 reported):
+(a) In any regime at any lag, any seed whose stock averages between 0 and 0.1 over t > 6,000 while its population is above zero.
+(b) Steady or damped regime, lag 500: the mean stock over t > 6,000 is not below the no-lag mean, or differs from 1 − d′/g by more than 0.05.
+(c) Tipping regime: with no lag any seed ends (t = 9,000) with the stock at zero; or at lag 500 fewer than 8 of 10 seeds end with stock, population and institutions all at zero.
+
+**Current evidence.** None. Not yet run.
+
+**Reversal conditions.** Refuted if any condition fires. If (a) holds the trap does not come back with population momentum; (b) and (c) test the effective-draw reasoning.
 
 ### Population
 

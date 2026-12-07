@@ -219,14 +219,17 @@ def simulate(cfg, seed, debug=False):
         if pop:
             fl = pop.get("floors", True); r_, g_, d_, gm = pop["r"], pop["g"], pop["d"], pop.get("gamma", 0.0)
             cap = rho*(1 + gm*(len(S)/N0 - 1))
+            # deficit (C-036): each unfunded institution eats what the people needed to fund it would draw,
+            # p_eq/(h N0) of population each, so cfg.deficit * d * p_eq/(h N0) per institution over budget
+            extra = cfg.deficit*d_*max(0.0, len(S) - bud)*peq/(cfg.budget*N0) if cfg.deficit else 0.0
             if fl:
                 cap = max(0.02, cap); gr = max(-5*r_, r_*(1 - p/cap))
-                p = max(1e-4, p + gr*p*dt); rho = min(1.0, max(0.01, rho + (g_*rho*(1 - rho) - d_*p)*dt))
+                p = max(1e-4, p + gr*p*dt); rho = min(1.0, max(0.01, rho + (g_*rho*(1 - rho) - d_*p - extra)*dt))
             else:                                    # BUG-004 fix (C-033): no floors and no cap on decline
                 # population: the exact logistic step over dt with the capacity held fixed, stable at any dt
                 p = cap*p/(p + (cap - p)*math.exp(-r_*dt)) if cap > 0.0 and p > 0.0 else 0.0
                 # stock: Euler step, stopped at zero (it cannot be negative, and logistic regrowth from zero gives zero)
-                rho = min(1.0, max(0.0, rho + (g_*rho*(1 - rho) - d_*p)*dt))
+                rho = min(1.0, max(0.0, rho + (g_*rho*(1 - rho) - d_*p - extra)*dt))
         elif res and res.get("static") is None:
             draw = rho if res.get("draw", "prop") == "prop" else 1.0
             unfunded = max(0.0, len(S) - bud) if cfg.deficit else 0.0

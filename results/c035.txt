@@ -1,0 +1,12 @@
+C-035. Arrivals tied to the budget (eps = 1), pristine budget 0.85 natural size. Seeds 41-50.
+k=1 lag None: stock below 0.05 in 0/10; lowest stock mean 0.755 (min 0.754); stock over t > 6000 0.767 (no lag 0.767); over budget 0.00; crises 19138
+k=1 lag   20: stock below 0.05 in 0/10; lowest stock mean 0.698 (min 0.695); stock over t > 6000 0.726 (no lag 0.767); over budget 0.75; crises 7693
+k=1 lag  100: stock below 0.05 in 0/10; lowest stock mean 0.657 (min 0.645); stock over t > 6000 0.696 (no lag 0.767); over budget 0.91; crises 2942
+k=1 lag  500: stock below 0.05 in 0/10; lowest stock mean 0.632 (min 0.626); stock over t > 6000 0.672 (no lag 0.767); over budget 0.97; crises 787
+k=3 lag None: stock below 0.05 in 0/10; lowest stock mean 0.762 (min 0.759); stock over t > 6000 0.787 (no lag 0.787); over budget 0.00; crises 488
+k=3 lag   20: stock below 0.05 in 0/10; lowest stock mean 0.746 (min 0.743); stock over t > 6000 0.776 (no lag 0.787); over budget 0.11; crises 359
+k=3 lag  100: stock below 0.05 in 0/10; lowest stock mean 0.723 (min 0.717); stock over t > 6000 0.765 (no lag 0.787); over budget 0.26; crises 287
+k=3 lag  500: stock below 0.05 in 0/10; lowest stock mean 0.675 (min 0.665); stock over t > 6000 0.745 (no lag 0.787); over budget 0.48; crises 179
+
+Conditions: (a) any seed below 0.05; (b) any seed below 0.5 after burn-in; (c) k=1 lag 500: late stock not lower than no lag by > 0.03
+No condition fired.

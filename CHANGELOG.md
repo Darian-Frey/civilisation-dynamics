@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No version has be
 ## [Unreleased]
 
 ### Added
+- 2026-12-07 — C-034 and C-035 (arrivals tied to the budget), both supported, with the `--c034` and `--c035` modes of `lagfix2.py`; engine deficit for the population model; C-036 (arm B) proposed.
 - 2026-12-07 — `src/subsets_fp.py` and `results/subsets_fp.txt`: the study's subsets cannot be rebuilt from the published files (RM-D1 parked, D-027).
 - 2026-12-07 — `src/popfix.py` and `results/popfix.*` for C-033; a test of the BUG-004 fix.
 - 2026-12-07 — `pytest-xdist` (suite in about 8 seconds instead of 23); PyPy for new pure-Python runs, with `engine.interpreter()` to record which interpreter produced a result (D-025).
@@ -37,6 +38,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No version has be
 - 2026-11-30 — Theorems 1 and 2 and their checks (`src/checks.py`); C-001, C-002.
 
 ### Changed
+- 2026-12-07 — C-032's poverty trap attributed to the fixed arrival rate (C-034, C-035); write-up lag paragraph updated.
 - 2026-12-07 — C-032 Supported on seeds 21 to 30: under the fixed lag rule a k = 1 society overshoots into a lasting poverty trap and a k = 3 society resists; C-019 reopened for k = 1 through it (D-024).
 - 2026-12-01 — C-030 Refuted: drawing a lagged deficit from the resource does not fix BUG-003, which stays open (D-023); write-up lag section updated.
 - 2026-12-01 — `results/irrev_tech.json` regenerated with the per-kind copy counts added for C-027 (otherwise identical); `multiseed.py` output directory can be redirected (`RESULTS_OUT`); write-up notes the figures that cannot be regenerated exactly.

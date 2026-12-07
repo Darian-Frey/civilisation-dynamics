@@ -1,0 +1,12 @@
+C-034. C-032's setting with arrivals proportional to the budget (eps = 1). Seeds 31-40.
+k=1 lag None: stock below 0.05 in 0/10; lowest stock mean 0.683 (min 0.679); size over t > 6000 0.698 (no lag 0.698)
+k=1 lag   20: stock below 0.05 in 0/10; lowest stock mean 0.683 (min 0.679); size over t > 6000 0.698 (no lag 0.698)
+k=1 lag  100: stock below 0.05 in 0/10; lowest stock mean 0.683 (min 0.679); size over t > 6000 0.698 (no lag 0.698)
+k=1 lag  500: stock below 0.05 in 0/10; lowest stock mean 0.683 (min 0.679); size over t > 6000 0.698 (no lag 0.698)
+k=3 lag None: stock below 0.05 in 0/10; lowest stock mean 0.683 (min 0.672); size over t > 6000 0.679 (no lag 0.679)
+k=3 lag   20: stock below 0.05 in 0/10; lowest stock mean 0.683 (min 0.672); size over t > 6000 0.679 (no lag 0.679)
+k=3 lag  100: stock below 0.05 in 0/10; lowest stock mean 0.683 (min 0.672); size over t > 6000 0.679 (no lag 0.679)
+k=3 lag  500: stock below 0.05 in 0/10; lowest stock mean 0.683 (min 0.672); size over t > 6000 0.679 (no lag 0.679)
+
+Conditions: (a) k=1 with a lag: any seed below 0.05; (b) any seed with stock below 0.5 after burn-in; (c) size over t > 6000 differs from no lag by > 0.05
+No condition fired.
