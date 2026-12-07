@@ -34,6 +34,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No version has be
 - 2026-11-30 — Theorems 1 and 2 and their checks (`src/checks.py`); C-001, C-002.
 
 ### Changed
+- 2026-12-07 — C-032 Supported on seeds 21 to 30: under the fixed lag rule a k = 1 society overshoots into a lasting poverty trap and a k = 3 society resists; C-019 reopened for k = 1 through it (D-024).
 - 2026-12-01 — C-030 Refuted: drawing a lagged deficit from the resource does not fix BUG-003, which stays open (D-023); write-up lag section updated.
 - 2026-12-01 — `results/irrev_tech.json` regenerated with the per-kind copy counts added for C-027 (otherwise identical); `multiseed.py` output directory can be redirected (`RESULTS_OUT`); write-up notes the figures that cannot be regenerated exactly.
 - 2026-12-01 — C-029 Supported on seeds 11 to 30 (`results/multiseed_c029.*`).

@@ -287,9 +287,9 @@ Data: Scheffer et al. (2023), *PNAS* 120(48), supplementary files sd01 (Seshat) 
 **Reversal conditions.** Refuted if the condition fires.
 
 ### C-032 Under a lag with an unpayable deficit shed at once, a loosely connected society overshoots once and is held in a poverty trap; an interdependent one resists
-**Status:** Proposed
+**Status:** Supported
 **Domain:** Simulation
-**Authors:** Claude (drafted 2026-12-07; awaiting review by Shane Hartley)
+**Authors:** Shane Hartley (reviewed and approved 2026-12-07), Claude (drafted)
 **Related:** C-019, C-030, C-031, BUG-003, D-024
 
 **Origin.** Restates what C-030 (seeds 1 to 10) and C-031 (seeds 11 to 20) showed under the deficit rules, including the trap that C-031 did not predict, for a test on seeds not yet used. If it holds, it reopens C-019 for k = 1.
@@ -303,7 +303,9 @@ Data: Scheffer et al. (2023), *PNAS* 120(48), supplementary files sd01 (Seshat) 
 
 **Falsification conditions.** Over seeds 21 to 30: (a) for k = 1 at any lag, fewer than 9 of 10 seeds bring the stock below 0.05; (b) any k = 1 seed that does so later has the stock above 0.5, or averages 0.2 or more of its natural size over the last 2,000 time units; (c) for k = 3 at lag 20 or 100, more than 1 of 10 seeds brings the stock below 0.3.
 
-**Current evidence.** None on seeds 21 to 30. On seeds 1 to 20: overshoot in 20 of 20 k = 1 seeds at each lag; the trap in all 10 seeds of C-031 (not measured in C-030, where there was no instant shedding); k = 3 never below 0.58 at lags 20 and 100.
+**Measures.** Stock below 0.05 is checked over the whole run; stock above 0.5 after the first fall below 0.05; size averaged over samples with t > 6,000; stock below 0.3 after the burn-in of 500. Script: `src/lagfix2.py --c032`.
+
+**Current evidence.** `src/lagfix2.py --c032`, seeds 21 to 30 (`results/c032.txt` and `.json`). No condition fired. For k = 1, all 10 seeds at each of the lags 20, 100 and 500 ran the stock below 0.05; none recovered above 0.5; the society averaged 0.109 to 0.111 of its natural size over the last 2,000 time units (largest 0.114). For k = 3 no seed fell below 0.3 at any lag; the lowest stock averaged 0.62, 0.57 and 0.40 at lags 20, 100 and 500, and the society averaged 0.74 to 0.76 of its natural size. Earlier, on seeds 1 to 20: overshoot in 20 of 20 k = 1 seeds at each lag; the trap in all 10 seeds of C-031 (not measured in C-030, where there was no instant shedding); k = 3 never below 0.58 at lags 20 and 100.
 
 **Reversal conditions.** Refuted if any condition fires. The trap depends on arrivals continuing at a fixed rate whatever the budget; tying arrivals to the budget or population (RM-M14, Definition 19) could remove it, and would need its own claim.
 
@@ -513,7 +515,7 @@ After the pool is used up the society is identical to the one without technology
 
 **Current evidence.** Fired. Plausible lags gave no overshoot. Very long lags gave collapses that trace to a defect in the lag rule (BUG-003), not to the mechanism. Overshoot was later obtained through population dynamics (C-020).
 
-**Reversal conditions.** Could be reopened with a corrected lag rule. Tried on 2026-12-01 with the deficit drawn from the resource (C-030), which did not remove the defect; C-019 stays refuted. With the fixed rule (C-031) the k = 1 society overshoots at lags of 20 or more on 20 of 20 seeds; C-032 restates this for a fresh test, which would reopen C-019 for k = 1.
+**Reversal conditions.** Could be reopened with a corrected lag rule. Tried on 2026-12-01 with the deficit drawn from the resource (C-030), which did not remove the defect; C-019 stays refuted. With the fixed rule (C-031) the k = 1 society overshoots at lags of 20 or more on 20 of 20 seeds; C-032 restated this and held on seeds 21 to 30, so for k = 1 the overshoot C-019 predicted does occur under the fixed lag rule, followed by a lasting poverty trap. C-019 stays recorded as refuted under the original rule; the reopened result is C-032.
 
 ### C-022 Steady depletion harms the interdependent society more
 **Status:** Refuted (2026-12-01)

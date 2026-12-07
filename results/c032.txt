@@ -1,0 +1,10 @@
+C-032. d/g = 0.3, deficit = 1, pay_floor = 0.05. Seeds 21-30.
+k=1 lag  20: stock below 0.05 in 10/10; of those, stock back above 0.5 in 0; size over t > 6000 mean 0.110 (max 0.112); stock below 0.3 in 10/10; lowest stock 0.050
+k=1 lag 100: stock below 0.05 in 10/10; of those, stock back above 0.5 in 0; size over t > 6000 mean 0.109 (max 0.112); stock below 0.3 in 10/10; lowest stock 0.050
+k=1 lag 500: stock below 0.05 in 10/10; of those, stock back above 0.5 in 0; size over t > 6000 mean 0.111 (max 0.114); stock below 0.3 in 10/10; lowest stock 0.050
+k=3 lag  20: stock below 0.05 in 0/10; of those, stock back above 0.5 in 0; size over t > 6000 mean 0.743 (max 0.750); stock below 0.3 in 0/10; lowest stock 0.618
+k=3 lag 100: stock below 0.05 in 0/10; of those, stock back above 0.5 in 0; size over t > 6000 mean 0.752 (max 0.759); stock below 0.3 in 0/10; lowest stock 0.573
+k=3 lag 500: stock below 0.05 in 0/10; of those, stock back above 0.5 in 0; size over t > 6000 mean 0.756 (max 0.760); stock below 0.3 in 0/10; lowest stock 0.399
+
+Conditions: (a) k=1: fewer than 9/10 seeds below 0.05; (b) a k=1 seed below 0.05 later above 0.5 or averaging >= 0.2 over t > 6000; (c) k=3, lag 20 or 100: more than 1 seed below 0.3
+No condition fired.

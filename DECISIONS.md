@@ -462,6 +462,7 @@ Entries D-001 to D-009 were made during the sessions of 2026-11-30 and 2026-12-0
 - C-031 is Refuted: (a) and (c) fired. (a) fired on samples taken before a step's shedding; a diagnostic after each event found no over-budget step in about 220,000 with the stock below 0.05. (c) fired because the k = 1 society overshoots once and is then trapped, rather than cycling.
 - BUG-003 is fixed in the engine (`deficit` with `pay_floor`). The fix is checked after every event in debug mode and by `tests/test_engine.py::test_bug003_no_deficit_once_unpayable`, which fails without the fix. `lag.py` and its stored results are unchanged (invariant 5). The engine keeps `pay_floor` off by default so it still agrees with `lag.py` (D-022); lagged runs should set it from now on.
 - C-032 is proposed: overshoot and a lasting poverty trap for k = 1, resistance for k = 3, on seeds 21 to 30.
+- Follow-up the same day: C-032 was approved and run on seeds 21 to 30; no condition fired, and it is Supported. This reopens C-019 for k = 1 under the fixed rule (C-019 itself stays Refuted, as tested under the original rule).
 
 **Consequences.**
 - Under this rule, a loosely connected society with a slow response to shortfall destroys its resource and stays poor, because problems keep arriving at the same rate however poor it is. An interdependent one sheds large blocks quickly and does not overshoot at moderate lags. This is the overshoot C-019 looked for, but only for k = 1, and it is not yet a result until C-032 is run.

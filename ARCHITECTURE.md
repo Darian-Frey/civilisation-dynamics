@@ -109,6 +109,7 @@ On 2026-12-01 every file except the `ser*` and world-model files was regenerated
 | `engine_check.txt` | Engine against the old scripts, 10 seeds per setting | `engine_check.py` (about 6 minutes) |
 | `lagfix.txt`, `lagfix.json` | C-030 over 10 seeds, with the deficit sensitivity check | `lagfix.py --out ../results/lagfix.txt` (about 10 minutes) |
 | `lagfix2.txt`, `lagfix2.json` | C-031 over seeds 11 to 20 | `lagfix2.py --out ../results/lagfix2.txt` (about 6 minutes) |
+| `c032.txt`, `c032.json` | C-032 over seeds 21 to 30 | `lagfix2.py --c032 --out ../results/c032.txt` (about 2 minutes) |
 | `engine_check_lag30.txt` | Lagged-shedding setting over 30 seeds (follow-up of a narrow difference at 10, D-022) | `engine_check.py --only lag --seeds 30 --out engine_check_lag30.txt` |
 | `multiseed_<section>.txt`, `.json` | F-012, one pair per section | `../.venv/bin/python multiseed.py cycles structure harvest tech deplete shock culture core world` (about 12 minutes on 15 processes) |
 | `irrev_c027.txt`, `irrev_c027.json` | C-027, 20 seeds (11 to 30), K = 10 to 160 | `irrev_tech.py --c027 --procs 12 --out ../results/irrev_c027.json` (text is stdout) |
